@@ -331,6 +331,7 @@ Promise.all([getJSON('data/countries.json'), getJSON('data/years.json'), getJSON
   S.yi = DATA.years.findIndex((q) => q.y === -3000);
   setup(); $('#loading').hidden = true;
   getJSON('data/pages.json').then((pg) => { DATA.pages = pg; if (S.picked) pick(S.picked); }).catch(() => {});
+  getJSON('data/hist_capitals.json').then((c) => { DATA.caps = c; if (map.getSource('hcap') && histFeatures.length) { map.getSource('hcap').setData(capsGeo()); buildLabels(); } }).catch(() => {});
   openFromUrl();
 }).catch((e) => { $('#loading').textContent = 'Не удалось загрузить данные карты. Откройте страницу через веб-сервер и обновите её.'; console.error(e); });
 
@@ -393,6 +394,12 @@ function setup() {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['+', 2.5, ['*', 1.7, ['get', 'w']]], 6, ['+', 6, ['*', 3.5, ['get', 'w']]]] } });
 
   map.moveLayer('war-head');
+  /* столицы государств исторической карты: у мелких государств — только при приближении */
+  map.addSource('hcap', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'hcap-dot', type: 'circle', source: 'hcap', layout: { visibility: 'none' }, paint: { 'circle-radius': 4, 'circle-color': '#ffffff',
+    'circle-stroke-color': '#14263a', 'circle-stroke-width': 2,
+    'circle-opacity': ['step', ['zoom'], ['case', ['>', ['get', 'a'], 400000], 1, 0], 3, ['case', ['>', ['get', 'a'], 60000], 1, 0], 4.5, 1],
+    'circle-stroke-opacity': ['step', ['zoom'], ['case', ['>', ['get', 'a'], 400000], 1, 0], 3, ['case', ['>', ['get', 'a'], 60000], 1, 0], 4.5, 1] } });
   map.addLayer({ id: 'city', type: 'circle', source: 'cities', paint: { 'circle-radius': ['case', ['==', ['get', 'cap'], 1], 4.2, 2.8],
     'circle-color': ['case', ['==', ['get', 'cap'], 1], '#ffffff', '#22303f'], 'circle-stroke-color': ['case', ['==', ['get', 'cap'], 1], '#b3261e', '#ffffff'],
     'circle-stroke-width': ['case', ['==', ['get', 'cap'], 1], 2.2, 1.2] } });
@@ -440,7 +447,7 @@ function apply() {
   map.setPaintProperty('hist-fill', 'fill-opacity', m === 'wars' ? 0.38 : ['case', ['boolean', ['feature-state', 'hover'], false], 0.85, S.base === 'relief' ? 0.6 : 0.78]);
   map.setPaintProperty('hist-line', 'line-color', b.dark ? '#0a1826' : '#ffffff');
   ['war-case', 'war-line', 'war-dash', 'war-head', 'war-battle'].forEach((id) => show(id, m === 'wars'));
-  show('river', showWater()); show('lake-fill', showWater()); show('city', showCities()); zoomFilters(true);
+  show('river', showWater()); show('lake-fill', showWater()); show('city', showCities()); show('hcap-dot', m === 'history'); zoomFilters(true);
   map.setPaintProperty('lake-fill', 'fill-color', b.ocean); map.setPaintProperty('lake-fill', 'fill-opacity', S.base === 'relief' ? 0.01 : 1);
   map.setPaintProperty('river', 'line-color', b.dark ? '#3f7fb5' : '#2f79bd');
   $('#lay-water').setAttribute('aria-pressed', showWater()); $('#lay-cities').setAttribute('aria-pressed', showCities());
@@ -465,12 +472,22 @@ function setMode(m) {
   S.mode = m; S.picked = null; apply();
 }
 
+/* столица каждого государства среза на этот год (data/hist_capitals.json: en → [[год_с, город, долгота, широта], …]) */
+function capsGeo() {
+  const y = S.mode === 'wars' ? S.war && S.war.hist : DATA.years[S.yi].y, F = [], seen = new Set();
+  if (!DATA.caps) return { type: 'FeatureCollection', features: F };
+  histFeatures.forEach((f) => { const p = f.properties, rows = p.s && DATA.caps[p.en]; if (!rows) return;
+    let r = rows[0]; rows.forEach((q) => { if (q[0] <= y) r = q; });
+    const k = r[1] + r[2]; if (seen.has(k)) return; seen.add(k);
+    F.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[3]] }, properties: { n: r[1], a: p.a } }); });
+  return { type: 'FeatureCollection', features: F };
+}
 function loadYear(y) {
   const done = (d) => {
     const want = S.mode === 'wars' ? S.war && S.war.hist : DATA.years[S.yi].y;
     if (want !== y) return;
     histFeatures = d.features; hoverRef = null;
-    map.getSource('hist').setData(d); renderTimeline(); if (S.mode === 'history') renderPanel(); buildLabels();
+    map.getSource('hist').setData(d); map.getSource('hcap').setData(capsGeo()); renderTimeline(); if (S.mode === 'history') renderPanel(); buildLabels();
     if (pendingState && S.mode === 'history') { const f = d.features.find((x) => x.properties.en === pendingState); pendingState = null; if (f) { pick(f.properties); flyTo(f.properties.x, f.properties.y, f.properties.a); } }
   };
   if (DATA.hist[y]) return done(DATA.hist[y]);
@@ -798,6 +815,8 @@ function buildLabels() {
   if (m === 'history' || m === 'wars') histFeatures.forEach((f) => { const p = f.properties;
     if (p.s) L.push({ x: p.x, y: p.y, t: p.n, a: p.a, pr: 1e10 + p.a, ink: m === 'wars' ? (dark ? '#9fb2c6' : '#4a5665') : ink, halo, w: m === 'wars' ? 500 : 600, minPx: m === 'wars' ? 60 : 30 });
     else if (m === 'history' && S.peoples) L.push({ x: p.x, y: p.y, t: p.n, a: p.a, pr: p.a / 50, ink: dark ? '#9fb2c6' : '#4a5665', halo, w: 400, it: 1, minPx: 70 }); });
+  if (m === 'history' && map.getSource('hcap')) capsGeo().features.forEach((f) => { const q = f.properties, c = f.geometry.coordinates;
+    L.push({ x: c[0], y: c[1], t: q.n, a: q.a, pr: 5e9 + q.a, ink, halo, w: 600, dy: -12, fix: 11.5, minPx: 45 }); });
   if (m === 'wars' && S.war) warPhases().forEach((ph) => {
     ph.b.forEach((b) => L.push({ x: b[0], y: b[1], t: b[2], pr: 1e12, ink, halo, w: 700, dy: -13, size: 12.5, max: 22 }));
     ph.a.forEach((a) => { if (a.t) { const s = smooth(a.p), q = s[Math.floor(s.length * 0.45)]; L.push({ x: q[0], y: q[1], t: a.t, pr: 1e11, ink: S.war.sides[a.s].c, halo: 'rgba(255,255,255,.95)', w: 600, it: 1, dy: -11, size: 12 }); } });
