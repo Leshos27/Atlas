@@ -260,13 +260,17 @@ def apply_patches(y, d):
         P = json.load(open(fn, encoding='utf-8'))
         key = 'patch:' + os.path.basename(fn)[:-5]
         if P['year'] != y or any(f['properties'].get('fix') == key for f in d['features']): continue
+        old = []
+        if P.get('replace'):  # прежний полигон этого государства в срезе заменяется целиком (его земля остаётся сушей)
+            old = [f for f in d['features'] if f['properties']['en'] == P['en']]
+            d['features'] = [f for f in d['features'] if f['properties']['en'] != P['en']]
         pp = polys(P['geometry']); px0, py0, px1, py1 = _bbox(pp)
         hit = [f for f in d['features'] if (lambda b: b[0] < px1 and b[2] > px0 and b[1] < py1 and b[3] > py0)(_bbox(polys(f['geometry'])))]
-        allb = [_bbox(polys(f['geometry'])) for f in hit] + [(px0, py0, px1, py1)]
+        allb = [_bbox(polys(f['geometry'])) for f in hit + old] + [(px0, py0, px1, py1)]
         x0 = min(b[0] for b in allb) - CELL * 2; y1 = max(b[3] for b in allb) + CELL * 2
         w = int((max(b[2] for b in allb) - x0) / CELL) + 3; h = int((y1 - min(b[1] for b in allb)) / CELL) + 3
         pm = _raster(pp, x0, y1, w, h)
-        land = sum(_raster(polys(f['geometry']), x0, y1, w, h) for f in hit) > 0
+        land = sum(_raster(polys(f['geometry']), x0, y1, w, h) for f in hit + old) > 0
         new = (pm > 0) & land  # заплатка — только по суше, уже занятой в срезе
         for f in hit:
             fm = _raster(polys(f['geometry']), x0, y1, w, h)
