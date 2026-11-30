@@ -248,6 +248,18 @@ def _vector(m, x0, y0):
     return parts
 
 
+_MODERN = None
+
+
+def _modern_land(x0, y1, w, h):
+    global _MODERN
+    if _MODERN is None:
+        _MODERN = [polys(f['geometry']) for f in json.load(open(os.path.join(ROOT, 'data', 'countries.json'), encoding='utf-8'))['features']]
+    x1, y0 = x0 + w * CELL, y1 - h * CELL
+    near = [p for p in _MODERN if (lambda b: b[0] < x1 and b[2] > x0 and b[1] < y1 and b[3] > y0)(_bbox(p))]
+    return sum(_raster(p, x0, y1, w, h) for p in near) > 0 if near else False
+
+
 def _bbox(parts):
     xs = [x for pl in parts for x, y in pl[0]]; ys = [y for pl in parts for x, y in pl[0]]
     return min(xs), min(ys), max(xs), max(ys)
@@ -264,6 +276,9 @@ def apply_patches(y, d):
         if P.get('replace'):  # прежний полигон этого государства в срезе заменяется целиком (его земля остаётся сушей)
             old = [f for f in d['features'] if f['properties']['en'] == P['en']]
             d['features'] = [f for f in d['features'] if f['properties']['en'] != P['en']]
+        if P.get('drop'):  # государства, которые этот контур поглощает целиком (их остаток убирается)
+            old += [f for f in d['features'] if f['properties']['en'] in P['drop']]
+            d['features'] = [f for f in d['features'] if f['properties']['en'] not in P['drop']]
         pp = polys(P['geometry']); px0, py0, px1, py1 = _bbox(pp)
         hit = [f for f in d['features'] if (lambda b: b[0] < px1 and b[2] > px0 and b[1] < py1 and b[3] > py0)(_bbox(polys(f['geometry'])))]
         allb = [_bbox(polys(f['geometry'])) for f in hit + old] + [(px0, py0, px1, py1)]
@@ -271,6 +286,7 @@ def apply_patches(y, d):
         w = int((max(b[2] for b in allb) - x0) / CELL) + 3; h = int((y1 - min(b[1] for b in allb)) / CELL) + 3
         pm = _raster(pp, x0, y1, w, h)
         land = sum(_raster(polys(f['geometry']), x0, y1, w, h) for f in hit + old) > 0
+        land |= _modern_land(x0, y1, w, h)  # и пустая в срезе суша — по современной карте стран (море не заливается)
         new = (pm > 0) & land  # заплатка — только по суше, уже занятой в срезе
         for f in hit:
             fm = _raster(polys(f['geometry']), x0, y1, w, h)
