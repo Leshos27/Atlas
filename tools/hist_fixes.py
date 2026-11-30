@@ -32,21 +32,97 @@ FORCE_STATE = {
 # Одно государство под двумя написаниями в разных срезах → одно имя (для страниц и подсказок)
 SAME_AS = {'Kyivan Rus': 'Kievan Rus'}
 
+def _r(n, en=None, s=None):
+    d = {'n': n}
+    if en: d['en'] = en
+    if s is not None: d['s'] = s
+    return d
+
+
+CULT, STATE = 0, 1
 RENAME = {
     # В 1279 и 1300 годах полигон «Ryazan» покрывает почти все русские земли от Смоленска до Нижнего Новгорода.
-    (1279, 'Ryazan'): 'Русские княжества (под властью Золотой Орды)',
-    (1300, 'Ryazan'): 'Русские княжества (под властью Золотой Орды)',
+    (1279, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
+    (1300, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
+
+    # −4000: в наборе стоят государства III тыс. до н. э. На их месте — культуры, которые были тогда.
+    (-4000, 'Indus valley civilization'): _r('Ранние земледельцы долины Инда (Мехргарх)', 'Mehrgarh culture', CULT),
+    (-4000, 'Ur'): _r('Урук и первые города Шумера', 'Uruk', STATE),
+    (-4000, 'Minoan'): _r('Ранние земледельцы Крита', 'Early Crete', CULT),
+    (-4000, 'city-states'): _r('Убайдская культура (ранние поселения Месопотамии)', 'Ubaid culture', CULT),
+    (-4000, 'Egypt'): _r('Додинастический Египет (культура Нагада)', 'Naqada culture', CULT),
+    (-4000, 'Norte Chico'): _r('Ранние поселения побережья Перу', 'Early Peruvian coast', CULT),
+    (-4000, 'Elam'): _r('Ранние Сузы (доэламская культура)', 'Early Susa', CULT),
+    (-4000, 'Kerma'): _r('Нубийская культура группы А', 'Nubian A-Group', CULT),
+    (-4000, 'Hurrian Kingdoms'): _r('Ранние земледельцы Северной Месопотамии', 'Early Northern Mesopotamia', CULT),
+    # −3000
+    (-3000, 'Ur'): _r('Шумерские города-государства (Урук, Ур)', 'Sumerian city-states', STATE),
+    (-3000, 'Indus valley civilization'): _r('Раннехараппская культура', 'Early Harappan culture', CULT),
+    (-3000, 'Kerma'): _r('Нубийская культура группы А', 'Nubian A-Group', CULT),
+    (-3000, 'Hurrian Kingdoms'): _r('Ранние земледельцы Северной Месопотамии', 'Early Northern Mesopotamia', CULT),
+    # −2000: Хеттское царство возникло около 1650 г. до н. э.
+    (-2000, 'Hittites'): _r('Города-государства Анатолии (Канеш, Хаттуса)', 'Anatolian city-states', STATE),
+    # −1500, −1000, −700: в наборе у трёх срезов один и тот же набор государств
+    (-1500, 'Zhoa'): _r('Шан (Инь)', 'Shang', STATE),
+    (-1500, 'Kingdom of David and Solomon'): _r('Ханаанские города-государства', 'Canaanite city-states', STATE),
+    (-1500, 'Urartu'): _r('Хурритские племена', 'Hurrians', CULT),
+    (-1500, 'Phrygians'): _r('Арцава', 'Arzawa', STATE),
+    (-1500, 'Saba'): _r('Племена Южной Аравии', 'South Arabian tribes', CULT),
+    (-1500, 'Wu'): _r('Культуры долины Янцзы', 'Yangtze cultures', CULT),
+    (-1500, 'state societies and Aramaean kingdoms'): _r('Митанни', 'Mitanni', STATE),
+    (-1500, 'Greek city-states'): _r('Микенская Греция', 'Mycenaean Greece', STATE),
+    (-1500, 'Thrace'): _r('Фракийские племена', 'Thracians', CULT),
+    (-1000, 'Thrace'): _r('Фракийские племена', 'Thracians', CULT),
+    (-700, 'Thrace'): _r('Фракийские племена', 'Thracians', CULT),
+    (-1000, 'Hittites'): _r('Неохеттские царства', 'Neo-Hittite states', STATE),
+    (-1000, 'Urartu'): _r('Племена Наири (предки урартов)', 'Nairi', CULT),
+    (-700, 'Hittites'): _r('Неохеттские царства (под властью Ассирии)', 'Neo-Hittite states', STATE),
+    # Полигон «царства Давида и Соломона» в −700 покрывает весь Левант: к 700 г. до н. э. это ассирийские провинции
+    # и вассалы (Иудея, Финикия); сама Ассирия в наборе — только Северная Месопотамия.
+    (-700, 'Kingdom of David and Solomon'): _r('Ассирия (провинции и вассалы: Иудея, Финикия)', 'Assyria', STATE),
+    (-700, 'Egypt'): _r('Египет (Кушитская династия)'),
+    (-700, 'Babylonia'): _r('Вавилония (под властью Ассирии)'),
+    (-700, 'state societies and Aramaean kingdoms'): _r('Арабские и мидийские племена', 'Arab and Median tribes', CULT),
+    # −400: держава хунну возникла около 209 г. до н. э.
+    (-400, 'Xiongnu'): _r('Кочевые племена Монголии (предки хунну)', 'Proto-Xiongnu nomads', CULT),
+    (-200, 'Scythians'): _r('Сарматы и саки (кочевые племена)', 'Sarmatians and Saka', CULT),
+    (-100, 'Scythians'): _r('Сарматы и саки (кочевые племена)', 'Sarmatians and Saka', CULT),
+    # −100: Кушанское царство — с I в. н. э.; империя Маурьев распалась в 185 г. до н. э.
+    (-100, 'Kushan Empire'): _r('Юэчжи (Тохаристан)', 'Yuezhi', STATE),
+    (-100, 'Mauryan Empire'): _r('Империя Шунга', 'Shunga Empire', STATE),
+    # 300 и 400: Парфию в 224 г. сменили Сасаниды; Сатаваханы и Сурены к этому времени исчезли
+    (300, 'Parthian Empire'): _r('Сасанидская империя', 'Sasanian Empire', STATE),
+    (300, 'Satavahanihara'): _r('Вакатаки и другие царства Декана', 'Vakataka', STATE),
+    (300, 'Suren Kingdom'): _r('Кушаншахи (вассалы Сасанидов)', 'Kushano-Sasanians', STATE),
+    (400, 'Satavahanihara'): _r('Вакатаки', 'Vakataka', STATE),
+    (400, 'Suren Kingdom'): _r('Кидариты', 'Kidarites', STATE),
+    # 500: империя Цзинь пала в 420 г., Западная Римская — в 476 г. (полигон — в Британии)
+    (500, 'Jin Empire'): _r('Южная Ци (Южные династии)', 'Southern Qi', STATE),
+    (500, 'Western Roman Empire'): _r('Романо-британские королевства', 'Sub-Roman Britain', STATE),
+    # 700: Суй сменила Тан (618), Сасанидов завоевали арабы (651), Когурё пало (668)
+    (700, 'Sui Empire'): _r('Империя Тан', 'Tang Empire', STATE),
+    (700, 'Sasanian Empire'): _r('Омейядский халифат', 'Umayyad Caliphate', STATE),
+    (700, 'Hejaz'): _r('Омейядский халифат', 'Umayyad Caliphate', STATE),
+    (700, 'Sasanian dependencies'): _r('Бывшие владения Сасанидов', 'Former Sasanian dependencies', CULT),
+    (700, 'Western Gokturk Khaganate'): _r('Тюргешский каганат', 'Türgesh Khaganate', STATE),
+    (700, 'Koguryo'): _r('Бохай', 'Balhae', STATE),
 }
+
+# Название объединённого государства, если его части назывались по-разному
+RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 'Омейядский халифат'}
 
 CARVE = [
     # В 1400 году Великого княжества Московского в наборе нет: его земли отданы Синей Орде.
     # Контур — Москва, Коломна, Владимир, Кострома, Галич, Белоозеро, Нижний Новгород и Муром (присоединены в 1392 г.).
-    {'year': 1400, 'from': 'Blue Horde', 'en': 'Grand Duchy of Moscow', 'n': 'Великое княжество Московское',
+    {'key': 'moscow-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Grand Duchy of Moscow', 'n': 'Великое княжество Московское',
      'pts': [(35.2, 55.3), (37.4, 54.75), (39.2, 54.95), (42.0, 55.2), (45.8, 55.6), (46.3, 57.2),
              (43.5, 59.3), (40.5, 60.3), (37.3, 60.4), (36.0, 57.3)]},
     # Остальные русские земли, которые в наборе тоже отданы Синей Орде: Тверь, Рязань, Смоленск и др.
-    {'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (34.6, 56.4),
+    {'key': 'rus-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (34.6, 56.4),
      'pts': [(30.0, 54.5), (36.0, 53.3), (42.0, 53.3), (44.5, 55.0), (47.0, 57.0), (47.0, 62.5), (30.0, 62.5)]},
+    # −100: Селевкиды к этому времени потеряли всё к востоку от Евфрата — эти земли у Парфии.
+    {'key': 'parthia-100', 'year': -100, 'from': 'Seleucid Kingdom', 'en': 'Parthia', 'n': 'Парфия', 'src_label': (37.3, 35.2),
+     'pts': [(39.8, 25.0), (61.0, 25.0), (61.0, 40.0), (39.8, 40.0)]},
 ]
 
 
@@ -143,18 +219,37 @@ def main():
             p = ft['properties']
             if p['en'] in FORCE_STATE: p['s'] = 1
             if p['en'] in SAME_AS: p['en'] = SAME_AS[p['en']]
-            if (y, p['en']) in RENAME: p['n'] = RENAME[(y, p['en'])]
         for c in CARVE:
-            if c['year'] != y or any(f['properties']['en'] == c['en'] for f in d['features']): continue
+            if c['year'] != y or any(f['properties'].get('fix') == c['key'] for f in d['features']): continue
             src = next(f for f in d['features'] if f['properties']['en'] == c['from'])
             region = hull(c['pts'])
             ins = carve(src, region)
             if not ins: continue
             src['properties']['a'] = max(0, src['properties']['a'] - round(sum(part_area(o) for o in ins)))
+            if c.get('src_label'): src['properties']['x'], src['properties']['y'] = c['src_label']
             a = round(sum(part_area(o) for o in ins)); x, yy = c.get('label') or centroid(max(ins, key=lambda o: area_km2(o[0]))[0])
             d['features'].append({'type': 'Feature', 'geometry': geom(ins), 'id': max(f['id'] for f in d['features']) + 1,
-                                  'properties': {'n': c['n'], 'en': c['en'], 'a': a, 's': 1, 'x': x, 'y': yy,
+                                  'properties': {'n': c['n'], 'en': c['en'], 'a': a, 's': 1, 'x': x, 'y': yy, 'fix': c['key'],
                                                  'c': int(hashlib.md5(c['en'].encode()).hexdigest(), 16) % 9}})
+        renamed = set()
+        for ft in d['features']:
+            p = ft['properties']
+            r = RENAME.get((y, p['en']))
+            if r and 'en' in r: renamed.add(r['en'])
+            if r and not p.get('fix'):
+                if r.get('en', p['en']) != p['en']: p.pop('pop', None)  # оценка населения относилась к прежнему государству
+                p.update(r)
+                p['c'] = int(hashlib.md5(p['en'].encode()).hexdigest(), 16) % 9
+        # после переименований одно государство может оказаться несколькими полигонами — сводим в один
+        for en in renamed:
+            same = [f for f in d['features'] if f['properties']['en'] == en and not f['properties'].get('fix')]
+            if len(same) < 2: continue
+            main_ = max(same, key=lambda f: f['properties']['a'])
+            parts = [pl for f in same for pl in polys(f['geometry'])]
+            main_['geometry'] = geom(parts)
+            main_['properties']['a'] = sum(f['properties']['a'] for f in same)
+            main_['properties']['n'] = RENAME_MAIN.get((y, en), main_['properties']['n'])
+            d['features'] = [f for f in d['features'] if f is main_ or f not in same]
         if json.dumps(d) != n0:
             open(path, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
             changed[y] = True
@@ -165,6 +260,12 @@ def main():
         row['states'] = sum(1 for f in fs if f['properties']['s']); row['all'] = len(fs)
     open(yp, 'w', encoding='utf-8').write(json.dumps(years, ensure_ascii=False, separators=(',', ':')))
     print('изменены срезы:', sorted(changed))
+    import glob as _g
+    have = {(int(os.path.basename(f)[:-5]), x['properties']['en']) for f in _g.glob(os.path.join(HIST, '*.json'))
+            for x in json.load(open(f, encoding='utf-8'))['features']}
+    new = {(y, r.get('en', e)) for (y, e), r in RENAME.items()}
+    miss = [k for k in RENAME if k not in have and (k[0], RENAME[k].get('en', k[1])) not in have]
+    if miss: print('ВНИМАНИЕ, правила без совпадений:', miss)
 
 
 if __name__ == '__main__':
