@@ -54,6 +54,7 @@ RENAME = {
     (1650, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
     (1700, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
     (1715, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
+    (1783, 'Poland'): {'n': 'Польша', 'c': 2},  # сливалась по цвету с Пруссией
     (1500, 'Poland-Lithuania'): {'n': 'Польша и Литва', 'c': 6},  # иначе сливается по цвету с Москвой
     (1400, 'Poland-Lithuania'): dict(_r('Польша', 'Poland'), c=6, x=19.6, y=51.4),  # Литва — отдельно, tools/hist_patches/1400-lithuania.json
 
@@ -133,6 +134,9 @@ CARVE = [
     # 1715: Ингрия, Эстляндия и Лифляндия заняты Россией в 1702–1710 гг. (Петербург основан в 1703 г.),
     # Выборг и Кексгольм — в 1710 г.; закреплены Ништадтским миром 1721 г. Финляндия (оккупация 1713–1721) остаётся у Швеции.
     # Граница — по карте «Российская империя при Петре I» (атлас «История России XVIII–XIX вв.», 1998, с. 2).
+    # 1800: Западная Галиция (Люблин, Радом, Краков, Седльце) по третьему разделу 1795 г. отошла Австрии, а не Пруссии
+    {'key': 'wgalicia-1800', 'year': 1800, 'from': 'Prussia', 'into': 'Austrian Empire',
+     'pts': [(19.3, 50.2), (19.3, 50.8), (21.2, 51.85), (21.6, 52.3), (23.2, 52.35), (24.2, 51.6), (24.2, 50.2)]},
     {'key': 'baltic-1715', 'year': 1715, 'from': 'Sweden', 'into': 'Tsardom of Muscovy',
      'pts': [(20.5, 56.3), (33.0, 56.3), (33.0, 59.9), (29.3, 59.9), (20.5, 59.65)]},
     {'key': 'karelia-1715', 'year': 1715, 'from': 'Sweden', 'into': 'Tsardom of Muscovy',
@@ -284,6 +288,7 @@ def _bbox(parts):
 
 def apply_patches(y, d):
     """→ True, если срез изменён."""
+    import numpy as np
     changed = False
     for fn in sorted(glob.glob(os.path.join(PATCH_DIR, '*.json'))):
         P = json.load(open(fn, encoding='utf-8'))
@@ -315,6 +320,24 @@ def apply_patches(y, d):
             else:
                 f['_drop'] = True
         d['features'] = [f for f in d['features'] if not f.pop('_drop', False)]
+        if P.get('merge'):  # заплатка присоединяется к уже существующему государству с этим en
+            dst = next((f for f in d['features'] if f['properties']['en'] == P['en']), None)
+            if dst is not None:
+                dp = polys(dst['geometry']); bx = _bbox(dp)
+                X0 = min(x0, bx[0] - CELL * 2); Y1 = max(y1, bx[3] + CELL * 2)
+                W = int((max(x0 + w * CELL, bx[2]) - X0) / CELL) + 5; Hh = int((Y1 - min(y1 - h * CELL, bx[1])) / CELL) + 5
+                big = _raster(dp, X0, Y1, W, Hh) > 0
+                # маска «new» (заплатка по суше) переносится в общую рамку
+                nm = np.zeros((Hh, W), bool); ox = int(round((x0 - X0) / CELL)); oy = int(round((Y1 - y1) / CELL))
+                nm[oy:oy + h, ox:ox + w] = new[:max(0, min(h, Hh - oy)), :max(0, min(w, W - ox))]
+                import cv2
+                u = (big | nm).astype(np.uint8)  # щели в пиксель-два между старым контуром и заплаткой — заделываем, но только у заплатки
+                near = cv2.dilate(nm.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+                u = (u > 0) | ((cv2.morphologyEx(u, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0) & near)
+                parts = _vector(u, X0, Y1)
+                dst['geometry'] = geom(parts); dst['properties']['a'] = round(sum(part_area(o) for o in parts))
+                changed = True
+                continue
         parts = _vector(new, x0, y1)
         lx, ly = P.get('label') or centroid(max(parts, key=lambda p: area_km2(p[0]))[0])
         d['features'].append({'type': 'Feature', 'geometry': geom(parts), 'id': max(f['id'] for f in d['features']) + 1,
