@@ -46,6 +46,7 @@ RENAME = {
     # В 1279 и 1300 годах полигон «Ryazan» покрывает почти все русские земли от Смоленска до Нижнего Новгорода.
     (1279, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
     (1300, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
+    (1400, 'Poland-Lithuania'): dict(_r('Польша', 'Poland'), c=6, x=19.6, y=51.4),  # Литва — отдельно, tools/hist_patches/1400-lithuania.json
 
     # −4000: в наборе стоят государства III тыс. до н. э. На их месте — культуры, которые были тогда.
     (-4000, 'Indus valley civilization'): _r('Ранние земледельцы долины Инда (Мехргарх)', 'Mehrgarh culture', CULT),
@@ -115,7 +116,7 @@ RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 
 
 CARVE = [
     # Остальные русские земли, которые в наборе тоже отданы Синей Орде: Тверь, Рязань, Смоленск и др.
-    {'key': 'rus-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (33.4, 55.0),
+    {'key': 'rus-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (35.4, 57.1),
      'pts': [(30.0, 54.5), (36.0, 53.3), (42.0, 53.3), (44.5, 55.0), (47.0, 57.0), (47.0, 62.5), (30.0, 62.5)]},
     # −100: Селевкиды к этому времени потеряли всё к востоку от Евфрата — эти земли у Парфии.
     {'key': 'parthia-100', 'year': -100, 'from': 'Seleucid Kingdom', 'en': 'Parthia', 'n': 'Парфия', 'src_label': (37.3, 35.2),
@@ -338,7 +339,7 @@ def main():
             if r and not p.get('fix'):
                 if r.get('en', p['en']) != p['en']: p.pop('pop', None)  # оценка населения относилась к прежнему государству
                 p.update(r)
-                p['c'] = int(hashlib.md5(p['en'].encode()).hexdigest(), 16) % 9
+                p['c'] = r.get('c', int(hashlib.md5(p['en'].encode()).hexdigest(), 16) % 9)
         # после переименований одно государство может оказаться несколькими полигонами — сводим в один
         for en in renamed:
             same = [f for f in d['features'] if f['properties']['en'] == en and not f['properties'].get('fix')]
