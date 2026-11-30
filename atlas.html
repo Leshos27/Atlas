@@ -770,7 +770,7 @@ function buildLabels() {
   const ink = dark ? '#e7eef5' : '#14263a', halo = dark ? 'rgba(10,24,38,.9)' : 'rgba(255,255,255,.92)';
   if (m === 'today' || m === 'resources') DATA.countries.features.forEach((f) => { const p = f.properties; if (p.lx != null) L.push({ x: p.lx, y: p.ly, t: p.n, a: p.a, pr: p.a, ink: m === 'resources' ? (dark ? '#9fb2c6' : '#55606c') : ink, halo, w: m === 'resources' ? 500 : 600, minPx: m === 'resources' ? 60 : 34 }); });
   if (m === 'history' || m === 'wars') histFeatures.forEach((f) => { const p = f.properties;
-    if (p.s) L.push({ x: p.x, y: p.y, t: p.n, a: p.a, pr: p.a, ink: m === 'wars' ? (dark ? '#9fb2c6' : '#4a5665') : ink, halo, w: m === 'wars' ? 500 : 600, minPx: m === 'wars' ? 60 : 30 });
+    if (p.s) L.push({ x: p.x, y: p.y, t: p.n, a: p.a, pr: 1e10 + p.a, ink: m === 'wars' ? (dark ? '#9fb2c6' : '#4a5665') : ink, halo, w: m === 'wars' ? 500 : 600, minPx: m === 'wars' ? 60 : 30 });
     else if (m === 'history' && S.peoples) L.push({ x: p.x, y: p.y, t: p.n, a: p.a, pr: p.a / 50, ink: dark ? '#9fb2c6' : '#4a5665', halo, w: 400, it: 1, minPx: 70 }); });
   if (m === 'wars' && S.war) warPhases().forEach((ph) => {
     ph.b.forEach((b) => L.push({ x: b[0], y: b[1], t: b[2], pr: 1e12, ink, halo, w: 700, dy: -13, size: 12.5, max: 22 }));
