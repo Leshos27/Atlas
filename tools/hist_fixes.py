@@ -46,6 +46,14 @@ RENAME = {
     # В 1279 и 1300 годах полигон «Ryazan» покрывает почти все русские земли от Смоленска до Нижнего Новгорода.
     (1279, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
     (1300, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
+    # в 1650–1715 гг. Речь Посполитая, Швеция и Австрия были одного цвета
+    (1650, 'Polish–Lithuanian Commonwealth'): {'n': 'Речь Посполитая', 'c': 2},
+    (1700, 'Polish–Lithuanian Commonwealth'): {'n': 'Речь Посполитая', 'c': 2},
+    (1715, 'Polish–Lithuanian Commonwealth'): {'n': 'Речь Посполитая', 'c': 2},
+    # Большая Ногайская Орда распалась в 1630-х; заволжские степи заняли калмыки (Калмыцкое ханство, 1630–1771)
+    (1650, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
+    (1700, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
+    (1715, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
     (1500, 'Poland-Lithuania'): {'n': 'Польша и Литва', 'c': 6},  # иначе сливается по цвету с Москвой
     (1400, 'Poland-Lithuania'): dict(_r('Польша', 'Poland'), c=6, x=19.6, y=51.4),  # Литва — отдельно, tools/hist_patches/1400-lithuania.json
 
@@ -122,6 +130,13 @@ CARVE = [
     # −100: Селевкиды к этому времени потеряли всё к востоку от Евфрата — эти земли у Парфии.
     {'key': 'parthia-100', 'year': -100, 'from': 'Seleucid Kingdom', 'en': 'Parthia', 'n': 'Парфия', 'src_label': (37.3, 35.2),
      'pts': [(39.8, 25.0), (61.0, 25.0), (61.0, 40.0), (39.8, 40.0)]},
+    # 1715: Ингрия, Эстляндия и Лифляндия заняты Россией в 1702–1710 гг. (Петербург основан в 1703 г.),
+    # Выборг и Кексгольм — в 1710 г.; закреплены Ништадтским миром 1721 г. Финляндия (оккупация 1713–1721) остаётся у Швеции.
+    # Граница — по карте «Российская империя при Петре I» (атлас «История России XVIII–XIX вв.», 1998, с. 2).
+    {'key': 'baltic-1715', 'year': 1715, 'from': 'Sweden', 'into': 'Tsardom of Muscovy',
+     'pts': [(20.5, 56.3), (33.0, 56.3), (33.0, 59.9), (29.3, 59.9), (20.5, 59.65)]},
+    {'key': 'karelia-1715', 'year': 1715, 'from': 'Sweden', 'into': 'Tsardom of Muscovy',
+     'pts': [(27.6, 60.45), (28.9, 61.4), (31.4, 62.6), (33.0, 62.6), (33.0, 59.9), (29.3, 59.9)]},
 ]
 
 
@@ -327,6 +342,17 @@ def main():
             if not ins: continue
             src['properties']['a'] = max(0, src['properties']['a'] - round(sum(part_area(o) for o in ins)))
             if c.get('src_label'): src['properties']['x'], src['properties']['y'] = c['src_label']
+            if c.get('into'):  # вырезанное отходит к уже существующему государству
+                dst = next(f for f in d['features'] if f['properties']['en'] == c['into'])
+                pp = polys(dst['geometry']) + ins  # сливаем растром, чтобы не было шва по старой границе
+                x0, y0, x1, y1 = _bbox(pp); x0 -= CELL * 2; y1 += CELL * 2
+                w = int((x1 - x0) / CELL) + 5; h = int((y1 - y0) / CELL) + 5
+                parts = _vector(_raster(pp, x0, y1, w, h) > 0, x0, y1)
+                dst['geometry'] = geom(parts); dst['properties']['a'] = round(sum(part_area(o) for o in parts))
+                sp = polys(src['geometry']); x0, y0, x1, y1 = _bbox(sp); x0 -= CELL * 2; y1 += CELL * 2  # и исходное — без дырок-заглушек
+                parts = _vector(_raster(sp, x0, y1, int((x1 - x0) / CELL) + 5, int((y1 - y0) / CELL) + 5) > 0, x0, y1)
+                src['geometry'] = geom(parts); src['properties']['a'] = round(sum(part_area(o) for o in parts))
+                continue
             a = round(sum(part_area(o) for o in ins)); x, yy = c.get('label') or centroid(max(ins, key=lambda o: area_km2(o[0]))[0])
             d['features'].append({'type': 'Feature', 'geometry': geom(ins), 'id': max(f['id'] for f in d['features']) + 1,
                                   'properties': {'n': c['n'], 'en': c['en'], 'a': a, 's': 1, 'x': x, 'y': yy, 'fix': c['key'],
