@@ -9,8 +9,10 @@
 2. RENAME — подписи, ошибочные только в отдельных срезах.
 3. CARVE — государства, которых нет в срезе: их территория вырезается из соседнего полигона
    по приблизительному контуру (точность — как у исходных карт, BORDERPRECISION 1).
+4. PATCHES (tools/hist_patches/*.json) — контуры, обведённые по картам атласов: вырезаются из всех
+   полигонов среза и добавляются отдельным государством. Нужны numpy и opencv-python.
 """
-import hashlib, json, math, os
+import glob, hashlib, json, math, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 HIST = os.path.join(ROOT, 'data', 'hist')
@@ -112,11 +114,6 @@ RENAME = {
 RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 'Омейядский халифат'}
 
 CARVE = [
-    # В 1400 году Великого княжества Московского в наборе нет: его земли отданы Синей Орде.
-    # Контур — Москва, Коломна, Владимир, Кострома, Галич, Белоозеро, Нижний Новгород и Муром (присоединены в 1392 г.).
-    {'key': 'moscow-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Grand Duchy of Moscow', 'n': 'Великое княжество Московское',
-     'pts': [(35.2, 55.3), (37.4, 54.75), (39.2, 54.95), (42.0, 55.2), (45.8, 55.6), (46.3, 57.2),
-             (43.5, 59.3), (40.5, 60.3), (37.3, 60.4), (36.0, 57.3)]},
     # Остальные русские земли, которые в наборе тоже отданы Синей Орде: Тверь, Рязань, Смоленск и др.
     {'key': 'rus-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (34.6, 56.4),
      'pts': [(30.0, 54.5), (36.0, 53.3), (42.0, 53.3), (44.5, 55.0), (47.0, 57.0), (47.0, 62.5), (30.0, 62.5)]},
@@ -210,6 +207,87 @@ def geom(parts):
     return {'type': 'Polygon', 'coordinates': parts[0]} if len(parts) == 1 else {'type': 'MultiPolygon', 'coordinates': parts}
 
 
+# ---------- заплатки по картам атласов (растровые операции, шаг 0,02°) ----------
+PATCH_DIR = os.path.join(ROOT, 'tools', 'hist_patches')
+CELL = 0.02
+
+
+def _rings_of(g):
+    return [pl for pl in polys(g)]
+
+
+def _raster(parts, x0, y0, w, h):
+    import cv2, numpy as np
+    m = np.zeros((h, w), np.uint8)
+    for pl in parts:
+        outer = np.array([[(x - x0) / CELL, (y0 - y) / CELL] for x, y in pl[0]], np.int32)
+        cv2.fillPoly(m, [outer], 1)
+        for hole in pl[1:]:
+            cv2.fillPoly(m, [np.array([[(x - x0) / CELL, (y0 - y) / CELL] for x, y in hole], np.int32)], 0)
+    return m
+
+
+def _vector(m, x0, y0):
+    import cv2
+    cs, hier = cv2.findContours(m.astype('uint8'), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    parts = []
+    if hier is None: return parts
+    to = lambda c: [[round(x0 + (p[0][0] + .5) * CELL, 3), round(y0 - (p[0][1] + .5) * CELL, 3)] for p in c]
+    for i, c in enumerate(cs):
+        if hier[0][i][3] != -1 or cv2.contourArea(c) < 3: continue
+        c = cv2.approxPolyDP(c, 0.6, True)
+        if len(c) < 3: continue
+        ring = to(c); ring.append(ring[0]); part = [ring]
+        j = hier[0][i][2]
+        while j != -1:
+            hc = cv2.approxPolyDP(cs[j], 0.6, True)
+            if len(hc) >= 3 and cv2.contourArea(cs[j]) >= 3:
+                hr = to(hc); hr.append(hr[0]); part.append(hr)
+            j = hier[0][j][0]
+        parts.append(part)
+    return parts
+
+
+def _bbox(parts):
+    xs = [x for pl in parts for x, y in pl[0]]; ys = [y for pl in parts for x, y in pl[0]]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def apply_patches(y, d):
+    """→ True, если срез изменён."""
+    changed = False
+    for fn in sorted(glob.glob(os.path.join(PATCH_DIR, '*.json'))):
+        P = json.load(open(fn, encoding='utf-8'))
+        key = 'patch:' + os.path.basename(fn)[:-5]
+        if P['year'] != y or any(f['properties'].get('fix') == key for f in d['features']): continue
+        pp = polys(P['geometry']); px0, py0, px1, py1 = _bbox(pp)
+        hit = [f for f in d['features'] if (lambda b: b[0] < px1 and b[2] > px0 and b[1] < py1 and b[3] > py0)(_bbox(polys(f['geometry'])))]
+        allb = [_bbox(polys(f['geometry'])) for f in hit] + [(px0, py0, px1, py1)]
+        x0 = min(b[0] for b in allb) - CELL * 2; y1 = max(b[3] for b in allb) + CELL * 2
+        w = int((max(b[2] for b in allb) - x0) / CELL) + 3; h = int((y1 - min(b[1] for b in allb)) / CELL) + 3
+        pm = _raster(pp, x0, y1, w, h)
+        land = sum(_raster(polys(f['geometry']), x0, y1, w, h) for f in hit) > 0
+        new = (pm > 0) & land  # заплатка — только по суше, уже занятой в срезе
+        for f in hit:
+            fm = _raster(polys(f['geometry']), x0, y1, w, h)
+            if not (fm & new).any(): continue
+            rest = fm & ~new
+            parts = _vector(rest, x0, y1)
+            if parts:
+                f['geometry'] = geom(parts); f['properties']['a'] = round(sum(part_area(p) for p in parts))
+            else:
+                f['_drop'] = True
+        d['features'] = [f for f in d['features'] if not f.pop('_drop', False)]
+        parts = _vector(new, x0, y1)
+        lx, ly = P.get('label') or centroid(max(parts, key=lambda p: area_km2(p[0]))[0])
+        d['features'].append({'type': 'Feature', 'geometry': geom(parts), 'id': max(f['id'] for f in d['features']) + 1,
+                              'properties': {'n': P['n'], 'en': P['en'], 'a': round(sum(part_area(p) for p in parts)), 's': 1,
+                                             'x': lx, 'y': ly, 'fix': key,
+                                             'c': P.get('c', int(hashlib.md5(P['en'].encode()).hexdigest(), 16) % 9)}})
+        changed = True
+    return changed
+
+
 def main():
     changed = {}
     for fn in sorted(os.listdir(HIST)):
@@ -231,6 +309,7 @@ def main():
             d['features'].append({'type': 'Feature', 'geometry': geom(ins), 'id': max(f['id'] for f in d['features']) + 1,
                                   'properties': {'n': c['n'], 'en': c['en'], 'a': a, 's': 1, 'x': x, 'y': yy, 'fix': c['key'],
                                                  'c': int(hashlib.md5(c['en'].encode()).hexdigest(), 16) % 9}})
+        apply_patches(y, d)
         renamed = set()
         for ft in d['features']:
             p = ft['properties']
