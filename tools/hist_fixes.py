@@ -43,6 +43,17 @@ def _r(n, en=None, s=None):
 
 CULT, STATE = 0, 1
 RENAME = {
+    # в исходных данных Великобритания ошибочно подписана «Южная Георгия и Южные Сандвичевы острова»
+    (1715, 'United Kingdom'): _r('Великобритания'),
+    (1783, 'United Kingdom'): _r('Великобритания'),
+    (1800, 'United Kingdom'): _r('Великобритания'),
+    (1938, 'United Kingdom'): _r('Великобритания'),
+    (1945, 'United Kingdom'): _r('Великобритания'),
+    (1960, 'United Kingdom'): _r('Великобритания'),
+    (1994, 'United Kingdom'): _r('Великобритания'),
+    (2000, 'United Kingdom'): _r('Великобритания'),
+    (2010, 'United Kingdom'): _r('Великобритания'),
+    (1815, 'United Kingdom'): _r('Британский Гондурас (Великобритания)', 'British Honduras'),
     # В 1279 и 1300 годах полигон «Ryazan» покрывает почти все русские земли от Смоленска до Нижнего Новгорода.
     (1279, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
     (1300, 'Ryazan'): _r('Русские княжества (под властью Золотой Орды)'),
@@ -517,6 +528,9 @@ def main():
         if json.dumps(d) != n0:
             open(path, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
             changed[y] = True
+    # соседи не должны быть одного или похожего цвета
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hist_colors; hist_colors.recolor_all()
     # число государств в срезе для шкалы времени
     yp = os.path.join(ROOT, 'data', 'years.json'); years = json.load(open(yp, encoding='utf-8'))
     for row in years:
