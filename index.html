@@ -309,6 +309,10 @@ const S = { mode: 'today', base: 'relief', proj: 'mercator', yi: 0, peoples: fal
   res: new Set(['oil', 'gas']), field: 'wind', picked: null, prevBase: null, speed: 1, fieldLabels: true, waterUser: null, citiesUser: null };
 const showWater = () => S.waterUser != null ? S.waterUser : S.mode !== 'fields';
 const showCities = () => S.citiesUser != null ? S.citiesUser : (S.mode === 'today' || S.mode === 'resources');
+/* исторический срез для городов: показываем только существовавшие к этому году, со старыми названиями */
+const cityY = () => S.mode === 'history' ? DATA.years[S.yi] && DATA.years[S.yi].y : S.mode === 'wars' && S.war ? S.war.hist : null;
+const cityAlive = (q, y) => y == null ? !q.hist : q.f <= y && (q.e == null || q.e > y);
+const cityName = (q, y) => { if (y != null && q.hn) for (const [b, n] of q.hn) if (y < b) return n; return q.n; };
 let riverLabels = [], zBucket = -1;
 let DATA = { water: null, cities: null, countries: null, years: [], content: null, hist: {}, wind: null, cur: null };
 let histFeatures = [], labels = [], playing = null, hoverRef = null;
@@ -424,7 +428,12 @@ function zoomFilters(force) {
   const z = map.getZoom(), b = Math.floor(z * 5);
   if (b === zBucket && force !== true) return; zBucket = b;
   map.setFilter('river', ['all', ['==', ['get', 'k'], 'r'], ['<=', ['get', 'mz'], z]]);
-  map.setFilter('city', ['<=', ['get', 'mz'], z]);
+  const cy = cityY();
+  map.setFilter('city', cy == null ? ['all', ['<=', ['get', 'mz'], z], ['!', ['has', 'hist']]]
+    : ['all', ['<=', ['get', 'mz'], z], ['<=', ['get', 'f'], cy], ['>', ['coalesce', ['get', 'e'], 99999], cy]]);
+  if (map.getLayer('city')) { const h = cy != null, cap = (a, b) => h ? b : ['case', ['==', ['get', 'cap'], 1], a, b];
+    map.setPaintProperty('city', 'circle-radius', cap(4.2, 3)); map.setPaintProperty('city', 'circle-color', cap('#ffffff', '#22303f'));
+    map.setPaintProperty('city', 'circle-stroke-color', cap('#b3261e', '#ffffff')); map.setPaintProperty('city', 'circle-stroke-width', cap(2.2, 1.2)); }
 }
 /* ---------- состояние -> карта ---------- */
 function show(id, on) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); }
@@ -487,7 +496,7 @@ function loadYear(y) {
     const want = S.mode === 'wars' ? S.war && S.war.hist : DATA.years[S.yi].y;
     if (want !== y) return;
     histFeatures = d.features; hoverRef = null;
-    map.getSource('hist').setData(d); map.getSource('hcap').setData(capsGeo()); renderTimeline(); if (S.mode === 'history') renderPanel(); buildLabels();
+    map.getSource('hist').setData(d); map.getSource('hcap').setData(capsGeo()); renderTimeline(); if (S.mode === 'history') renderPanel(); zoomFilters(true); buildLabels();
     if (pendingState && S.mode === 'history') { const f = d.features.find((x) => x.properties.en === pendingState); pendingState = null; if (f) { pick(f.properties); flyTo(f.properties.x, f.properties.y, f.properties.a); } }
   };
   if (DATA.hist[y]) return done(DATA.hist[y]);
@@ -746,7 +755,9 @@ function hover(pt, click) {
   let html;
   if (f.source === 'ctry') html = countryCard(p).replace('<h2>', '<h3>').replace('</h2>', '</h3>');
   else if (f.source === 'hist') html = histCard(p, false).replace('<h2>', '<h3>').replace('</h2>', '</h3>');
-  else if (f.source === 'cities') html = `<h3>${esc(p.n)}</h3><p class="sub">${p.cap ? 'Столица' : 'Город'}${p.c ? ' · ' + esc(p.c) : ''}</p><dl class="facts"><dt>Население агломерации</dt><dd>${p.pop ? fmtPop(p.pop) : '—'}</dd></dl>`;
+  else if (f.source === 'cities') { const cy = cityY(), hn = cityName(p, cy), fy = p.f != null && p.f !== 1880 ? `<dt>Основан</dt><dd>${p.f < 0 ? 'около ' + fmtYear(p.f) : fmtYear(p.f)}</dd>` : '';
+    html = p.hist ? `<h3>${esc(p.n)}</h3><p class="sub">Исторический город</p><dl class="facts">${fy}${p.e && p.e < 9999 ? `<dt>Упадок / разрушение</dt><dd>${fmtYear(p.e)}</dd>` : ''}</dl>`
+      : `<h3>${esc(hn)}</h3><p class="sub">${hn !== p.n ? 'Сейчас: ' + esc(p.n) + ' · ' : ''}${p.cap && cy == null ? 'Столица' : 'Город'}${p.c ? ' · ' + esc(p.c) : ''}</p><dl class="facts">${fy}<dt>Население агломерации (сейчас)</dt><dd>${p.pop ? fmtPop(p.pop) : '—'}</dd></dl>`; }
   else if (f.source === 'water') html = p.k === 'r' ? `<h3>${esc(p.n)}</h3><p class="sub" style="margin:0">${/канал/i.test(p.n) ? 'Канал' : 'Река'}</p>`
     : `<h3>${esc(p.n)}</h3><p class="sub">${/водохранилище/i.test(p.n) ? 'Водохранилище' : /море|залив/i.test(p.n) ? 'Водоём' : 'Озеро'}</p><dl class="facts"><dt>Площадь</dt><dd>≈ ${fmtArea(p.a)}</dd></dl>`;
   else if (f.source === 'res') html = `<h3>${esc(p.rn)}</h3><p class="sub" style="margin:0">${esc(p.n)}</p>`;
@@ -827,7 +838,9 @@ function buildLabels() {
     else DATA.content.winds.forEach((c) => L.push({ x: c[0], y: c[1], t: c[2], pr: 1e9, ink: '#ffffff', pill: 1, w: 700, size: 13, max: 18, minZ: c[3] || 0 }));
   }
   const wInk = dark ? '#8fc4f0' : '#1b5a96';
-  if (showCities()) DATA.cities.features.forEach((f) => { const q = f.properties, c = f.geometry.coordinates; L.push({ x: c[0], y: c[1], t: q.n, pr: 5e9 + q.pop + (q.cap ? 3e7 : 0), ink, halo, w: q.cap ? 700 : 500, dy: -11, size: q.cap ? 12 : 11.5, minZ: q.mz, max: 20 }); });
+  const cy = cityY(), hc = cy != null;
+  if (showCities()) DATA.cities.features.forEach((f) => { const q = f.properties, c = f.geometry.coordinates; if (!cityAlive(q, cy)) return; const cp = q.cap && !hc;
+    L.push({ x: c[0], y: c[1], t: cityName(q, cy), pr: 5e9 + q.pop + (cp ? 3e7 : 0) + (q.hist ? 2e7 : 0), ink, halo, w: cp ? 700 : 500, dy: -11, size: cp ? 12 : 11.5, minZ: q.mz, max: 20 }); });
   if (showWater()) {
     riverLabels.forEach((r) => L.push({ x: r.x, y: r.y, t: r.t, pr: 4e9 - r.mz * 1e8, ink: wInk, halo, w: 500, it: 1, size: 11.5, minZ: r.mz + 0.7, max: 20 }));
     DATA.water.features.forEach((f) => { const q = f.properties; if (q.k === 'l' && q.n && q.a > 2500) L.push({ x: q.x, y: q.y, t: q.n, a: q.a * 6, pr: 3e9 + q.a, ink: wInk, halo, w: 500, it: 1, minPx: 34, fix: 11.5 }); });
