@@ -233,6 +233,14 @@ T.update({'Principality of Tver': [(1300, 'Тверь')], 'Principality of Peres
           'Principality of Murom': [(1300, 'Муром')], 'Principality of Ryazan': [(1300, 'Переяславль-Рязанский')]})
 
 
+# дополнительные столицы (tools/hist_capitals_more.py)
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hist_capitals_more import C2, T2, SKIP
+for _k, _v in C2.items(): C.setdefault(_k, _v)
+for _k, _v in T2.items(): T.setdefault(_k, _v)
+
+
 def build():
     out = {}
     for en, rows in T.items():
