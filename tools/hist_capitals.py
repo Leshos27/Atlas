@@ -240,11 +240,34 @@ from hist_capitals_more import C2, T2, SKIP
 for _k, _v in C2.items(): C.setdefault(_k, _v)
 for _k, _v in T2.items(): T.setdefault(_k, _v)
 
+# --- ревизия, декабрь 2026 ---
+for _f in json.load(open(os.path.join(ROOT, 'data', 'cities.json'), encoding='utf-8'))['features']:
+    C.setdefault(_f['properties']['n'], tuple(_f['geometry']['coordinates']))
+C.update({'Хака': (-0.55, 42.57), 'Биоград': (15.44, 43.94), 'Нин': (15.19, 44.24), 'Севтополь': (25.35, 42.62), 'Гургандж (Ургенч)': (59.15, 42.33),
+          'Митла': (-96.36, 16.93), 'Преслав': (26.82, 43.16), 'Ниоро': (-9.60, 15.23), 'Зви-ДаМбахуру': (30.70, -16.60),
+          'ставка кагана (Хринг)': (19.90, 46.90), 'Каунас': (23.90, 54.90), 'Рей': (51.43, 35.59), 'Шираз': (52.54, 29.61)})
+T.update({
+    'Odrysian Kingdom': [(-400, 'Севтополь')], 'Bulgar Khanate': [(681, 'Плиска'), (893, 'Преслав')], 'Croatia': [(925, 'Биоград'), (1102, 'Загреб')],
+    'Aragón': [(1000, 'Хака'), (1118, 'Сарагоса')], 'Buwayhid Emirates': [(945, 'Шираз')], 'Khwarazmian Empire': [(1200, 'Гургандж (Ургенч)')],
+    'Zapotec Empire': [(1279, 'Митла')], 'Avars': [(568, 'ставка кагана (Хринг)')], 'Wadai Empire': [(1850, 'Абеше')],
+    'Papua New Guinea': [(1500, None), (1884, 'Порт-Морсби')], 'Madagascar': [(1000, None), (1794, 'Антананариву')],
+    'Merina Kingdom': [(1000, None), (1610, 'Антананариву')], 'Senegal': [(1530, None), (1659, 'Сен-Луи'), (1945, 'Дакар')],
+    'Mali': [(1235, 'Ниани')], 'Early Mali': [(1000, None)], 'French Sudan': [(1908, 'Бамако')], 'Republic of Mali': [(1960, 'Бамако')],
+    'Egypt (modern)': [(1715, 'Каир')], 'Qajar Iran': [(1783, 'Шираз'), (1796, 'Тегеран')],
+    'Hungary': [(1100, 'Эстергом'), (1300, 'Буда'), (1873, 'Будапешт')],
+    'Lithuania': [(1279, 'Кернаве'), (1300, 'Тракай'), (1323, 'Вильно'), (1920, 'Каунас'), (1990, 'Вильнюс')],
+    'Zimbabwe': [(1890, 'Солсбери (Хараре)'), (1982, 'Хараре')], 'Mongolia': [(1914, 'Улан-Батор (Урга)'), (1924, 'Улан-Батор')],
+    'Moldova': [(1400, 'Сучава'), (1565, 'Яссы'), (1991, 'Кишинёв')], 'Montenegro': [(1715, 'Цетине'), (1946, 'Подгорица')],
+    'Kuwait': [(1914, 'Эль-Кувейт')], 'Burma': [(1783, 'Амарапура'), (1857, 'Мандалай'), (1885, 'Рангун'), (1989, 'Янгон'), (2006, 'Нейпьидо')],
+    'Equatorial Guinea': [(1880, 'Санта-Исабель (Малабо)'), (1973, 'Малабо')], 'Montserrat': [(1715, 'Плимут (Монтсеррат)'), (1997, 'Брейдс')],
+    'Anguilla': [(1715, 'Те-Валли')],
+})
+
 
 def build():
     out = {}
     for en, rows in T.items():
-        out[en] = [[row[0]] + c(*row[1:]) for row in sorted(rows)]
+        out[en] = [[row[0]] + (c(*row[1:]) if row[1] else [None, None, None]) for row in sorted(rows, key=lambda r: r[0])]
     p = os.path.join(ROOT, 'data', 'hist_capitals.json')
     json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return out
