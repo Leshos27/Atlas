@@ -461,7 +461,7 @@ function capsGeo() {
   if (!DATA.caps) return { type: 'FeatureCollection', features: F };
   histFeatures.forEach((f) => { const p = f.properties, rows = p.s && DATA.caps[p.en]; if (!rows) return;
     let r = rows[0]; rows.forEach((q) => { if (q[0] <= y) r = q; });
-    const k = r[1] + r[2]; if (seen.has(k)) return; seen.add(k);
+    if (!r[1]) return; const k = r[1] + r[2]; if (seen.has(k)) return; seen.add(k);
     F.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[3]] }, properties: { n: r[1], a: p.a } }); });
   return { type: 'FeatureCollection', features: F };
 }
