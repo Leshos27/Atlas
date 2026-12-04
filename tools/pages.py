@@ -115,6 +115,7 @@ cities = json.load(open('data/cities.json'))['features']
 water = json.load(open('data/water.json'))['features']
 content = json.load(open('data/content.json'))
 GEO = Countries(countries)
+ISO_IDX = {f['properties']['iso']: i for i, f in enumerate(countries)}
 
 used = set()
 def uniq(s):
@@ -137,7 +138,7 @@ res_by_c = collections.defaultdict(list)
 site_country = {}
 for r in content['resources']:
     for s in r['s']:
-        i = country_of(s[0], s[1])
+        i = ISO_IDX.get('RUS') if 'Штокман' in s[2] else country_of(s[0], s[1])  # месторождение далеко от берега, на шельфе России
         site_country[(r['id'], s[2])] = i
         if i is not None:
             res_by_c[i].append((r, s))
@@ -397,8 +398,9 @@ for r in content['resources']:
           f'{r["n"]} на карте мира: крупнейшие районы добычи и производства по странам.', [('resursy/', 'Ресурсы'), (None, r['n'])], body)
 
 # ---------- ветры и течения ----------
-cur_warm = sorted({c[2] for c in content['currents'] if c[3] == 'w'})
-cur_cold = sorted({c[2] for c in content['currents'] if c[3] == 'c'})
+NOT_CURRENT = ('море', 'круговорот')  # подписи круговоротов на карте — не течения
+cur_warm = sorted({c[2] for c in content['currents'] if c[3] == 'w' and not any(w in c[2] for w in NOT_CURRENT)})
+cur_cold = sorted({c[2] for c in content['currents'] if c[3] == 'c' and not any(w in c[2] for w in NOT_CURRENT)})
 body = f'''<h1>Ветры и океанские течения</h1>
 <p class="lead">Воздух и вода переносят тепло от экватора к полюсам. Из-за этого возникают постоянные ветры и течения, которые определяют климат целых континентов.</p>
 {maplink('../', {'mode': 'fields', 'field': 'wind'}, 'Карта ветров')} {maplink('../', {'mode': 'fields', 'field': 'cur'}, 'Карта течений')}
@@ -410,7 +412,7 @@ body = f'''<h1>Ветры и океанские течения</h1>
 <h2>Как устроены океанские течения</h2>
 <p>Поверхностные течения разгоняются постоянными ветрами. Пассаты гонят воду на запад вдоль экватора, западные ветры — на восток в умеренных широтах. Берега материков замыкают эти потоки в огромные круговороты: в Северном полушарии вода в них движется по часовой стрелке, в Южном — против.</p>
 <p><b>Тёплые течения</b> несут воду от экватора к полюсам и смягчают климат. Благодаря Гольфстриму и Северо-Атлантическому течению в Норвегии и на Кольском полуострове не замерзают порты за Полярным кругом. <b>Холодные течения</b> идут от полюсов к экватору. Вдоль их берегов мало дождей, поэтому там лежат прибрежные пустыни — Атакама у Перуанского течения и Намиб у Бенгельского.</p>
-<p>Самое мощное течение Земли — <b>Течение Западных Ветров</b>: оно непрерывным кольцом огибает Антарктиду.</p>
+<p>Самое мощное течение Земли — <b>Течение Западных Ветров</b> (Антарктическое циркумполярное течение): оно непрерывным кольцом огибает Антарктиду.</p>
 <h2>Тёплые течения на карте</h2><ul class="cols">{''.join(f'<li>{E(n)}</li>' for n in cur_warm)}</ul>
 <h2>Холодные течения на карте</h2><ul class="cols">{''.join(f'<li>{E(n)}</li>' for n in cur_cold)}</ul>
 <p class="note">На карте атласа показан снимок ветров и течений за 31 января 2014 года: зима Северного полушария.</p>'''
