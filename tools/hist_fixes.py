@@ -45,6 +45,50 @@ CULT, STATE = 0, 1
 # объекты, которые не государства и не народы (озёра, мусор): убираются из среза
 DROP = {(-100, 'Hövsgöl Nuur'), (700, 'Lake Vygozero'), (700, 'Lake Segozerskoye'), (-200, '?'), (1500, 'Denmark-Norway')}
 RENAME = {
+    (1200, 'Liao'): _r('Империя Цзинь (чжурчжэни)', 'Jin Empire'),  # Ляо пала в 1125 г.; к 1200 г. Маньчжурия и Северный Китай — империя Цзинь
+    (1279, 'Seljuk Caliphate'): _r('Румский султанат', 'Sultanate of Rum'),
+    (1300, 'Seljuk Caliphate'): _r('Румский султанат', 'Sultanate of Rum'),
+    (1400, 'Seljuk Caliphate'): _r('Анатолийские бейлики (Караман)', 'Karamanids'),
+    (1279, 'Srivijaya Empire'): _r('Малайю (Дхармасрая)', 'Melayu Kingdom'),
+    (1300, 'Srivijaya Empire'): _r('Малайю (Дхармасрая)', 'Melayu Kingdom'),
+    (1400, 'Srivijaya Empire'): _r('Малайю (Дхармасрая)', 'Melayu Kingdom'),
+    (1600, 'Inca Empire'): _r('Народы Анд (бывшая империя инков)', 'Andean peoples', 0),
+    (1400, 'Great Khanate'): _r('Северная Юань', 'Northern Yuan'),
+    (1914, 'Manchu Empire'): _r('Китайская Республика', 'Republic of China'),
+    (900, 'Tibetan Empire'): _r('Тибетские княжества (после распада империи)', 'Tibetan principalities'),
+    (400, 'Franks'): _r('Салические франки', 'Salian Franks', 0),
+    (1920, 'USSR'): _r('РСФСР и советские республики', 'RSFSR'),
+    (1530, 'Tsardom of Muscovy'): _r('Великое княжество Московское (Русское государство)', 'Grand Duchy of Moscow'),
+    (1500, 'Chagatai Khanate'): _r('Моголистан', 'Moghulistan'),
+    (1815, 'Maratha Confederacy'): _r('Маратхские княжества (под влиянием Британии)', 'Maratha states'),
+    (1600, 'Poland-Lithuania'): _r('Речь Посполитая', 'Polish–Lithuanian Commonwealth'),
+    (1783, 'Poland'): _r('Речь Посполитая', 'Polish–Lithuanian Commonwealth'),
+    (1500, 'Poland-Lithuania'): _r('Польша и Литва (личная уния)', 'Poland and Lithuania'),
+    (1530, 'Poland-Lithuania'): _r('Польша и Литва (личная уния)', 'Poland and Lithuania'),
+    (1880, 'Germany'): _r('Германская империя', 'German Empire'),
+    (1900, 'Germany'): _r('Германская империя', 'German Empire'),
+    (1930, 'United Kingdom of Great Britain and Ireland'): _r('Великобритания', 'United Kingdom'),
+    (1600, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1650, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1700, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1715, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1783, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1800, 'Songhai'): _r('Денди (наследник Сонгай)', 'Dendi Kingdom'),
+    (1650, 'Austrian Empire'): _r('Габсбургская монархия', 'Habsburg Monarchy'),
+    (1700, 'Austrian Empire'): _r('Габсбургская монархия', 'Habsburg Monarchy'),
+    (1715, 'Austrian Empire'): _r('Габсбургская монархия', 'Habsburg Monarchy'),
+    (1783, 'Austrian Empire'): _r('Габсбургская монархия', 'Habsburg Monarchy'),
+    (1800, 'Austrian Empire'): _r('Габсбургская монархия', 'Habsburg Monarchy'),
+    (1279, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1300, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1400, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1500, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1530, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1600, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1650, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1700, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1715, 'France'): _r('Королевство Франция', 'Kingdom of France'),
+    (1783, 'France'): _r('Королевство Франция', 'Kingdom of France'),
     (1000, 'Mali'): _r('Мандинго (ранний Мали)', 'Early Mali'),
     (1100, 'Mali'): _r('Мандинго (ранний Мали)', 'Early Mali'),
     (1200, 'Mali'): _r('Мандинго (ранний Мали)', 'Early Mali'),
@@ -189,7 +233,6 @@ RENAME = {
     (1715, 'Nogai Horde'): _r('Калмыцкое ханство', 'Kalmyk Khanate'),
     (1880, 'Bokhara Khanate'): _r('Туркмены (Ахал-Теке, Мерв)', 'Turkmen tribes', 0),  # в наборе так подписан Закаспий; Бухара — tools/hist_patches/1880-bukhara.json
     # XX век: имена
-    (1920, 'USSR'): {'n': 'РСФСР и советские республики'},  # СССР образован в декабре 1922 г.
     (1930, 'White Russia'): _r('СССР', 'USSR'),
     (1930, 'Far Eastern SSR'): _r('СССР', 'USSR'),  # ДВР вошла в РСФСР в 1922 г.
     (1930, 'Armenia'): _r('СССР', 'USSR'), (1930, 'Georgia'): _r('СССР', 'USSR'), (1930, 'Azerbaijan'): _r('СССР', 'USSR'),
@@ -227,8 +270,6 @@ RENAME = {
     (1930, 'Danzig'): {'n': 'Вольный город Данциг'},
     (1920, 'East Prussia'): {'n': 'Восточная Пруссия (Германия)'},
     (1930, 'East Prussia'): {'n': 'Восточная Пруссия (Германия)'},
-    (1783, 'Poland'): {'n': 'Польша', 'c': 2},  # сливалась по цвету с Пруссией
-    (1500, 'Poland-Lithuania'): {'n': 'Польша и Литва', 'c': 6},  # иначе сливается по цвету с Москвой
     (1400, 'Poland-Lithuania'): dict(_r('Польша', 'Poland'), c=6, x=19.6, y=51.4),  # Литва — отдельно, tools/hist_patches/1400-lithuania.json
 
     # −4000: в наборе стоят государства III тыс. до н. э. На их месте — культуры, которые были тогда.
@@ -298,6 +339,10 @@ RENAME = {
 RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 'Омейядский халифат'}
 
 CARVE = [
+    # 1200: в исходном срезе «империя Сун» занимает и Северный Китай — там с 1127 г. империя Цзинь; граница по Хуайхэ и Циньлину
+    {'key': 'jin-1200', 'year': 1200, 'from': 'Song Empire', 'into': 'Liao',
+     'pts': [(106.5, 34.0), (110.0, 33.3), (113.0, 32.7), (116.0, 32.8), (118.5, 33.2), (120.5, 34.2), (123.0, 36.0), (126.0, 39.5), (130.0, 42.0),
+             (134.0, 44.5), (136.0, 48.5), (131.0, 50.5), (122.0, 49.5), (117.0, 45.5), (112.0, 42.5), (108.0, 40.0), (106.5, 38.0), (106.0, 36.0)]},
     # Остальные русские земли, которые в наборе тоже отданы Синей Орде: Тверь, Рязань, Смоленск и др.
     {'key': 'rus-1400', 'year': 1400, 'from': 'Blue Horde', 'en': 'Other Rus Principalities', 'n': 'Тверское, Рязанское и другие русские княжества', 'label': (35.4, 57.1),
      'pts': [(30.0, 54.5), (36.0, 53.3), (42.0, 53.3), (44.5, 55.0), (47.0, 57.0), (47.0, 62.5), (30.0, 62.5)]},
