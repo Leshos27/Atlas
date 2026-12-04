@@ -291,7 +291,7 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nf = (n, d = 0) => n.toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: 0 });
-const fmtArea = (a) => a >= 1e6 ? nf(a / 1e6, 2) + ' млн км²' : a >= 1e4 ? nf(a / 1e3, 0) + ' тыс. км²' : nf(a) + ' км²';
+const fmtArea = (a) => a >= 1e6 ? nf(a / 1e6, 2) + ' млн км²' : a >= 1e4 ? nf(a / 1e3, 0) + ' тыс. км²' : nf(a, a < 10 ? 2 : 0) + ' км²';
 const fmtPop = (p) => p >= 1e9 ? nf(p / 1e9, 2) + ' млрд' : p >= 1e6 ? nf(p / 1e6, p >= 1e7 ? 1 : 2) + ' млн' : p >= 1e3 ? nf(p / 1e3, p >= 1e4 ? 0 : 1) + ' тыс.' : nf(p);
 const fmtMln = (m) => typeof m === 'string' ? m + ' млн' : m >= 1000 ? nf(m / 1000, 2) + ' млрд' : nf(m, m < 10 ? 1 : 0) + ' млн';
 const fmtYear = (y) => y < 0 ? nf(-y).replace(/\s/g, '') + ' г. до н. э.' : y + ' г.';
@@ -518,9 +518,9 @@ function renderPanel() {
 }
 
 function countryCard(p, full = false) {
-  const dens = p.pop && p.a ? p.pop / p.a : 0;
+  const dens = p.pop && p.a ? p.pop / (p.ao || p.a) : 0;
   return `<div class="info"><h2>${esc(p.n)}</h2><p class="sub">${esc(p.cont || '')}${p.sov ? ' · владение: ' + esc(p.sov) : ''}</p>
-  <dl class="facts"><dt>Площадь</dt><dd>${fmtArea(p.a)}</dd><dt>Население${p.py ? ' (' + p.py + ')' : ''}</dt><dd>${p.pop ? fmtPop(p.pop) : '—'}</dd>
+  <dl class="facts"><dt>Площадь</dt><dd>${fmtArea(p.ao || p.a)}</dd><dt>Население${p.py ? ' (' + p.py + ')' : ''}</dt><dd>${p.pop ? fmtPop(p.pop) : '—'}</dd>
   ${dens ? `<dt>Плотность</dt><dd>${nf(dens, dens < 10 ? 1 : 0)} чел./км²</dd>` : ''}${p.gdp ? `<dt>ВВП${p.gy ? ' (' + p.gy + ')' : ''}</dt><dd>${p.gdp >= 1e6 ? nf(p.gdp / 1e6, 2) + ' трлн $' : nf(p.gdp / 1e3, p.gdp < 1e4 ? 1 : 0) + ' млрд $'}</dd>` : ''}</dl>${full && DATA.pages ? pageLink(DATA.pages.countries[p.iso], 'Подробнее о стране') : ''}</div>`;
 }
 function panelToday(body) {

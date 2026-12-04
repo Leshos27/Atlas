@@ -2,12 +2,11 @@
 """Создаёт текстовые страницы сайта из данных атласа: страны, исторические государства, ресурсы, ветры и течения.
 Запуск из корня сайта: python3 tools/pages.py  (адрес сайта — переменная SITE_URL)."""
 import json, os, re, sys, glob, html, collections
-from shapely.geometry import shape, Point
-from shapely.strtree import STRtree
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from names import STATES, PEOPLES
+from geo_lite import Countries
 SITE = os.environ.get('SITE_URL', 'https://earthatlas.ru').rstrip('/')
 os.chdir(ROOT)
 E = html.escape
@@ -21,7 +20,7 @@ def nf(x, d=0):
     s = f'{x:,.{d}f}'.replace(',', ' ').replace('.', ',')
     return s
 def area(a):
-    return f'{nf(a / 1e6, 2)} млн км²' if a >= 1e6 else f'{nf(a / 1e3)} тыс. км²' if a >= 1e4 else f'{nf(a)} км²'
+    return f'{nf(a / 1e6, 2)} млн км²' if a >= 1e6 else f'{nf(a / 1e3)} тыс. км²' if a >= 1e4 else f'{nf(a)} км²' if a >= 10 else f'{nf(a, 2)} км²'
 def people(p):
     return f'{nf(p / 1e9, 2)} млрд' if p >= 1e9 else f'{nf(p / 1e6, 1 if p >= 1e7 else 2)} млн' if p >= 1e6 else f'{nf(p / 1e3, 0 if p >= 1e4 else 1)} тыс.' if p >= 1e3 else nf(p)
 def mln(m):
@@ -34,7 +33,29 @@ def plural(n, one, few, many):
 
 CONT_OVERRIDE = {'RUS': 'в Европе и Азии', 'KAZ': 'в Азии и Европе', 'TUR': 'в Азии и Европе'}
 CONT_IN = {'Африка': 'в Африке', 'Азия': 'в Азии', 'Европа': 'в Европе', 'Северная Америка': 'в Северной Америке',
-           'Южная Америка': 'в Южной Америке', 'Океания': 'в Океании', 'Антарктида': 'в Антарктиде', 'Острова океана': 'на островах в открытом океане'}
+           'Южная Америка': 'в Южной Америке', 'Океания': 'в Океании', 'Антарктида': 'в Антарктиде', 'Субантарктические острова': 'в Южном океане'}
+
+# Статус непризнанных и спорных образований: они не участвуют в рейтингах по площади и населению
+STATUS = {'TWN': 'частично признанное государство', 'KOS': 'частично признанное государство',
+          'SOL': 'непризнанное государство: де-факто независимо с 1991 года, по международному праву — часть Сомали',
+          'CYN': 'непризнанное государство: признано только Турцией, по международному праву — часть Кипра',
+          'SAH': 'несамоуправляющаяся территория по списку ООН, статус спорный',
+          'KAS': 'спорная территория: ледник Сиачен контролирует Индия, на него претендует Пакистан',
+          'ATA': 'материк; правовой режим определяется Договором об Антарктике 1959 года'}
+# Столица там, где одной строки из списка городов мало
+CAPITAL = {'NLD': 'Амстердам (правительство и парламент — в Гааге)', 'ZAF': 'Претория (исполнительная), Кейптаун (законодательная), Блумфонтейн (судебная)',
+           'BEN': 'Порто-Ново (официальная), Котону (резиденция правительства)', 'CIV': 'Ямусукро (экономический центр — Абиджан)',
+           'BOL': 'Сукре (конституционная), Ла-Пас (резиденция правительства)', 'MYS': 'Куала-Лумпур (правительство — в Путраджае)',
+           'LKA': 'Шри-Джаяварденепура-Котте (официальная), Коломбо (торговая)', 'SWZ': 'Мбабане (административная), Лобамба (королевская и законодательная)',
+           'CHL': 'Сантьяго (Национальный конгресс — в Вальпараисо)', 'TZA': 'Додома (крупнейший город — Дар-эс-Салам)', 'NRU': 'Ярен (де-факто)',
+           'VAT': 'Ватикан (город-государство)', 'MCO': 'Монако (город-государство)', 'SGP': 'Сингапур (город-государство)', 'MSR': 'Брейдс (де-факто; официальная — Плимут, покинут после извержения 1997 г.)'}
+# Не соседи, хотя контуры почти касаются; особые районы и спорные участки — отдельной строкой
+NOT_NEIGH = {frozenset(('ZWE', 'NAM'))}
+SPECIAL = {'HKG': 'Особые административные районы', 'MAC': 'Особые административные районы', 'KAS': 'Спорные территории'}
+EXTRA_NEIGH = {frozenset(('ESP', 'MAR'))}  # Сеута и Мелилья
+NOTE = {'CYP': 'Площадь дана по данным ООН для всего острова, кроме британских баз; северную часть острова контролирует непризнанная Турецкая Республика Северного Кипра, на карте она показана отдельно.',
+        'SOM': 'Площадь дана в международно признанных границах; на карте отдельно показан Сомалиленд, де-факто независимый с 1991 года.',
+        'CUB': 'ВВП — последняя оценка Всемирного банка; официальная статистика Кубы пересчитывает ВВП в доллары по курсу 1 песо = 1 доллар и несопоставима с другими странами.'}
 
 pages = []  # (путь, приоритет)
 
@@ -93,8 +114,7 @@ countries = json.load(open('data/countries.json'))['features']
 cities = json.load(open('data/cities.json'))['features']
 water = json.load(open('data/water.json'))['features']
 content = json.load(open('data/content.json'))
-geoms = [shape(f['geometry']).buffer(0) for f in countries]
-tree = STRtree(geoms)
+GEO = Countries(countries)
 
 used = set()
 def uniq(s):
@@ -103,17 +123,14 @@ def uniq(s):
         s = f'{base}-{i}'; i += 1
     used.add(s); return s
 
+OLD_SLUG = {k: v.split('/')[1] for k, v in json.load(open('data/pages.json'))['countries'].items()} if os.path.exists('data/pages.json') else {}
 cslug = {}
 for f in countries:
-    cslug[f['properties']['iso']] = uniq(slug(f['properties']['n']))
+    old = OLD_SLUG.get(f['properties']['iso'])  # адреса страниц не меняются при переименовании
+    cslug[f['properties']['iso']] = uniq(old if old else slug(f['properties']['n']))
 
 def country_of(lon, lat, offshore=1.5):
-    pt = Point(lon, lat)
-    for i in tree.query(pt):
-        if geoms[i].contains(pt):
-            return int(i)
-    i = tree.nearest(pt)
-    return int(i) if geoms[i].distance(pt) <= offshore else None
+    return GEO.country_of(lon, lat, offshore)
 
 # ресурсы по странам
 res_by_c = collections.defaultdict(list)
@@ -127,27 +144,31 @@ for r in content['resources']:
 
 # реки по странам
 rivers_by_c = collections.defaultdict(dict)
+rlen, rrank = {}, {}
 for f in water:
     p = f['properties']
     if p['k'] != 'r' or not p['n'] or p['r'] > 5 or re.search('[A-Za-z]', p['n']):
         continue
-    g = shape(f['geometry'])
     name = p['n'].split(' (')[0]
-    for i in tree.query(g):
-        if geoms[i].intersects(g) and geoms[i].intersection(g).length > 0.6:
-            rivers_by_c[int(i)][name] = min(p['r'], rivers_by_c[int(i)].get(name, 9))
+    for i, ln in GEO.river_lengths(f['geometry']).items():
+        rlen[(i, name)] = rlen.get((i, name), 0) + ln
+        rrank[(i, name)] = min(p['r'], rrank.get((i, name), 9))
+for (i, name), ln in rlen.items():
+    if ln > 0.6:
+        rivers_by_c[i][name] = rrank[(i, name)]
 
 # соседи
-neigh = collections.defaultdict(set)
-for i, g in enumerate(geoms):
-    gb = g.buffer(0.03)
-    for j in tree.query(gb):
-        j = int(j)
-        if j != i and gb.intersects(geoms[j]):
-            neigh[i].add(j)
+neigh = collections.defaultdict(set, GEO.neighbours(0.03))
+ISO = {f['properties']['iso']: i for i, f in enumerate(countries)}
+for i in list(neigh):
+    for j in list(neigh[i]):
+        if frozenset((countries[i]['properties']['iso'], countries[j]['properties']['iso'])) in NOT_NEIGH: neigh[i].discard(j)
+for pr in EXTRA_NEIGH:
+    a, b = [ISO[x] for x in pr]; neigh[a].add(b); neigh[b].add(a)
 
-sovereign = [i for i, f in enumerate(countries) if not f['properties']['sov']]
-rank_a = {i: k + 1 for k, i in enumerate(sorted(sovereign, key=lambda i: -countries[i]['properties']['a']))}
+def AREA(p): return p.get('ao') or p['a']
+sovereign = [i for i, f in enumerate(countries) if not f['properties']['sov'] and f['properties']['iso'] not in STATUS]
+rank_a = {i: k + 1 for k, i in enumerate(sorted(sovereign, key=lambda i: -AREA(countries[i]['properties'])))}
 rank_p = {i: k + 1 for k, i in enumerate(sorted(sovereign, key=lambda i: -countries[i]['properties']['pop']))}
 
 cities_by_c = collections.defaultdict(list)
@@ -208,34 +229,52 @@ pages_json = {'countries': {}, 'states': {}, 'resources': {}}
 for i, f in enumerate(countries):
     p = f['properties']; s = cslug[p['iso']]
     pages_json['countries'][p['iso']] = f'strany/{s}/'
-    cont_groups[p['cont'] or 'Острова океана'].append((p['n'], s, p['pop']))
+    cont_groups[p['cont'] or 'Субантарктические острова'].append((p['n'], s, p['pop']))
     up = '../../'
-    dens = p['pop'] / p['a'] if p['pop'] and p['a'] else 0
+    dens = p['pop'] / AREA(p) if p['pop'] and AREA(p) else 0
     caps = [c for c in cities_by_c.get(p['n'], []) if c['cap']]
     big = sorted(cities_by_c.get(p['n'], []), key=lambda c: -c['pop'])[:6]
-    facts = [('Площадь', '≈ ' + area(p['a']) + (f' · {rank_a[i]}-е место в мире' if i in rank_a else ''))]
-    if p['pop']:
+    facts = [('Площадь', ('' if p.get('ao') else '≈ ') + area(AREA(p)) + (f' · {rank_a[i]}-е место в мире' if i in rank_a else ''))]
+    if p['iso'] in STATUS:
+        facts.insert(0, ('Статус', STATUS[p['iso']][0].upper() + STATUS[p['iso']][1:]))
+    if p['pop'] and p['iso'] != 'ATA':
         facts.append((f'Население ({p["py"]})' if p.get('py') else 'Население', people(p['pop']) + (f' · {rank_p[i]}-е место в мире' if i in rank_p else '')))
-    if dens:
+    if dens and p['iso'] != 'ATA':
         facts.append(('Плотность населения', f'{nf(dens, 1 if dens < 10 else 0)} чел./км²'))
     if p.get('gdp'):
         g = p['gdp']; facts.append((f'ВВП ({p["gy"]})' if p.get('gy') else 'ВВП', f'{nf(g / 1e6, 2)} трлн долл.' if g >= 1e6 else f'{nf(g / 1e3, 1 if g < 1e4 else 0)} млрд долл.'))
         if p['pop']:
-            facts.append(('ВВП на душу населения', f'≈ {nf(g * 1e6 / p["pop"] / 1000, 1)} тыс. долл.' if g * 1e6 / p['pop'] >= 1000 else f'≈ {nf(g * 1e6 / p["pop"])} долл.'))
+            yrs = f' (ВВП {p["gy"]} г. / население {p["py"]} г.)' if p.get('gy') and p.get('py') and abs(p['gy'] - p['py']) >= 2 else ''
+            facts.append(('ВВП на душу населения', (f'≈ {nf(g * 1e6 / p["pop"] / 1000, 1)} тыс. долл.' if g * 1e6 / p['pop'] >= 1000 else f'≈ {nf(g * 1e6 / p["pop"])} долл.') + yrs))
     if p['cont']:
         facts.append(('Часть света', {'RUS': 'Европа и Азия', 'KAZ': 'Азия и Европа', 'TUR': 'Азия и Европа'}.get(p['iso'], p['cont'])))
-    if caps:
+    if p['iso'] in CAPITAL:
+        facts.append(('Столица', CAPITAL[p['iso']]))
+    elif caps:
         facts.append(('Столица', ', '.join(c['n'] for c in caps[:2])))
     if p['sov']:
         facts.append(('Под управлением', p['sov']))
     nb = sorted(neigh[i], key=lambda j: countries[j]['properties']['n'])
-    if nb:
-        facts.append(('Соседи по суше', ', '.join(f'<a href="../{cslug[countries[j]["properties"]["iso"]]}/">{E(countries[j]["properties"]["n"])}</a>' for j in nb)))
-    dl = ''.join(f'<dt>{E(k)}</dt><dd>{v if k == "Соседи по суше" else E(v)}</dd>' for k, v in facts)
+    lk = lambda js: ', '.join(f'<a href="../{cslug[countries[j]["properties"]["iso"]]}/">{E(countries[j]["properties"]["n"])}</a>' for j in js)
+    if p['iso'] not in SPECIAL:
+        sp = collections.defaultdict(list)
+        for j in nb:
+            if countries[j]['properties']['iso'] in SPECIAL: sp[SPECIAL[countries[j]['properties']['iso']]].append(j)
+        nb = [j for j in nb if countries[j]['properties']['iso'] not in SPECIAL]
+    else:
+        sp = {}
+    if nb and p['iso'] not in ('ATA',):
+        facts.append(('Соседи по суше', lk(nb)))
+    for k, js in sp.items():
+        facts.append((k, lk(js)))
+    LINKS = {'Соседи по суше', *SPECIAL.values()}
+    dl = ''.join(f'<dt>{E(k)}</dt><dd>{v if k in LINKS else E(v)}</dd>' for k, v in facts)
     lead = f'<b>{E(p["n"])}</b> — '
-    lead += (f'территория под управлением государства «{E(p["sov"])}»' if p['sov'] else 'государство') + f' {CONT_OVERRIDE.get(p["iso"], CONT_IN.get(p["cont"], ""))}.'
-    lead += f' Площадь — около {area(p["a"])}'
-    lead += f', население — {people(p["pop"])} человек' + (f' по данным на {p["py"]} год' if p.get('py') else '') + '.' if p['pop'] else '.'
+    kind = (f'территория под управлением государства «{E(p["sov"])}»' if p['sov'] else E(STATUS[p['iso']].split(':')[0].split(';')[0]) if p['iso'] in STATUS else 'государство')
+    if p['iso'] == 'ATA': kind = 'материк вокруг Южного полюса; государств здесь нет, правовой режим определяется Договором об Антарктике'
+    lead += kind + ('' if p['iso'] == 'ATA' else f' {CONT_OVERRIDE.get(p["iso"], CONT_IN.get(p["cont"], ""))}') + '.'
+    lead += f' Площадь — {"" if p.get("ao") else "около "}{area(AREA(p))}'
+    lead += (f', население — {people(p["pop"])} человек' + (f' по данным на {p["py"]} год' if p.get('py') else '') + '.' if p['pop'] else '.') if p['iso'] != 'ATA' else ', постоянного населения нет: на научных станциях живут от 1 до 5 тысяч человек.'
     if i in rank_a and i in rank_p and p['pop']:
         lead += f' По площади страна занимает {rank_a[i]}-е место в мире, по численности населения — {rank_p[i]}-е.'
     body = f'<h1>{E(p["n"])}</h1>\n<p class="lead">{lead}</p>\n{maplink(up, {"mode": "today", "country": p["iso"]})}\n<dl class="facts">{dl}</dl>'
@@ -252,13 +291,16 @@ for i, f in enumerate(countries):
             nm = re.sub(r', ' + re.escape(p['n']) + r'(?= —|$)', '', s_[2])
             body += f'<li><a href="{up}resursy/{slug(r["n"])}/">{E(r["n"])}</a>: {E(nm)}</li>'
         body += '</ul>'
-    body += '<p class="note">Площадь посчитана по контуру страны на карте атласа и может немного отличаться от официальной. Население и ВВП — оценки Всемирного банка и справочника ЦРУ World Factbook на указанный год.</p>'
+    if p['iso'] in NOTE:
+        body += f'<p class="note">{E(NOTE[p["iso"]])}</p>'
+    body += ('<p class="note">Площадь — официальная (ООН, CIA World Factbook).' if p.get('ao') else '<p class="note">Площадь посчитана по контуру страны на карте атласа и может немного отличаться от официальной.') + \
+        ' Места в мире даны среди государств — членов ООН и Ватикана; непризнанные государства и зависимые территории в рейтинге не участвуют. Население и ВВП — оценки Всемирного банка и справочника ЦРУ World Factbook на указанный год.</p>'
     title = f'{p["n"]}: площадь, население, столица, карта — Атлас мира'
-    desc = f'{p["n"]} на интерактивной карте: площадь ≈ {area(p["a"])}' + (f', население {people(p["pop"])}' if p['pop'] else '') + (f', столица — {caps[0]["n"]}' if caps else '') + '. Соседи, крупные города, реки и ресурсы.'
+    desc = f'{p["n"]} на интерактивной карте: площадь ≈ {area(AREA(p))}' + (f', население {people(p["pop"])}' if p['pop'] else '') + (f', столица — {CAPITAL[p["iso"]].split(" (")[0].split(",")[0]}' if p['iso'] in CAPITAL else f', столица — {caps[0]["n"]}' if caps else '') + '. Соседи, крупные города, реки и ресурсы.'
     write(f'strany/{s}/', title, desc, [('strany/', 'Страны'), (None, p['n'])], body)
 
 body = '<h1>Страны мира</h1><p class="lead">Площадь, население, столицы, соседи, реки и ресурсы всех стран и зависимых территорий мира. Выберите страну, чтобы открыть её справку и показать на карте.</p>'
-order = ['Европа', 'Азия', 'Африка', 'Северная Америка', 'Южная Америка', 'Океания', 'Антарктида', 'Острова океана']
+order = ['Европа', 'Азия', 'Африка', 'Северная Америка', 'Южная Америка', 'Океания', 'Антарктида', 'Субантарктические острова']
 for c in order:
     if c not in cont_groups:
         continue
