@@ -65,10 +65,16 @@ button { cursor: pointer; }
 .modes { display: flex; align-items: center; gap: 4px; padding: 5px; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .modes::-webkit-scrollbar { display: none; }
 .brand { font-family: var(--display); font-weight: 700; font-size: 18px; padding: 0 10px 0 8px; white-space: nowrap; letter-spacing: .01em; }
-.tab { border: 0; background: transparent; padding: 7px 11px; border-radius: 7px; white-space: nowrap; font-weight: 500; color: var(--muted); }
+.tab { border: 0; background: transparent; padding: 7px 11px; border-radius: 7px; white-space: nowrap; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.tab .ti { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab .tl-short { display: none; }
+.tab-sep { width: 1px; align-self: stretch; margin: 6px 3px; background: var(--line); flex: none; }
 .tab:hover { background: var(--soft); color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
 .view { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.view-toggle { display: none; align-items: center; gap: 6px; align-self: flex-start; border: 0; padding: 8px 12px; font-weight: 500; color: var(--ink); }
+.view-toggle .ti { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.view-toggle[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
 .seg { display: flex; padding: 4px; gap: 2px; }
 .seg button { border: 0; background: transparent; padding: 6px 10px; border-radius: 6px; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .seg button:hover { background: var(--soft); color: var(--ink); }
@@ -158,7 +164,15 @@ details.src p { margin: 6px 0 0; }
 @media (max-width: 760px) {
   .topbar { top: 8px; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); gap: 6px; }
   .brand { font-size: 15px; padding: 0 4px; }
-  .tab { padding: 7px 9px; }
+  @media (max-width: 430px) { .brand { display: none; } }
+  .tab { padding: 7px 9px; gap: 5px; }
+  .tab .tl-full { display: none; }
+  .tab .tl-short { display: inline; }
+  .tab:not([aria-selected="true"]) span { display: none; }
+  .tab { padding: 8px 9px; }
+  .view-toggle { display: inline-flex; }
+  .view { display: none; }
+  .topbar.view-open .view { display: flex; }
   .view { justify-content: flex-start; gap: 6px; }
   .seg button { padding: 6px 8px; }
   .dock { position: absolute; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: 8px;
@@ -181,13 +195,18 @@ details.src p { margin: 6px 0 0; }
   <div class="topbar">
     <div class="card modes" role="tablist" aria-label="Режим карты">
       <span class="brand">Атлас мира</span>
-      <button class="tab" role="tab" data-mode="today" id="tab-today">Сегодня</button>
-      <button class="tab" role="tab" data-mode="history" id="tab-history">История</button>
-      <button class="tab" role="tab" data-mode="wars" id="tab-wars">Войны</button>
-      <button class="tab" role="tab" data-mode="resources" id="tab-resources">Ресурсы</button>
-      <button class="tab" role="tab" data-mode="fields" id="tab-fields">Ветры и течения</button>
+      <button class="tab" role="tab" data-mode="today" id="tab-today" title="Сегодня"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Сегодня</span></button>
+      <button class="tab" role="tab" data-mode="tz" id="tab-tz" title="Часовые пояса"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="tl-full">Часовые пояса</span><span class="tl-short">Пояса</span></button>
+      <span class="tab-sep" aria-hidden="true"></span>
+      <button class="tab" role="tab" data-mode="history" id="tab-history" title="История"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg><span>История</span></button>
+      <button class="tab" role="tab" data-mode="wars" id="tab-wars" title="Войны"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9M15 9l2-5 3 3-5 2M20 20 9 9M9 9 7 4 4 7l5 2"/></svg><span>Войны</span></button>
+      <span class="tab-sep" aria-hidden="true"></span>
+      <button class="tab" role="tab" data-mode="climate" id="tab-climate" title="Климат"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg><span>Климат</span></button>
+      <button class="tab" role="tab" data-mode="fields" id="tab-fields" title="Ветры и течения"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg><span class="tl-full">Ветры и течения</span><span class="tl-short">Ветры</span></button>
+      <button class="tab" role="tab" data-mode="resources" id="tab-resources" title="Ресурсы"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M12 21 8 9l4-6 4 6z"/></svg><span>Ресурсы</span></button>
     </div>
-    <div class="view">
+    <button class="card view-toggle" id="view-toggle" aria-expanded="false" aria-controls="view"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span>Вид карты</span></button>
+    <div class="view" id="view">
       <div class="card seg" role="group" aria-label="Проекция">
         <button data-proj="mercator" id="proj-flat">Плоская</button>
         <button data-proj="globe" id="proj-globe">Глобус</button>
@@ -280,7 +299,7 @@ const WIND_RAMP = ['#3f79c4', '#49b6c4', '#8fd66b', '#f2e04a', '#f59a3a', '#ef4f
 const CUR_RAMP = ['#2f7fb5', '#39a9c9', '#7fe0d0', '#f3f0a0', '#f7b24a', '#ff6a4d'];
 
 const S = { mode: 'today', base: 'relief', proj: 'mercator', yi: 0, peoples: false, war: null, phase: -1,
-  res: new Set(['oil', 'gas']), field: 'wind', picked: null, prevBase: null, speed: 1, fieldLabels: true, waterUser: null, citiesUser: null };
+  res: new Set(['oil', 'gas']), field: 'wind', clim: 'now', climYi: null, climPlay: null, tzTimer: null, tzPick: null, picked: null, prevBase: null, speed: 1, fieldLabels: true, waterUser: null, citiesUser: null };
 const showWater = () => S.waterUser != null ? S.waterUser : S.mode !== 'fields';
 const showCities = () => S.citiesUser != null ? S.citiesUser : (S.mode === 'today' || S.mode === 'resources');
 /* исторический срез для городов: показываем только существовавшие к этому году, со старыми названиями */
@@ -288,7 +307,7 @@ const cityY = () => S.mode === 'history' ? DATA.years[S.yi] && DATA.years[S.yi].
 const cityAlive = (q, y) => y == null ? !q.hist : q.f <= y && (q.e == null || q.e > y);
 const cityName = (q, y) => { if (y != null && q.hn) for (const [b, n] of q.hn) if (y < b) return n; return q.n; };
 let riverLabels = [], zBucket = -1;
-let DATA = { water: null, cities: null, countries: null, years: [], content: null, hist: {}, wind: null, cur: null };
+let DATA = { water: null, cities: null, countries: null, years: [], content: null, hist: {}, wind: null, cur: null, weather: null, gistemp: null, tz: null, tzCaps: null };
 let histFeatures = [], labels = [], playing = null, hoverRef = null;
 
 const map = new maplibregl.Map({
@@ -356,6 +375,11 @@ function setup() {
   map.addLayer({ id: 'lake-fill', type: 'fill', source: 'water', filter: ['==', ['get', 'k'], 'l'], paint: { 'fill-color': BASES.political.ocean, 'fill-opacity': 0.01 } });
   map.addLayer({ id: 'river', type: 'line', source: 'water', filter: ['==', ['get', 'k'], 'r'], layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': '#2f79bd', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, ['match', ['get', 'r'], [1, 2], 1.1, 0.7], 6, ['match', ['get', 'r'], [1, 2], 3.2, 3, 2.5, [4, 5], 1.9, 1.4]] } });
+  map.addSource('wx', { type: 'geojson', data: empty }); map.addSource('bands', { type: 'geojson', data: empty }); map.addSource('tz', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'wx-cells', type: 'fill', source: 'wx', layout: { visibility: 'none' }, paint: { 'fill-color': rampOf('t', TEMP_STOPS), 'fill-opacity': 0.66, 'fill-antialias': false } });
+  map.addLayer({ id: 'wx-bands', type: 'fill', source: 'bands', layout: { visibility: 'none' }, paint: { 'fill-color': rampOf('a', ANOM_STOPS), 'fill-opacity': 0.62 } });
+  map.addLayer({ id: 'tz-fill', type: 'fill', source: 'tz', layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'col'], 'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.85, ['==', ['get', 'sea'], 1], 0.22, 0.55] } });
+  map.addLayer({ id: 'tz-line', type: 'line', source: 'tz', layout: { visibility: 'none' }, paint: { 'line-color': '#ffffff', 'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.4, 0.8], 'line-opacity': 0.9 } });
   map.addLayer({ id: 'ctry-line', type: 'line', source: 'ctry', paint: { 'line-color': '#3a4a5c', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 6, 1.4], 'line-opacity': 0.8 } });
   map.addLayer({ id: 'ctry-hover', type: 'line', source: 'ctry', paint: { 'line-color': '#d55a14', 'line-width': hov(2.5, 0) } });
   map.addLayer({ id: 'hist-people-line', type: 'line', source: 'hist', filter: ['==', ['get', 's'], 0], paint: { 'line-color': '#6b7682', 'line-width': 0.8, 'line-dasharray': [2, 2] } });
@@ -385,6 +409,7 @@ function setup() {
   bindUI(); if (innerWidth <= 760) $('#collapse').click();
   apply();
   map.on('move', () => { fxClear(); queueLabels(); });
+  map.on('moveend', () => { if (S.mode === 'climate' && S.clim === 'warm') buildLabels(); });
   map.on('render', queueLabels);
   map.on('mousemove', (e) => hover(e.point, false));
   map.on('click', (e) => hover(e.point, true));
@@ -424,7 +449,8 @@ function apply() {
   else map.setPaintProperty('ctry-fill', 'fill-color', ['match', ['get', 'c'], 1, POL[0], 2, POL[1], 3, POL[2], 4, POL[3], 5, POL[4], 6, POL[5], POL[6]]);
   show('ctry-line', !hist); show('ctry-hover', m === 'today');
   map.setPaintProperty('ctry-line', 'line-color', b.line);
-  map.setPaintProperty('ctry-line', 'line-opacity', m === 'fields' ? 0.45 : m === 'resources' ? 0.55 : 0.8);
+  map.setPaintProperty('ctry-line', 'line-opacity', m === 'fields' ? 0.45 : m === 'resources' || m === 'climate' || m === 'tz' ? 0.5 : 0.8);
+  show('wx-cells', m === 'climate' && S.clim === 'now'); show('wx-bands', m === 'climate' && S.clim === 'warm'); show('tz-fill', m === 'tz'); show('tz-line', m === 'tz');
   show('hist-fill', hist); show('hist-line', hist);
   show('hist-people', m === 'history' && S.peoples); show('hist-people-line', m === 'history' && S.peoples);
   map.setPaintProperty('hist-fill', 'fill-opacity', m === 'wars' ? 0.38 : ['case', ['boolean', ['feature-state', 'hover'], false], 0.85, S.base === 'relief' ? 0.6 : 0.78]);
@@ -444,6 +470,8 @@ function apply() {
   else if (m === 'wars' && S.war) loadYear(S.war.hist);
   if (m === 'wars') map.getSource('war').setData(warGeo());
   if (m === 'fields') loadFields();
+  if (m === 'climate') loadClimate();
+  if (m === 'tz') loadTz();
   renderPanel(); buildLabels(); fxClear();
 }
 
@@ -452,7 +480,7 @@ function setMode(m) {
   stopPlay(); setHover(null); $('#tip').hidden = true;
   if (m === 'fields' && S.mode !== 'fields') { S.prevBase = S.base; S.base = 'dark'; }
   if (S.mode === 'fields' && S.prevBase) { S.base = S.prevBase; S.prevBase = null; }
-  S.mode = m; S.picked = null; apply();
+  climStop(); S.mode = m; S.picked = null; apply();
 }
 
 /* столица каждого государства среза на этот год (data/hist_capitals.json: en → [[год_с, город, долгота, широта], …]) */
@@ -478,16 +506,16 @@ function loadYear(y) {
 }
 
 /* ---------- панель ---------- */
-const TITLES = { today: 'Мир сегодня', history: 'История государств', wars: 'Войны и походы', resources: 'Ресурсы и отрасли', fields: 'Ветры и течения' };
+const TITLES = { today: 'Мир сегодня', history: 'История государств', wars: 'Войны и походы', resources: 'Ресурсы и отрасли', fields: 'Ветры и течения', climate: 'Климат', tz: 'Часовые пояса' };
 const SOURCES = `<details class="src"><summary>Источники данных</summary>
-<p>Современные границы и рельеф — Natural Earth; население и ВВП — Всемирный банк и справочник ЦРУ World Factbook (2024–2025). Исторические границы — проект historical-basemaps (А. Урджедник, GPL-3.0); до Нового времени они приблизительны. Население древних государств — оценки историков-демографов (Макэведи и Джонс, HYDE), точность невысокая. Ветер — анализ модели GFS на 31 января 2014 года, течения — OSCAR на ту же дату (образцы проекта earth.nullschool.net). Стрелки ударов и месторождения нанесены схематично.</p></details>
+<p>Современные границы и рельеф — Natural Earth; население и ВВП — Всемирный банк и справочник ЦРУ World Factbook (2024–2025). Исторические границы — проект historical-basemaps (Андре Оуржедник, GPL-3.0); до Нового времени они приблизительны. Население древних государств — оценки историков-демографов (Макэведи и Джонс, HYDE), точность невысокая. Ветер — анализ модели GFS на 31 января 2014 года, течения — OSCAR на ту же дату (образцы проекта earth.nullschool.net). Стрелки ударов и месторождения нанесены схематично. Температура сейчас — MET Norway (api.met.no, CC BY 4.0), потепление — NASA GISS GISTEMP v4, границы часовых поясов — timezone-boundary-builder по данным OpenStreetMap (ODbL).</p></details>
 <div class="links sections"><a href="strany/">Страны</a><a href="istoriya/">История государств</a><a href="resursy/">Ресурсы</a><a href="vetry-i-techeniya/">Ветры и течения</a></div>
 <div class="links"><a href="about.html" target="_blank" rel="noopener">Об атласе и источниках</a><a href="privacy.html" target="_blank" rel="noopener">Персональные данные</a></div>`;
 
 function renderPanel() {
   const body = $('#panel-body'); body.innerHTML = '';
   $('#panel-title').textContent = S.mode === 'wars' && S.war ? S.war.name : TITLES[S.mode];
-  ({ today: panelToday, history: panelHistory, wars: panelWars, resources: panelRes, fields: panelFields })[S.mode](body);
+  ({ today: panelToday, history: panelHistory, wars: panelWars, resources: panelRes, fields: panelFields, climate: panelClimate, tz: panelTz })[S.mode](body);
   body.insertAdjacentHTML('beforeend', SOURCES);
 }
 
@@ -602,6 +630,146 @@ function panelFields(body) {
   body.append(el('p', { class: 'hint' }, 'Показан реальный снимок на 31 января 2014 года — зима Северного полушария, поэтому над Южной Азией дует зимний муссон.'));
 }
 
+/* ---------- климат: температура сейчас (MET Norway) и потепление по поясам (NASA GISTEMP) ---------- */
+const TEMP_STOPS = [[-40, '#3b0f70'], [-30, '#2c3e9e'], [-20, '#3a6fc4'], [-10, '#62a6dd'], [0, '#c6e6f2'], [5, '#eef5cc'], [10, '#f8e38a'], [20, '#f6ae4b'], [30, '#e35d38'], [40, '#9e1a1d']];
+const ANOM_STOPS = [[-1.5, '#2c5aa0'], [-0.75, '#8bb8e0'], [0, '#f4f1ea'], [0.75, '#f4a06b'], [1.5, '#d2442c'], [3, '#7a0f18']];
+const rampOf = (prop, stops) => ['interpolate', ['linear'], ['get', prop], ...stops.flat()];
+const rampCss = (stops) => `linear-gradient(90deg,${stops.map((s) => s[1]).join(',')})`;
+const minus = (s) => String(s).replace('-', '−');
+const fmtT = (t) => (t > 0 ? '+' : '') + minus(t) + '°';
+const fmtA = (a) => (a > 0 ? '+' : '') + minus(nf(a, 2)) + ' °C';
+const WX_SYM = { clearsky: 'ясно', fair: 'малооблачно', partlycloudy: 'переменная облачность', cloudy: 'облачно', fog: 'туман', rain: 'дождь', lightrain: 'небольшой дождь',
+  heavyrain: 'сильный дождь', rainshowers: 'ливень', lightrainshowers: 'небольшой ливень', heavyrainshowers: 'сильный ливень', snow: 'снег', lightsnow: 'небольшой снег',
+  heavysnow: 'сильный снег', snowshowers: 'снегопад', lightsnowshowers: 'небольшой снегопад', sleet: 'мокрый снег', lightsleet: 'небольшой мокрый снег',
+  rainandthunder: 'гроза', lightrainandthunder: 'гроза', heavyrainandthunder: 'сильная гроза', rainshowersandthunder: 'ливень с грозой' };
+const wxSym = (s) => WX_SYM[String(s || '').replace(/_(day|night|polartwilight)$/, '')] || '';
+let popOf = null;
+const cityPop = (n, c) => { if (!popOf) { popOf = {}; DATA.cities.features.forEach((f) => { popOf[f.properties.n + '|' + f.properties.c] = f.properties.pop; }); } return popOf[n + '|' + c] || 0; };
+function wxGeo() {
+  const w = DATA.weather; if (!w) return empty;
+  return { type: 'FeatureCollection', features: w.cells.map(([x, y, t, s]) => ({ type: 'Feature', properties: { t, s },
+    geometry: { type: 'Polygon', coordinates: [[[x - 2.5, y - 2.5], [x + 2.5, y - 2.5], [x + 2.5, y + 2.5], [x - 2.5, y + 2.5], [x - 2.5, y - 2.5]]] } })) };
+}
+function bandsGeo() {
+  const g = DATA.gistemp; if (!g) return empty; const i = S.climYi;
+  return { type: 'FeatureCollection', features: g.bands.map(([n, s], k) => ({ type: 'Feature', properties: { a: g.z[k][i], k },
+    geometry: { type: 'Polygon', coordinates: [[[-180, s], [180, s], [180, n], [-180, n], [-180, s]]] } })) };
+}
+function loadClimate() {
+  if (S.clim === 'now' && !DATA.weather) return getJSON('data/weather.json').then((w) => { DATA.weather = w; map.getSource('wx').setData(wxGeo()); if (S.mode === 'climate') { renderPanel(); buildLabels(); } })
+    .catch(() => { DATA.weather = { cells: [], caps: [], t: null }; if (S.mode === 'climate') renderPanel(); });
+  if (S.clim === 'warm' && !DATA.gistemp) return getJSON('data/gistemp.json').then((g) => { DATA.gistemp = g; if (S.climYi == null) S.climYi = g.years.length - 1;
+    map.getSource('bands').setData(bandsGeo()); if (S.mode === 'climate') { renderPanel(); buildLabels(); } })
+    .catch(() => { DATA.gistemp = { years: [], glob: [], z: [], bands: [] }; if (S.mode === 'climate') renderPanel(); });
+  if (S.clim === 'now') map.getSource('wx').setData(wxGeo()); else map.getSource('bands').setData(bandsGeo());
+}
+function climStop() { if (S.climPlay) { clearInterval(S.climPlay); S.climPlay = null; } }
+function setClimYear(i) {
+  const g = DATA.gistemp; if (!g || !g.years.length) return;
+  S.climYi = Math.max(0, Math.min(g.years.length - 1, i)); map.getSource('bands').setData(bandsGeo()); buildLabels();
+  const r = $('#cl-range'); if (r) { r.value = S.climYi; $('#cl-year').textContent = g.years[S.climYi]; $('#cl-glob').textContent = fmtA(g.glob[S.climYi]);
+    document.querySelectorAll('#cl-bands .num').forEach((e, k) => { e.textContent = fmtA(g.z[k][S.climYi]); });
+    const mk = $('#cl-mark'); if (mk) mk.setAttribute('cx', mk.dataset.x0 * 1 + S.climYi * mk.dataset.dx); }
+}
+const BAND_NAMES = ['Арктика (64–90° с. ш.)', 'Север умеренного пояса (44–64° с. ш.)', 'Субтропики Северного полушария (24–44° с. ш.)', 'Тропики Северного полушария (0–24° с. ш.)',
+  'Тропики Южного полушария (0–24° ю. ш.)', 'Субтропики Южного полушария (24–44° ю. ш.)', 'Южный умеренный пояс (44–64° ю. ш.)', 'Антарктика (64–90° ю. ш.)'];
+function panelClimate(body) {
+  const now = S.clim === 'now';
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Что показывать', style: 'border:1px solid var(--line);border-radius:8px;align-self:flex-start' },
+    `<button id="c-now" aria-pressed="${now}">Температура сейчас</button><button id="c-warm" aria-pressed="${!now}">Потепление</button>`);
+  seg.querySelector('#c-now').onclick = () => { climStop(); S.clim = 'now'; apply(); };
+  seg.querySelector('#c-warm').onclick = () => { S.clim = 'warm'; apply(); };
+  body.append(seg);
+  if (now) {
+    const w = DATA.weather;
+    if (!w) { body.append(el('p', { class: 'hint' }, 'Загружаю данные…')); return; }
+    if (!w.cells.length) { body.append(el('p', { class: 'hint' }, 'Данные о погоде пока не загружены — они появятся после первого обновления.')); return; }
+    const d = new Date(w.t);
+    body.append(el('p', { class: 'hint' }, `Температура воздуха у поверхности по сетке 5° и в столицах. Данные на ${d.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} (ваше время), обновляются каждые 3 часа.`));
+    body.append(el('div', {}, `<div class="ramp" style="background:${rampCss(TEMP_STOPS)}"></div><div class="ramp-scale">${[-40, -20, 0, 20, 40].map((v) => `<span>${fmtT(v)}</span>`).join('')}</div>`));
+    const caps = [...w.caps].sort((a, b) => b[4] - a[4]);
+    const list = (title, arr) => { body.append(el('p', { class: 'label' }, title)); const ul = el('ul', { class: 'list' });
+      arr.forEach((c) => { const li = el('li'), b = el('button', {}, `<span>${esc(c[0])}<span class="sub"> · ${esc(c[1])}</span></span><span class="num">${fmtT(c[4])}</span>`);
+        b.onclick = () => map.flyTo({ center: [c[2], c[3]], zoom: 4, duration: 1200 }); li.append(b); ul.append(li); }); body.append(ul); };
+    list('Самые тёплые столицы', caps.slice(0, 5)); list('Самые холодные столицы', caps.slice(-5).reverse());
+    const all = w.cells.map((c) => c[2]); const avg = all.reduce((a, b) => a + b, 0) / all.length;
+    body.append(el('p', { class: 'hint' }, `Средняя по суше (сетка): ${fmtT(Math.round(avg))}. Наведите курсор на клетку, чтобы увидеть температуру и погоду.`));
+  } else {
+    const g = DATA.gistemp;
+    if (!g) { body.append(el('p', { class: 'hint' }, 'Загружаю данные…')); return; }
+    if (!g.years.length) { body.append(el('p', { class: 'hint' }, 'Данные пока не загружены — они появятся после первого обновления.')); return; }
+    const i = S.climYi, n = g.years.length;
+    body.append(el('p', { class: 'hint' }, 'Насколько среднегодовая температура отличалась от нормы 1951–1980 годов. Землю делят на 8 широтных поясов, как в данных NASA: Арктика нагревается быстрее всех.'));
+    const W = 300, H = 90, lo = Math.min(...g.glob), hi = Math.max(...g.glob), X = (k) => 4 + k * (W - 8) / (n - 1), Y = (v) => H - 6 - (v - lo) / (hi - lo) * (H - 14);
+    const path = g.glob.map((v, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+    body.append(el('div', { class: 'info' }, `<p class="label" style="margin:0">Мир в целом, <span id="cl-year">${g.years[i]}</span> г.</p><p style="font-size:26px;font-weight:700;margin:2px 0 4px" id="cl-glob">${fmtA(g.glob[i])}</p>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="График отклонения средней температуры Земли с ${g.years[0]} года"><line x1="4" x2="${W - 4}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>
+      <path d="${path}" fill="none" stroke="#d2442c" stroke-width="1.6"/><circle id="cl-mark" data-x0="4" data-dx="${(W - 8) / (n - 1)}" cx="${X(i)}" cy="${Y(g.glob[i])}" r="3.5" fill="#d2442c"/></svg>
+      <div class="ramp-scale"><span>${g.years[0]}</span><span>${g.years[n - 1]}</span></div>`));
+    const tl = el('div', { class: 'group' }, `<div style="display:flex;gap:8px;align-items:center"><button class="war" id="cl-play" style="width:auto;padding:6px 12px">${S.climPlay ? '❚❚' : '▶'}</button>
+      <input type="range" id="cl-range" min="0" max="${n - 1}" value="${i}" style="accent-color:var(--accent);flex:1" aria-label="Год"></div>`);
+    body.append(tl);
+    tl.querySelector('#cl-range').oninput = (e) => { climStop(); $('#cl-play').textContent = '▶'; setClimYear(+e.target.value); };
+    tl.querySelector('#cl-play').onclick = (e) => { if (S.climPlay) { climStop(); e.target.textContent = '▶'; return; }
+      if (S.climYi >= n - 1) setClimYear(0); e.target.textContent = '❚❚';
+      S.climPlay = setInterval(() => { if (S.climYi >= n - 1) { climStop(); const b = $('#cl-play'); if (b) b.textContent = '▶'; return; } setClimYear(S.climYi + 1); }, 140); };
+    body.append(el('div', {}, `<div class="ramp" style="background:${rampCss(ANOM_STOPS)}"></div><div class="ramp-scale">${['−1,5', '0', '+1,5', '+3 °C'].map((v) => `<span>${v}</span>`).join('')}</div>`));
+    const ul = el('ul', { class: 'list', id: 'cl-bands' });
+    g.bands.forEach((b, k) => ul.append(el('li', {}, `<button><span>${BAND_NAMES[k]}</span><span class="num">${fmtA(g.z[k][i])}</span></button>`)));
+    body.append(ul);
+  }
+}
+
+/* ---------- часовые пояса: границы IANA, время считает браузер (с учётом летнего времени) ---------- */
+const TZF = {}, TZT = {};
+function tzOffset(tz, d) {
+  try { const f = TZF[tz] || (TZF[tz] = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }));
+    const p = {}; f.formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+    return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(d.getTime() / 60000) * 60000) / 60000);
+  } catch (e) { return null; }
+}
+function tzTime(tz, d) { try { const f = TZT[tz] || (TZT[tz] = new Intl.DateTimeFormat('ru-RU', { timeZone: tz, hour: '2-digit', minute: '2-digit' })); return f.format(d); } catch (e) { return '—'; } }
+const fmtOff = (m) => m == null ? '' : 'UTC' + (m < 0 ? '−' : '+') + Math.floor(Math.abs(m) / 60) + (Math.abs(m) % 60 ? ':' + String(Math.abs(m) % 60).padStart(2, '0') : '');
+const tzColor = (m) => { const h = ((m / 60 + 12) % 24 + 24) % 24; return `hsl(${Math.round(h * 15)},62%,${h % 2 < 1 ? 70 : 60}%)`; };
+function tzStd(tz, d) { const y = d.getUTCFullYear(), a = tzOffset(tz, new Date(Date.UTC(y, 0, 1))), b = tzOffset(tz, new Date(Date.UTC(y, 6, 1))); return a == null ? null : Math.min(a, b); }
+function tzRefresh() {
+  const t = DATA.tz; if (!t || S.mode !== 'tz') return; const d = new Date();
+  t.features.forEach((f) => { const p = f.properties, o = tzOffset(p.tzid, d); p.o = o; p.col = o == null ? '#cccccc' : tzColor(o); p.sea = p.tzid.startsWith('Etc/') ? 1 : 0;
+    p.dst = o != null && o !== tzStd(p.tzid, d) ? 1 : 0; });
+  map.getSource('tz').setData(t); buildLabels();
+  const clk = $('#tz-clocks'); if (clk) renderTzClocks(clk);
+}
+function loadTz() {
+  if (!DATA.tz) Promise.all([getJSON('data/timezones.json'), getJSON('data/tz_caps.json').catch(() => [])]).then(([t, c]) => {
+    t.features.forEach((f) => { let best = null, ba = 0; const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      polys.forEach((pl) => { let x0 = 180, x1 = -180, y0 = 90, y1 = -90; pl[0].forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+        const a = (x1 - x0) * (y1 - y0); if (a > ba) { ba = a; best = [(x0 + x1) / 2, (y0 + y1) / 2]; } }); f.properties.lx = best; f.properties.la = ba; });
+    DATA.tz = t; DATA.tzCaps = c; tzRefresh(); if (S.mode === 'tz') renderPanel(); })
+    .catch(() => { DATA.tz = { type: 'FeatureCollection', features: [] }; DATA.tzCaps = []; if (S.mode === 'tz') renderPanel(); });
+  else tzRefresh();
+  if (!S.tzTimer) S.tzTimer = setInterval(() => { if (S.mode === 'tz') tzRefresh(); else { clearInterval(S.tzTimer); S.tzTimer = null; } }, 30000);
+}
+const TZ_FAV = ['Москва', 'Лондон', 'Нью-Йорк', 'Вашингтон', 'Пекин', 'Токио', 'Нью-Дели', 'Дубай', 'Канберра', 'Бразилиа', 'Каир', 'Астана'];
+function renderTzClocks(box) {
+  const d = new Date(), caps = DATA.tzCaps || [], my = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const rows = [['Ваше время', my], ['Всемирное время (UTC)', 'Etc/UTC'], ...TZ_FAV.map((n) => caps.find((c) => c[0] === n)).filter(Boolean).map((c) => [c[0], c[4]])];
+  if (S.tzPick) rows.splice(2, 0, [S.tzPick[0], S.tzPick[4]]);
+  box.innerHTML = rows.map(([n, tz]) => `<li><button data-tz="${esc(tz)}"><span>${esc(n)}<span class="sub"> · ${fmtOff(tzOffset(tz, d))}</span></span><span class="num">${tzTime(tz, d)}</span></button></li>`).join('');
+}
+function panelTz(body) {
+  if (!DATA.tz) { body.append(el('p', { class: 'hint' }, 'Загружаю часовые пояса…')); return; }
+  if (!DATA.tz.features.length) { body.append(el('p', { class: 'hint' }, 'Границы часовых поясов пока не загружены — они появятся после первого обновления данных.')); return; }
+  body.append(el('p', { class: 'hint' }, 'Цвет — смещение от всемирного времени (UTC) прямо сейчас, с учётом перехода на летнее время. Наведите курсор на пояс, чтобы увидеть местное время. На море — морские пояса по 15° долготы.'));
+  const caps = DATA.tzCaps || [];
+  const inp = el('input', { class: 'field', list: 'tz-list', placeholder: 'Время в столице…', autocomplete: 'off', 'aria-label': 'Найти столицу' });
+  const dl = el('datalist', { id: 'tz-list' }, caps.map((c) => `<option value="${esc(c[0])}">`).sort().join(''));
+  inp.addEventListener('change', () => { const c = caps.find((q) => q[0].toLowerCase() === inp.value.trim().toLowerCase()); if (c) { S.tzPick = c; renderTzClocks($('#tz-clocks')); map.flyTo({ center: [c[2], c[3]], zoom: 3.5, duration: 1200 }); } });
+  body.append(inp, dl, el('p', { class: 'label' }, 'Часы мира'));
+  const ul = el('ul', { class: 'list', id: 'tz-clocks' }); body.append(ul); renderTzClocks(ul);
+  const zones = new Set(DATA.tz.features.filter((f) => !f.properties.sea).map((f) => f.properties.o));
+  body.append(el('p', { class: 'hint' }, `Сейчас на суше используется ${zones.size} разных смещений от UTC — от ${fmtOff(Math.min(...zones))} до ${fmtOff(Math.max(...zones))}.`));
+}
+
 /* ---------- шкала времени ---------- */
 function renderTimeline() {
   const yr = DATA.years[S.yi]; if (!yr) return;
@@ -618,6 +786,7 @@ function bindUI() {
   document.querySelectorAll('[data-proj]').forEach((t) => t.onclick = () => { S.proj = t.dataset.proj; map.setProjection({ type: S.proj }); if (S.proj === 'globe' && map.getZoom() < 1.2) map.easeTo({ zoom: 1.6 }); apply(); [300, 900, 1600].forEach((t) => setTimeout(fxClear, t)); });
   $('#lay-water').onclick = () => { S.waterUser = !showWater(); apply(); };
   $('#lay-cities').onclick = () => { S.citiesUser = !showCities(); apply(); };
+  $('#view-toggle').onclick = () => { const o = document.querySelector('.topbar').classList.toggle('view-open'); $('#view-toggle').setAttribute('aria-expanded', o); };
   $('#zoom-in').onclick = () => map.zoomIn(); $('#zoom-out').onclick = () => map.zoomOut();
   $('#collapse').onclick = () => { const c = $('#panel').classList.toggle('is-collapsed'); $('#collapse').textContent = c ? '+' : '–'; $('#collapse').setAttribute('aria-expanded', !c); };
   const panel = $('#panel'), head = panel.querySelector('.panel-head');
@@ -713,7 +882,7 @@ function setHover(ref) {
 const HOVER_ORDER = ['city', 'war-battle', 'res', 'river', 'lake-fill'];
 function hover(pt, click) {
   const m = S.mode, layers = m === 'today' ? ['ctry-fill'] : m === 'history' ? (S.peoples ? ['hist-fill', 'hist-people'] : ['hist-fill'])
-    : m === 'wars' ? ['war-battle', 'hist-fill'] : m === 'resources' ? ['res'] : [];
+    : m === 'wars' ? ['war-battle', 'hist-fill'] : m === 'resources' ? ['res'] : m === 'climate' ? [S.clim === 'now' ? 'wx-cells' : 'wx-bands'] : m === 'tz' ? ['tz-fill'] : [];
   if (showCities()) layers.push('city'); if (showWater()) layers.push('river', 'lake-fill');
   const tip = $('#tip');
   if (!layers.length) { tip.hidden = true; return; }
@@ -725,7 +894,7 @@ function hover(pt, click) {
   if (!f) { setHover(null); tip.hidden = true; map.getCanvas().style.cursor = ''; return; }
   map.getCanvas().style.cursor = 'pointer';
   const p = f.properties;
-  if (f.id != null && (f.source === 'ctry' || f.source === 'hist')) { if (!hoverRef || hoverRef.id !== f.id || hoverRef.source !== f.source) setHover({ source: f.source, id: f.id }); } else setHover(null);
+  if (f.id != null && (f.source === 'ctry' || f.source === 'hist' || f.source === 'tz')) { if (!hoverRef || hoverRef.id !== f.id || hoverRef.source !== f.source) setHover({ source: f.source, id: f.id }); } else setHover(null);
   let html;
   if (f.source === 'ctry') html = countryCard(p).replace('<h2>', '<h3>').replace('</h2>', '</h3>');
   else if (f.source === 'hist') html = histCard(p, false).replace('<h2>', '<h3>').replace('</h2>', '</h3>');
@@ -734,6 +903,9 @@ function hover(pt, click) {
       : `<h3>${esc(hn)}</h3><p class="sub">${hn !== p.n ? 'Сейчас: ' + esc(p.n) + ' · ' : ''}${p.cap && cy == null ? 'Столица' : 'Город'}${p.c ? ' · ' + esc(p.c) : ''}</p><dl class="facts">${fy}<dt>Население агломерации (сейчас)</dt><dd>${p.pop ? fmtPop(p.pop) : '—'}</dd></dl>`; }
   else if (f.source === 'water') html = p.k === 'r' ? `<h3>${esc(p.n)}</h3><p class="sub" style="margin:0">${/канал/i.test(p.n) ? 'Канал' : 'Река'}</p>`
     : `<h3>${esc(p.n)}</h3><p class="sub">${/водохранилище/i.test(p.n) ? 'Водохранилище' : /море|залив/i.test(p.n) ? 'Водоём' : 'Озеро'}</p><dl class="facts"><dt>Площадь</dt><dd>≈ ${fmtArea(p.a)}</dd></dl>`;
+  else if (f.source === 'wx') html = `<h3>${fmtT(p.t)}</h3><p class="sub" style="margin:0">${esc(wxSym(p.s) || 'температура воздуха')} · клетка 5°</p>`;
+  else if (f.source === 'bands') { const g = DATA.gistemp; html = `<h3>${BAND_NAMES[p.k]}</h3><p class="sub" style="margin:0">${g.years[S.climYi]} г.: ${fmtA(p.a)} к норме 1951–1980</p>`; }
+  else if (f.source === 'tz') { const d = new Date(); html = `<h3>${tzTime(p.tzid, d)} · ${fmtOff(p.o)}</h3><p class="sub" style="margin:0">${p.sea ? 'Морской часовой пояс' : esc(p.tzid.replace(/_/g, ' '))}${p.dst ? ' · действует летнее время' : ''}</p>`; }
   else if (f.source === 'res') html = `<h3>${esc(p.rn)}</h3><p class="sub" style="margin:0">${esc(p.n)}</p>`;
   else html = `<h3>${esc(p.n)}</h3><p class="sub" style="margin:0">${esc(p.d || 'место сражения')}</p>`;
   tip.innerHTML = html; tip.hidden = false;
@@ -811,6 +983,12 @@ function buildLabels() {
     if (S.field === 'cur') DATA.content.currents.forEach((c) => L.push({ x: c[0], y: c[1], t: c[2], pr: 1e9, ink: c[3] === 'w' ? '#ffa08c' : '#93c8ff', pill: 1, w: 700, size: 13, max: 18, minZ: c[4] || 0 }));
     else DATA.content.winds.forEach((c) => L.push({ x: c[0], y: c[1], t: c[2], pr: 1e9, ink: '#ffffff', pill: 1, w: 700, size: 13, max: 18, minZ: c[3] || 0 }));
   }
+  if (m === 'climate' && S.clim === 'now' && DATA.weather) DATA.weather.caps.forEach((c) => L.push({ x: c[2], y: c[3], t: `${c[0]} ${fmtT(c[4])}`, pr: 5e9 + cityPop(c[0], c[1]), ink, halo, w: 700, size: 12, max: 20, minZ: cityPop(c[0], c[1]) > 3e6 ? 0 : cityPop(c[0], c[1]) > 8e5 ? 2.2 : 3.2 }));
+  if (m === 'climate' && S.clim === 'warm' && DATA.gistemp && DATA.gistemp.years.length) { const g = DATA.gistemp, cx = map.getCenter().lng;
+    g.bands.forEach(([n, s], k) => { const la = Math.max(-75, Math.min(78, (n + s) / 2)); [-120, 0, 120].forEach((dx) => L.push({ x: cx + dx, y: la, t: fmtA(g.z[k][S.climYi]), pr: 1e10, ink: '#14263a', halo: 'rgba(255,255,255,.95)', w: 700, size: 13, max: 20 })); }); }
+  if (m === 'tz' && DATA.tz) { const d = new Date();
+    (DATA.tzCaps || []).forEach((c) => L.push({ x: c[2], y: c[3], t: `${c[0]} ${tzTime(c[4], d)}`, pr: 5e9 + cityPop(c[0], c[1]), ink, halo, w: 700, size: 12, max: 20, minZ: cityPop(c[0], c[1]) > 3e6 ? 0 : cityPop(c[0], c[1]) > 8e5 ? 2.2 : 3.2 }));
+    DATA.tz.features.forEach((f) => { const p = f.properties; if (p.sea && p.lx) L.push({ x: p.lx[0], y: -58, t: fmtOff(p.o), pr: 1e9, ink: '#14263a', halo, w: 600, size: 11.5, max: 20 }); }); }
   const wInk = dark ? '#8fc4f0' : '#1b5a96';
   const cy = cityY(), hc = cy != null;
   if (showCities()) DATA.cities.features.forEach((f) => { const q = f.properties, c = f.geometry.coordinates; if (!cityAlive(q, cy)) return; const cp = q.cap && !hc;
