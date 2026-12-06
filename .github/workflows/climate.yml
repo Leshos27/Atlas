@@ -1,0 +1,29 @@
+# Раз в месяц: аномалии температуры по поясам (NASA GISTEMP) и границы часовых поясов (timezone-boundary-builder).
+# Ручной запуск: Actions → «Климат и часовые пояса» → Run workflow.
+name: Климат и часовые пояса
+on:
+  schedule:
+    - cron: '41 4 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: data-update
+jobs:
+  climate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: pip install timezonefinder
+      - run: python3 tools/fetch_gistemp.py
+      - run: python3 tools/build_timezones.py
+      - name: Коммит
+        run: |
+          git config user.name "atlas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gistemp.json data/timezones.json data/tz_caps.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Климат и часовые пояса: обновление данных"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
