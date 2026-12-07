@@ -98,6 +98,13 @@ button { cursor: pointer; }
 .tab:hover { background: var(--soft); color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
 .view { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.clean-btn { display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0 11px; min-height: 42px; color: var(--ink); align-self: flex-start; }
+.clean-btn .ti, .clean-bar .ti { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.clean-btn:hover { background: var(--soft); }
+.clean-bar { position: absolute; top: 12px; right: max(12px, env(safe-area-inset-right, 0px)); display: flex; gap: 8px; z-index: 6; }
+.clean-bar button { border: 0; padding: 8px 12px; font-weight: 500; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+.clean-bar button[aria-pressed="false"] { color: var(--muted); }
+#app.clean .topbar, #app.clean .dock, #app.clean .tip { display: none !important; }
 .view-toggle { display: none; align-items: center; gap: 6px; align-self: flex-start; border: 0; padding: 8px 12px; font-weight: 500; color: var(--ink); }
 .view-toggle .ti { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .view-toggle[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
@@ -231,6 +238,7 @@ details.src p { margin: 6px 0 0; }
       <button class="tab" role="tab" data-mode="fields" id="tab-fields" title="Ветры и течения"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg><span class="tl-full">Ветры и течения</span><span class="tl-short">Ветры</span></button>
       <button class="tab" role="tab" data-mode="resources" id="tab-resources" title="Ресурсы"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M12 21 8 9l4-6 4 6z"/></svg><span>Ресурсы</span></button>
     </div>
+    <button class="card clean-btn" id="clean-on" title="Скрыть панели и смотреть только карту (Esc — вернуть)" aria-label="Скрыть панели"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="card view-toggle" id="view-toggle" aria-expanded="false" aria-controls="view"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span>Вид карты</span></button>
     <div class="view" id="view">
       <div class="card seg" role="group" aria-label="Проекция">
@@ -272,6 +280,10 @@ details.src p { margin: 6px 0 0; }
   </div>
 
   <div class="card tip" id="tip" hidden></div>
+  <div class="clean-bar" id="clean-bar" hidden>
+    <button class="card" id="clean-labels" aria-pressed="true">Подписи</button>
+    <button class="card" id="clean-off"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Показать панели</button>
+  </div>
   <div class="modal" id="fb" hidden>
     <form class="card modal-box" id="fb-form" role="dialog" aria-modal="true" aria-labelledby="fb-title">
       <h2 id="fb-title">Сообщить о неточности</h2>
@@ -336,9 +348,21 @@ let riverLabels = [], zBucket = -1;
 let DATA = { water: null, cities: null, countries: null, years: [], content: null, hist: {}, wind: null, cur: null, weather: null, gistemp: null, tz: null, tzCaps: null };
 let histFeatures = [], labels = [], playing = null, hoverRef = null;
 
+/* карту можно сдвинуть вверх и вниз чуть дальше края мира (на высоту панелей), чтобы их не закрывала Арктика или Антарктида */
+function overpan(c, z) {
+  z = Math.max(0.4, Math.min(8, z));
+  if (typeof S !== 'undefined' && S.proj === 'globe') return { center: new maplibregl.LngLat(c.lng, Math.max(-85, Math.min(85, c.lat))), zoom: z };
+  const el = document.getElementById('map'), H = el ? el.clientHeight : 800, pad = Math.min(170, H * 0.25), W = 512 * Math.pow(2, z);
+  const lat = Math.max(-85.05, Math.min(85.05, c.lat)), y = (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2 * W;
+  const lo = H / 2 - pad, hi = W - H / 2 + pad, yy = lo > hi ? W / 2 : Math.max(lo, Math.min(hi, y));
+  const la = (2 * Math.atan(Math.exp(Math.PI * (1 - 2 * yy / W))) - Math.PI / 2) * 180 / Math.PI;
+  return { center: new maplibregl.LngLat(c.lng, la), zoom: z };
+}
 const map = new maplibregl.Map({
   container: 'map', attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false,
   center: [25, 28], zoom: 1.5, minZoom: 0.4, maxZoom: 8,
+  /* карту можно сдвигать вверх и вниз дальше края мира, чтобы Арктику и Антарктиду не закрывали панели */
+  transformConstrain: overpan,
   style: { version: 8, projection: { type: 'mercator' }, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': BASES.relief.ocean } }] },
 });
 map.touchZoomRotate.disableRotation();
@@ -813,6 +837,10 @@ function bindUI() {
   $('#lay-water').onclick = () => { S.waterUser = !showWater(); apply(); };
   $('#lay-cities').onclick = () => { S.citiesUser = !showCities(); apply(); };
   $('#view-toggle').onclick = () => { const o = document.querySelector('.topbar').classList.toggle('view-open'); $('#view-toggle').setAttribute('aria-expanded', o); };
+  const clean = (on) => { $('#app').classList.toggle('clean', on); $('#clean-bar').hidden = !on; $('#tip').hidden = true; if (!on && !S.labelsOn) { S.labelsOn = true; $('#lbl').style.display = ''; $('#clean-labels').setAttribute('aria-pressed', true); } };
+  $('#clean-on').onclick = () => clean(true); $('#clean-off').onclick = () => clean(false);
+  $('#clean-labels').onclick = () => { S.labelsOn = S.labelsOn === false; $('#lbl').style.display = S.labelsOn ? '' : 'none'; $('#clean-labels').setAttribute('aria-pressed', S.labelsOn); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#app').classList.contains('clean')) clean(false); });
   $('#zoom-in').onclick = () => map.zoomIn(); $('#zoom-out').onclick = () => map.zoomOut();
   $('#collapse').onclick = () => { const c = $('#panel').classList.toggle('is-collapsed'); $('#collapse').textContent = c ? '+' : '–'; $('#collapse').setAttribute('aria-expanded', !c); };
   const panel = $('#panel'), head = panel.querySelector('.panel-head');
