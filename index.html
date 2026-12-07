@@ -931,7 +931,7 @@ function hover(pt, click) {
     : `<h3>${esc(p.n)}</h3><p class="sub">${/водохранилище/i.test(p.n) ? 'Водохранилище' : /море|залив/i.test(p.n) ? 'Водоём' : 'Озеро'}</p><dl class="facts"><dt>Площадь</dt><dd>≈ ${fmtArea(p.a)}</dd></dl>`;
   else if (f.source === 'wx') html = `<h3>${fmtT(p.t)}</h3><p class="sub" style="margin:0">${esc(wxSym(p.s) || 'температура воздуха')} · клетка 5°</p>`;
   else if (f.source === 'bands') { const g = DATA.gistemp; html = `<h3>${BAND_NAMES[p.k]}</h3><p class="sub" style="margin:0">${g.years[S.climYi]} г.: ${fmtA(p.a)} к норме 1951–1980</p>`; }
-  else if (f.source === 'tz') { const d = new Date(); html = `<h3>${tzTime(p.tzid, d)} · ${fmtOff(p.o)}</h3><p class="sub" style="margin:0">${p.sea ? 'Морской часовой пояс' : esc(p.tzid.replace(/_/g, ' '))}${p.dst ? ' · действует летнее время' : ''}</p>`; }
+  else if (f.source === 'tz') { const d = new Date(); html = `<h3>${tzTime(p.tzid, d)} · ${fmtOff(p.o)}</h3><p class="sub" style="margin:0">${p.sea ? 'Морской часовой пояс' : 'зона IANA ' + esc(p.tzid.replace(/_/g, ' '))}${p.dst ? ' · действует летнее время' : ''}</p>`; }
   else if (f.source === 'res') html = `<h3>${esc(p.rn)}</h3><p class="sub" style="margin:0">${esc(p.n)}</p>`;
   else html = `<h3>${esc(p.n)}</h3><p class="sub" style="margin:0">${esc(p.d || 'место сражения')}</p>`;
   tip.innerHTML = html; tip.hidden = false;
