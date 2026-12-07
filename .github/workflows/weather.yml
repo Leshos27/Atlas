@@ -1,0 +1,24 @@
+# Каждые 3 часа обновляет data/weather.json (температура сейчас, MET Norway) и коммитит в main.
+# Хостинг забирает main раз в час. Ручной запуск: Actions → «Погода» → Run workflow.
+name: Погода
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: data-update
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_weather.py
+      - name: Коммит
+        run: |
+          git config user.name "atlas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weather.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Погода: обновление данных"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
