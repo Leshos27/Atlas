@@ -268,6 +268,7 @@ T.update({
     'Bahmani Sultanate': [(1347, 'Гулбарга')], 'Bengal Sultanate': [(1352, 'Пандуа')], 'Jaunpur Sultanate': [(1394, 'Джаунпур')],
     'Malwa Sultanate': [(1392, 'Дхар')], 'Gujarat Sultanate': [(1394, 'Патан')], 'Eastern Ganga': [(1135, 'Каттак')],
     'Rajput states 1400': [(1400, 'Читтор')], 'Samma Sindh': [(1351, 'Татта')], 'HRE minor states': [(1715, None)],
+    'Portuguese East Africa': [(1507, 'Мозамбик (остров)'), (1898, 'Лоуренсу-Маркиш')], 'Sikhs': [(1765, 'Лахор')], 'Sikh Empire': [(1799, 'Лахор')], 'Sind 1815': [(1783, 'Хайдарабад (Синд)')], 'Rajput states 1815': [(1815, 'Джайпур')],
 })
 
 
