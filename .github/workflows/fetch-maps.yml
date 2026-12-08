@@ -1,18 +1,20 @@
-# Разовая загрузка исторических атласов из общественного достояния для сверки границ (результат — артефакт, в main ничего не пишется).
+# Разовая загрузка исторических атласов из общественного достояния для сверки границ.
+# Результат кладётся в отдельную ветку maps-ref (в main ничего не пишется); ветку удалим после сверки.
 name: Загрузка атласов
 on:
   push:
     branches: [maps-fetch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/fetch_maps.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: maps
-          path: maps/
-          retention-days: 14
+      - name: В ветку maps-ref
+        run: |
+          mv maps /tmp/maps && cd /tmp/maps && git init -q -b maps-ref
+          git config user.name "atlas-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Атласы для сверки границ (общественное достояние, Perry-Castañeda Library)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" maps-ref

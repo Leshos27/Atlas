@@ -5,8 +5,14 @@ import os, re, sys, time, urllib.request, urllib.parse
 PAGES = {
     'shepherd1923': 'https://maps.lib.utexas.edu/maps/historical/history_shepherd_1923.html',
     'shepherd1911': 'https://maps.lib.utexas.edu/maps/historical/history_shepherd_1911.html',
-    'cambridge1912': 'https://maps.lib.utexas.edu/maps/historical/cambridge_modern_history_1912.html',
 }
+try:  # адрес страницы Cambridge Modern History Atlas берём со страницы исторических карт мира
+    w = urllib.request.urlopen(urllib.request.Request('https://maps.lib.utexas.edu/maps/historical/history_world.html', headers={'User-Agent': 'earthatlas.ru'}), timeout=60).read().decode('utf-8', 'replace')
+    m = re.search(r'href="([^"]+)"[^>]*>\s*Cambridge Modern History Atlas', w)
+    if m: PAGES['cambridge1912'] = urllib.parse.urljoin('https://maps.lib.utexas.edu/maps/historical/history_world.html', m.group(1))
+    print('cambridge:', PAGES.get('cambridge1912'))
+except Exception as e:
+    print('нет страницы Cambridge', e)
 UA = {'User-Agent': 'earthatlas.ru map research (+https://earthatlas.ru)'}
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read()
