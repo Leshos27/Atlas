@@ -45,6 +45,38 @@ CULT, STATE = 0, 1
 # объекты, которые не государства и не народы (озёра, мусор): убираются из среза
 DROP = {(-100, 'Hövsgöl Nuur'), (700, 'Lake Vygozero'), (700, 'Lake Segozerskoye'), (-200, '?'), (1500, 'Denmark-Norway')}
 RENAME = {
+    # Африка 1900 (перенесена из 1914 г., см. TRANSPLANT) и Сомали 1914 (в исходнике британское и итальянское перепутаны)
+    (1900, 'Belgian Congo'): _r('Свободное государство Конго', 'Congo Free State'),
+    (1900, 'French Equatorial Africa'): _r('Французское Конго'),
+    (1900, 'Abyssinia'): _r('Эфиопия', 'Ethiopia'),
+    (1900, 'Libya'): _r('Османская империя', 'Ottoman Empire'),
+    (1900, 'Spanish Morocco'): _r('Марокко', 'Morocco'),
+    (1900, 'Nigeria'): _r('Северная и Южная Нигерия (Великобритания)'),
+    (1900, 'Rhodesia'): _r('Родезия (Британская Южно-Африканская компания)'),
+    (1900, 'British East Africa'): _r('Восточно-Африканский протекторат (Великобритания)'),
+    (1900, 'Malawi'): _r('Британская Центральная Африка (Ньясаленд)'),
+    (1900, 'Botswana'): _r('Бечуаналенд (Великобритания)'),
+    (1900, 'Lesotho'): _r('Басутоленд (Великобритания)'),
+    (1900, 'Djibouti'): _r('Французский берег Сомали'),
+    (1900, 'Equatorial Guinea'): _r('Испанская Гвинея'),
+    (1900, 'British Somaliland'): _r('Итальянское Сомали', 'Italian Somaliland'),
+    (1900, 'Italian Somaliland'): _r('Британское Сомали', 'British Somaliland'),
+    (1900, 'German E. Africa (Tanganyika)'): _r('Германская Восточная Африка'),
+    (1900, 'Togoland'): _r('Тоголенд (Германия)'),
+    (1900, 'Gold Coast'): _r('Золотой Берег (Великобритания)'),
+    (1900, 'Gambia, The'): _r('Гамбия (Великобритания)'),
+    (1900, 'Zululand'): _r('Наталь', 'Natal'),
+    (1900, 'Griqualand West'): _r('Капская колония', 'Cape Colony'),
+    (1900, 'Kamerun'): _r('Камерун (Германия)'),
+    (1900, 'French West Africa'): _r('Французская Западная Африка'),
+    (1900, 'Madagascar (France)'): _r('Мадагаскар (Франция)'),
+    (1900, 'Rio De Oro'): _r('Рио-де-Оро (Испания)'),
+    (1900, 'Spanish Sahara'): _r('Испанская Сахара'),
+    (1900, 'Anglo-Egyptian Sudan'): _r('Англо-Египетский Судан'),
+    (1900, 'Mozambique'): _r('Португальская Восточная Африка (Мозамбик)'),
+    (1900, 'Angola'): _r('Ангола (Португалия)'),
+    (1914, 'British Somaliland'): _r('Итальянское Сомали', 'Italian Somaliland'),
+    (1914, 'Italian Somaliland'): _r('Британское Сомали', 'British Somaliland'),
     (1500, 'Imperial Hungary'): _r('Королевство Венгрия'),
     (1650, 'Mali'): _r('Мали (Кангаба, остатки империи)'),
     (1700, 'Mali'): _r('Мали (Кангаба, остатки империи)'),
@@ -354,6 +386,9 @@ RENAME = {
 RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 'Омейядский халифат'}
 
 CARVE = [
+    {'key': 'darfur-1900', 'year': 1900, 'from': 'Anglo-Egyptian Sudan', 'n': 'Султанат Дарфур', 'en': 'Darfur', 'pts': [(22.0, 10.0), (22.0, 15.5), (24.0, 20.0), (27.5, 16.5), (27.5, 12.0), (25.5, 9.5), (23.5, 9.0)]},  # независим в 1898–1916
+    {'key': 'darfur-1914', 'year': 1914, 'from': 'Anglo-Egyptian Sudan', 'n': 'Султанат Дарфур', 'en': 'Darfur', 'pts': [(22.0, 10.0), (22.0, 15.5), (24.0, 20.0), (27.5, 16.5), (27.5, 12.0), (25.5, 9.5), (23.5, 9.0)]},  # независим в 1898–1916
+    {'key': 'wadai-1900', 'year': 1900, 'from': 'French West Africa', 'n': 'Султанат Вадаи', 'en': 'Wadai Empire', 'pts': [(18.5, 11.0), (18.5, 15.5), (22.0, 16.0), (22.5, 13.0), (22.0, 10.5), (20.0, 10.0)]},  # завоёван Францией в 1909–1911
     # Венгрия XVI–XVII вв.: сверено с картами «The Ottoman Empire, 1481–1683» и «Europe about 1560» (Shepherd, 1923)
     {'key': 'croatia-1500', 'year': 1500, 'from': 'Holy Roman Empire', 'into': 'Imperial Hungary', 'pts': [(15.0, 46.6), (16.5, 46.5), (17.3, 45.9), (18.0, 45.8), (19.0, 45.3), (19.0, 44.9), (17.0, 45.0), (15.8, 45.1), (15.3, 45.5), (14.6, 45.6), (14.6, 46.1)]},
     {'key': 'zapolya-1530', 'year': 1530, 'from': 'Ottoman Empire', 'n': 'Восточно-Венгерское королевство (Янош Запольяи, вассал Османской империи)', 'en': 'Eastern Hungarian Kingdom', 'pts': [(17.2, 46.6), (17.6, 47.0), (18.0, 47.4), (18.6, 47.7), (19.2, 48.0), (20.0, 48.2), (20.8, 48.6), (21.0, 49.3), (22.6, 49.1), (22.9, 48.0), (24.9, 47.8), (25.8, 47.3), (26.6, 46.4), (26.1, 45.5), (25.0, 45.4), (23.5, 45.3), (22.5, 44.7), (21.4, 44.8), (20.3, 45.2), (19.0, 45.2), (18.7, 45.6), (17.6, 45.8)]},
@@ -682,6 +717,16 @@ def apply_patches(y, d):
     return changed
 
 
+# Срез 1900 г. по Африке в исходных данных — копия 1880 г. (до раздела Африки). Африка 1900 г. берётся из среза 1914 г.,
+# а Южная Африка (Капская колония, Наталь, бурские республики) — из исходного 1900 г.; названия — RENAME (1900, …).
+# Сверено с картой «The Partition of Africa» (Shepherd, 1923).
+def in_africa(p):
+    x, y = p.get('x', 0), p.get('y', 0)
+    return -20 < x < 52 and -36 < y < 37.5 and not (x > 32.5 and y > 29.5) and not (x > 36 and y > 12.5)
+TRANSPLANT = [{'year': 1900, 'from': 1914, 'keep': {'Cape Colony', 'Natal', 'Transvaal', 'Orange Free State', 'Griqualand West', 'Zululand'},
+               'skip': {'South Africa'}}]
+
+
 def main():
     changed = {}
     for fn in sorted(os.listdir(HIST)):
@@ -692,6 +737,11 @@ def main():
             if p['en'] in FORCE_STATE: p['s'] = 1
             if p['en'] in SAME_AS: p['en'] = SAME_AS[p['en']]
         d['features'] = [f for f in d['features'] if (y, f['properties']['en']) not in DROP]
+        for t in TRANSPLANT:
+            if t['year'] != y: continue
+            src = json.load(open(os.path.join(HIST, f"{t['from']}.json"), encoding='utf-8'))  # ещё исходный: срезы идут по порядку
+            d['features'] = [f for f in d['features'] if not in_africa(f['properties']) or f['properties']['en'] in t['keep']]
+            d['features'] += [f for f in src['features'] if in_africa(f['properties']) and f['properties']['en'] not in t['skip']]
         for c in CARVE:
             if c['year'] != y or any(f['properties'].get('fix') == c['key'] for f in d['features']): continue
             src = next(f for f in d['features'] if f['properties']['en'] == c['from'])
