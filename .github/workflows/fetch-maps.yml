@@ -1,0 +1,18 @@
+# Разовая загрузка исторических атласов из общественного достояния для сверки границ (результат — артефакт, в main ничего не пишется).
+name: Загрузка атласов
+on:
+  push:
+    branches: [maps-fetch]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_maps.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maps
+          path: maps/
+          retention-days: 14
