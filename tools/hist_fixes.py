@@ -45,6 +45,7 @@ CULT, STATE = 0, 1
 # объекты, которые не государства и не народы (озёра, мусор): убираются из среза
 DROP = {(-100, 'Hövsgöl Nuur'), (700, 'Lake Vygozero'), (700, 'Lake Segozerskoye'), (-200, '?'), (1500, 'Denmark-Norway')}
 RENAME = {
+    (1500, 'Imperial Hungary'): _r('Королевство Венгрия'),
     (1650, 'Mali'): _r('Мали (Кангаба, остатки империи)'),
     (1700, 'Mali'): _r('Мали (Кангаба, остатки империи)'),
     (1715, 'Mali'): _r('Мали (Кангаба, остатки империи)'),
@@ -353,6 +354,10 @@ RENAME = {
 RENAME_MAIN = {(-700, 'Assyria'): 'Ассирия', (700, 'Umayyad Caliphate'): 'Омейядский халифат'}
 
 CARVE = [
+    # Венгрия XVI–XVII вв.: сверено с картами «The Ottoman Empire, 1481–1683» и «Europe about 1560» (Shepherd, 1923)
+    {'key': 'croatia-1500', 'year': 1500, 'from': 'Holy Roman Empire', 'into': 'Imperial Hungary', 'pts': [(15.0, 46.6), (16.5, 46.5), (17.3, 45.9), (18.0, 45.8), (19.0, 45.3), (19.0, 44.9), (17.0, 45.0), (15.8, 45.1), (15.3, 45.5), (14.6, 45.6), (14.6, 46.1)]},
+    {'key': 'zapolya-1530', 'year': 1530, 'from': 'Ottoman Empire', 'n': 'Восточно-Венгерское королевство (Янош Запольяи, вассал Османской империи)', 'en': 'Eastern Hungarian Kingdom', 'pts': [(17.2, 46.6), (17.6, 47.0), (18.0, 47.4), (18.6, 47.7), (19.2, 48.0), (20.0, 48.2), (20.8, 48.6), (21.0, 49.3), (22.6, 49.1), (22.9, 48.0), (24.9, 47.8), (25.8, 47.3), (26.6, 46.4), (26.1, 45.5), (25.0, 45.4), (23.5, 45.3), (22.5, 44.7), (21.4, 44.8), (20.3, 45.2), (19.0, 45.2), (18.7, 45.6), (17.6, 45.8)]},
+    {'key': 'banat-1700', 'year': 1700, 'from': 'Austrian Empire', 'into': 'Ottoman Empire', 'pts': [(20.2, 46.15), (21.2, 46.2), (22.0, 46.0), (22.7, 45.3), (22.5, 44.6), (21.4, 44.75), (20.3, 45.0), (20.2, 45.6)]},
     # 1815: «маратхский» контур в исходнике покрывает почти всю Индию; сверено с картой «The Eastern World 1815» (Cambridge, 1912) и «India, 1700–1792» (Shepherd)
     {'key': 'sikh-1815', 'year': 1815, 'from': 'Maratha Confederacy', 'n': 'Сикхская империя (Ранджит Сингх)', 'en': 'Sikh Empire', 'pts': [(71.0, 34.0), (73.2, 34.3), (75.3, 32.9), (76.8, 32.3), (77.2, 31.0), (76.0, 30.0), (74.5, 29.9), (72.5, 30.3), (71.0, 31.5), (70.5, 33.0)]},
     {'key': 'kashmir-1815', 'year': 1815, 'from': 'Maratha Confederacy', 'into': 'Afghanistan', 'pts': [(73.3,34.3),(74.5,35.5),(76.0,35.2),(77.5,34.5),(77.0,33.0),(75.3,32.9),(73.8,33.4)]},
@@ -690,7 +695,7 @@ def main():
         for c in CARVE:
             if c['year'] != y or any(f['properties'].get('fix') == c['key'] for f in d['features']): continue
             src = next(f for f in d['features'] if f['properties']['en'] == c['from'])
-            region = hull(c['pts'])
+            region = list(c['pts']) if c.get('poly') else hull(c['pts'])  # poly: многоугольник как задан (может быть невыпуклым)
             ins = carve(src, region)
             if not ins: continue
             src['properties']['a'] = max(0, src['properties']['a'] - round(sum(part_area(o) for o in ins)))
