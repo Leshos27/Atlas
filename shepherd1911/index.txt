@@ -1,0 +1,256 @@
+shepherd-a-00.jpg	Front Cover	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-a-00.jpg
+shepherd-a-00a.jpg	Front Cover Pastedown	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-a-00a.jpg
+shepherd-a-00b.jpg	Front Free Endpaper Recto	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-a-00b.jpg
+shepherd-a-00d.jpg	Front Free Endpaper Verso	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-a-00d.jpg
+shepherd-a-00e.jpg	Flyleaf with Amercian Historical Series Credits	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-a-00e.jpg
+shepherd-b-01.jpg	Title Page	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-01.jpg
+shepherd-b-02.jpg	Flyleaf with Printer's Credits	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-02.jpg
+shepherd-b-03.jpg	Acknowledgement	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-03.jpg
+shepherd-b-04.jpg	Acknowledgement	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-04.jpg
+shepherd-b-05.jpg	Acknowledgement	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-05.jpg
+shepherd-b-06.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-06.jpg
+shepherd-b-07.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-07.jpg
+shepherd-b-08.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-08.jpg
+shepherd-b-09.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-09.jpg
+shepherd-b-10.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-10.jpg
+shepherd-b-11.jpg	Contents	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-b-11.jpg
+shepherd-c-002-003.jpg	Physical Map of Europe, Western Asia and Northern Africa	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-002-003.jpg
+shepherd-c-004.jpg	Mycenean Greece and the Orient about 1450 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-004.jpg
+shepherd-c-005.jpg	The Assyrian Empire and the Region about the Eastern Mediterranean, 750-625 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-005.jpg
+shepherd-c-006-007.jpg	Reference Map of Ancient Palestine	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-006-007.jpg
+shepherd-c-008.jpg	The Beginnings of Historic Greece 700 B.C.-600 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-008.jpg
+shepherd-c-009.jpg	Vicinity of Troy.  The Shores of the Propontis.  Plan of Olympia	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-009.jpg
+shepherd-c-010-011.jpg	Reference Map of Ancient Greece. Northern Part	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-010-011.jpg
+shepherd-c-012.jpg	Greek and Phoenician Settlements in the Mediterranean Basin, about 550 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-012.jpg
+shepherd-c-013.jpg	Greece at the Time of the War with Persia, 500-479 B.C. The Athenian Empire at its Height (about 450 B.C.)	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-013.jpg
+shepherd-c-014-015.jpg	Reference Map of Ancient Greece, Southern Part	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-014-015.jpg
+shepherd-c-016.jpg	Reference Map of Attica. Plan of Thermopylae, 480 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-016.jpg
+shepherd-c-017.jpg	Greece at the Beginning of the Peloponnesian War (431 B.C.). Greece under Theban Headship (362 B.C.)	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-017.jpg
+shepherd-c-018-019.jpg	Kingdoms of the Diadochi	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-018-019.jpg
+shepherd-c-020.jpg	Reference Map of Asia Minor under the Greeks and Romans	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-020.jpg
+shepherd-c-022-023.jpg	Plan of Republican Rome	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-022-023.jpg
+shepherd-c-024.jpg	Plan of the Imperial Forums and their Vicinity	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-024.jpg
+shepherd-c-026-027.jpg	Reference Map of Ancient Italy, Northern Part	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-026-027.jpg
+shepherd-c-029.jpg	The Growth of Roman Power in Italy	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-029.jpg
+shepherd-c-030-031.jpg	Reference Map of Ancient Italy, Southern Part	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-030-031.jpg
+shepherd-c-032.jpg	Rome and Carthage at the Beginning of the Second Punic War, 218 B.C.	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-032.jpg
+shepherd-c-033.jpg	The Growth of Roman Power in Asia Minor	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-033.jpg
+shepherd-c-034-035.jpg	Territorial Expansion of Rome	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-034-035.jpg
+shepherd-c-038-039.jpg	Reference Map of the European Provinces of the Roman Empire	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-038-039.jpg
+shepherd-c-042-043.jpg	The Roman Empire about 395	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-042-043.jpg
+shepherd-c-045.jpg	Germanic Migrations and Conquests, 150-1066	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-045.jpg
+shepherd-c-046-047.jpg	Development of Christianity to 1300	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-046-047.jpg
+shepherd-c-048.jpg	The Roman and Hunnic Empires about 450	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-048.jpg
+shepherd-c-049.jpg	Physical Map of the British Isles	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-049.jpg
+shepherd-c-050-051.jpg	Settlements of Angles, Saxons and Jutes in Britain about 600	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-050-051.jpg
+shepherd-c-050-051b.jpg	The Germanic Kingdoms and the East Roman Empire in 486	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-050-051b.jpg
+shepherd-c-052.jpg	Europe and the East Roman Empire, 533-600	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-052.jpg
+shepherd-c-053.jpg	Growth of Frankish Power, 481-814	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-053.jpg
+shepherd-c-054-055.jpg	The Carolingian and Byzantine Empires and the Califate about 814	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-054-055.jpg
+shepherd-c-056.jpg	Disruption of the Carolingian Empire, 843-888	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-056.jpg
+shepherd-c-057.jpg	The Peoples of Europe about 900	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-057.jpg
+shepherd-c-058-059.jpg	Europe and the Byzantine Empire about 1000	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-058-059.jpg
+shepherd-c-060.jpg	The Shires of England in the Tenth Century	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-060.jpg
+shepherd-c-061.jpg	France about 1035	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-061.jpg
+shepherd-c-062-063.jpg	Central Europe, 919-1125	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-062-063.jpg
+shepherd-c-064.jpg	Dominions of Cnut, 1014-1035	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-064.jpg
+shepherd-c-065.jpg	Dominions of William the Conqueror about 1087	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-065.jpg
+shepherd-c-066-067.jpg	Europe and the Mediterranean Lands about 1097	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-066-067.jpg
+shepherd-c-068.jpg	Asia Minor and the States of the Crusaders in Syria, about 1140	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-068.jpg
+shepherd-c-069.jpg	France, 1154-1184	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-069.jpg
+shepherd-c-070-071.jpg	Europe and the Mediterranean Lands about 1190	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-070-071.jpg
+shepherd-c-072.jpg	The Holy Roman Empire under the Hohenstaufen, 1138-1254	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-072.jpg
+shepherd-c-073.jpg	The Mediterranean Lands after 1204	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-073.jpg
+shepherd-c-074-075.jpg	Vicinity of London, 1200-1600	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-074-075.jpg
+shepherd-c-076.jpg	France in 1328	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-076.jpg
+shepherd-c-077.jpg	Europe in 1360	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-077.jpg
+shepherd-c-078-079.jpg	Central Europe in 1378	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-078-079.jpg
+shepherd-c-080.jpg	Spread of German Settlements to the Eastward, 800-1400	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-080.jpg
+shepherd-c-081.jpg	France in 1453	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-081.jpg
+shepherd-c-082-083.jpg	Spain, 910-1492	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-082-083.jpg
+shepherd-c-084.jpg	England and France, 1455-1494	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-084.jpg
+shepherd-c-085.jpg	The Wettin Lands, 1221-1485	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-085.jpg
+shepherd-c-086-087.jpg	Central Europe about 1477	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-086-087.jpg
+shepherd-c-088.jpg	Decline of German Power in the Baltic Region, 1380-1560	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-088.jpg
+shepherd-c-089.jpg	The Byzantine Empire and the Ottoman Turks in 1355	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-089.jpg
+shepherd-c-090-091.jpg	Italy about 1494	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-090-091.jpg
+shepherd-c-090-091b.jpg	The Swiss Confederation, 1291-1513	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-090-091b.jpg
+shepherd-c-092.jpg	The Mongol Dominions, 1300-1405	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-092.jpg
+shepherd-c-093.jpg	The Ottoman Empire, 1451-1481 and Constantinople	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-093.jpg
+shepherd-c-094-095.jpg	Ecclesiastical Map of Western Europe in the Middle Ages	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-094-095.jpg
+shepherd-c-096.jpg	The Roman Suburbicarian (Cardinal) Bishoprics about the 12th Century	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-096.jpg
+shepherd-c-097.jpg	Ecclesiastical Map of the British Isles in the Middle Ages	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-097.jpg
+shepherd-c-098-099.jpg	Mediaeval Commerce (Europe)	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-098-099.jpg
+shepherd-c-100.jpg	Mediaeval Universities	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-100.jpg
+shepherd-c-101.jpg	Ground Plan of a Monastery (St.Gall, Switzerland)	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-101.jpg
+shepherd-c-102-103.jpg	Mediaeval Commerce (Asia)	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-102-103.jpg
+shepherd-c-104.jpg	Plan of a Mediaeval Manor	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-104.jpg
+shepherd-c-105.jpg	The West Indies and Central America, 1492-1525	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-105.jpg
+shepherd-c-106.jpg	The Conquest of Mexico,  1519 - 1521	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-106.jpg
+shepherd-c-107-110.jpg	The Age of Discovery 1340-1600	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-107-110.jpg
+shepherd-c-111.jpg	The Conquest of Peru, 1531 - 1533	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-111.jpg
+shepherd-c-112.jpg	The Portuguese Colonial Dominions in India and the Malay Archipelago, 1498-1580	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-112.jpg
+shepherd-c-113.jpg	The Imperial Circles about 1512	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-113.jpg
+shepherd-c-114-115.jpg	Central Europe about 1547	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-114-115.jpg
+shepherd-c-116.jpg	The Religious Situation in Europe about 1560	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-116.jpg
+shepherd-c-117.jpg	The Netherlands 1559-1609	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-117.jpg
+shepherd-c-118-119.jpg	Europe about 1560	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-118-119.jpg
+shepherd-c-120.jpg	Sweden about 1658	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-120.jpg
+shepherd-c-121.jpg	Principal Seats of War in Europe, I. 1618-1660	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-121.jpg
+shepherd-c-121b.jpg	Treaty of Westphalia 1648	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-121b.jpg
+shepherd-c-122-123.jpg	Central Europe about 1648	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-122-123.jpg
+shepherd-c-124.jpg	The Ottoman Empire, 1481-1683	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-124.jpg
+shepherd-c-125.jpg	Treaty Adjustments, 1668-1699	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-125.jpg
+shepherd-c-125b.jpg	Principal Seats of War in Europe, II. 1672-1699	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-125b.jpg
+shepherd-c-126-127.jpg	The British Isles, 1603-1688	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-126-127.jpg
+shepherd-c-128.jpg	The Spread of Colonization, 1600-1700	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-128.jpg
+shepherd-c-129.jpg	Principal Seats of War in Europe, III. 1700-1721	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-129.jpg
+shepherd-c-130-131.jpg	Europe about 1740	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-130-131.jpg
+shepherd-c-132.jpg	Principal Seats of War, IV. 1740-1763	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-132.jpg
+shepherd-c-133.jpg	Treaty Adjustments, 1713-1763	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-133.jpg
+shepherd-c-134-135.jpg	Central Europe about 1786	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-134-135.jpg
+shepherd-c-136.jpg	The Struggle for Colonial Dominion, 1700-1763	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-136.jpg
+shepherd-c-137.jpg	India, 1700-1792	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-137.jpg
+shepherd-c-138-139.jpg	The Growth of Russia in Europe, 1300-1796	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-138-139.jpg
+shepherd-c-142-143.jpg	Typical German States Before and since the French Revolution: II. Wurtemberg	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-142-143.jpg
+shepherd-c-146-147.jpg	France in 1789. The "Gouvernements", The Generalities or Intendancies, The Salt Tax, and Laws and Courts	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-146-147.jpg
+shepherd-c-148.jpg	France in 1791	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-148.jpg
+shepherd-c-149.jpg	Plans of Versailles and Paris in 1789	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-149.jpg
+shepherd-c-150-151.jpg	Germany and Italy in 1803; Germany and Italy in 1806	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-150-151.jpg
+shepherd-c-152.jpg	Treaty Adjustments, 1801-1812	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-152.jpg
+shepherd-c-153.jpg	Principal Seats of War, V.  1788-1815	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-153.jpg
+shepherd-c-153b.jpg	Napoleon's Campaign in Russia, 1812	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-153b.jpg
+shepherd-c-154-155.jpg	Central Europe in 1812	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-154-155.jpg
+shepherd-c-156.jpg	Plan of the Waterloo Campaign, June 16-18, 1815	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-156.jpg
+shepherd-c-157.jpg	Treaty adjustments, 1814,1815	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-157.jpg
+shepherd-c-158-159.jpg	Central Europe, 1815-1866	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-158-159.jpg
+shepherd-c-160.jpg	The Unification of Germany, 1815-1871	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-160.jpg
+shepherd-c-161.jpg	The Unification of Italy, 1815-1870	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-161.jpg
+shepherd-c-162-163.jpg	England and Wales in 1832	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-162-163.jpg
+shepherd-c-164.jpg	Dismemberment of the Ottoman Empire since 1683	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-164.jpg
+shepherd-c-165.jpg	Distibution of Races in the Balkan Peninsula and Asia Minor	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-165.jpg
+shepherd-c-166-167.jpg	Europe at the Present Time	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-166-167.jpg
+shepherd-c-168.jpg	Distribution of Races in Austria-Hungary	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-168.jpg
+shepherd-c-170-171.jpg	The Growth of European and Japanese Dominions in Asia since 1801	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-170-171.jpg
+shepherd-c-172.jpg	Australia and New Zealand since 1788	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-172.jpg
+shepherd-c-174-175.jpg	The Partition of Africa	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-174-175.jpg
+shepherd-c-176.jpg	Distribution of the Principal European Languages	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-176.jpg
+shepherd-c-177.jpg	Distribution of Europeans, Chinese, Japanese and Negroes	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-177.jpg
+shepherd-c-179-182.jpg	Colonies, Dependencies and Trade Routes	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-179-182.jpg
+shepherd-c-184.jpg	Localities in Western Europe connected with American History	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-184.jpg
+shepherd-c-185.jpg	Localities in England connected with American History	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-185.jpg
+shepherd-c-186-187.jpg	Physical Map of North America	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-186-187.jpg
+shepherd-c-188.jpg	The Indians in the United States	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-188.jpg
+shepherd-c-189.jpg	Reference Map of the New England Colonies, 1607-1760	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-189.jpg
+shepherd-c-190-191.jpg	European Exploration and Settlement in the United States, 1513-1776	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-190-191.jpg
+shepherd-c-192.jpg	Reference Map of the Middle Colonies, 1607-1760	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-192.jpg
+shepherd-c-193.jpg	Reference Map of the Southern Colonies, 1607-1760	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-193.jpg
+shepherd-c-194.jpg	The British Colonies in North America, 1763-1775	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-194.jpg
+shepherd-c-195.jpg	Campaigns of the American Revolution, 1775-1781	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-195.jpg
+shepherd-c-196.jpg	The United States, 1783-1803	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-196.jpg
+shepherd-c-198-199.jpg	Territorial Expansion of the United States since 1803	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-198-199.jpg
+shepherd-c-200.jpg	Campaigns of the War of 1812	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-200.jpg
+shepherd-c-201.jpg	Campaigns of the Mexican War, 1846-1847	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-201.jpg
+shepherd-c-202-203.jpg	The Organization of Territories in the United States since 1803	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-202-203.jpg
+shepherd-c-204.jpg	Slavery and the Staple Agricultural Products in the Southern States, 1790-1860	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-204.jpg
+shepherd-c-206-207.jpg	Slavery and Emancipation in the United States, 1777-1865	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-206-207.jpg
+shepherd-c-208.jpg	Seat of the Civil War, 1861-1865	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-208.jpg
+shepherd-c-210-211.jpg	Westward Development of the United States	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-210-211.jpg
+shepherd-c-212.jpg	Canada and Newfoundland	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-212.jpg
+shepherd-c-213.jpg	Mexico, Central America and the West Indies	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-213.jpg
+shepherd-c-214-215.jpg	South America	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-214-215.jpg
+shepherd-c-216.jpg	The Panama Canal	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-216.jpg
+shepherd-d-01.jpg	Abbreviations	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-01.jpg
+shepherd-d-02.jpg	Aach -&AElig;lmere	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-02.jpg
+shepherd-d-03.jpg	&AElig;milia - Albemarle	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-03.jpg
+shepherd-d-04.jpg	Albemarle - Alwar	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-04.jpg
+shepherd-d-05.jpg	Alyza - Anklam	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-05.jpg
+shepherd-d-06.jpg	Ann - Araphen	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-06.jpg
+shepherd-d-07.jpg	Ararat - Arundel	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-07.jpg
+shepherd-d-08.jpg	Arundel - Aufidena	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-08.jpg
+shepherd-d-09.jpg	Aufidus - Baden	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-09.jpg
+shepherd-d-10.jpg	Baden - Basman	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-10.jpg
+shepherd-d-11.jpg	Basques - Ben Nevis	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-11.jpg
+shepherd-d-12.jpg	Bennington - Bischoflack	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-12.jpg
+shepherd-d-13.jpg	Bischofsheim - Bosrah	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-13.jpg
+shepherd-d-14.jpg	Bossiney - Britain	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-14.jpg
+shepherd-d-15.jpg	Britain I - Busento	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-15.jpg
+shepherd-d-16.jpg	Bushire - Cambridge	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-16.jpg
+shepherd-d-17.jpg	Cambridge - Carmelites	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-17.jpg
+shepherd-d-18.jpg	Carmen - Ceba	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-18.jpg
+shepherd-d-19.jpg	Cebenna - Charsianon	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-19.jpg
+shepherd-d-20.jpg	Charter House - Christchurch	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-20.jpg
+shepherd-d-21.jpg	Christian - Coburg	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-21.jpg
+shepherd-d-22.jpg	�oca - Copenhagen	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-22.jpg
+shepherd-d-23.jpg	Copenhagen - Crimisa	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-23.jpg
+shepherd-d-24.jpg	Crimisius - Daly	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-24.jpg
+shepherd-d-25.jpg	Daman - Demonport	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-25.jpg
+shepherd-d-26.jpg	De Vries - Dover	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-26.jpg
+shepherd-d-27.jpg	Dovre - East Roman	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-27.jpg
+shepherd-d-28.jpg	East Roman - Ely	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-28.jpg
+shepherd-d-29.jpg	Ely - Etchemins	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-29.jpg
+shepherd-d-30.jpg	Eteocretes - Fezenzac	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-30.jpg
+shepherd-d-31.jpg	Fezzan - Fort Diego	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-31.jpg
+shepherd-d-32.jpg	Fort Dobbs - France	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-32.jpg
+shepherd-d-33.jpg	France - Galena	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-33.jpg
+shepherd-d-34.jpg	Galepsus - Geronthr&aelig;	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-34.jpg
+shepherd-d-35.jpg	Gerontia - Gourdon	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-35.jpg
+shepherd-d-36.jpg	Gurnoay - Guam	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-36.jpg
+shepherd-d-37.jpg	Guanahani - Hampton	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-37.jpg
+shepherd-d-38.jpg	Hampton - Heraclea	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-38.jpg
+shepherd-d-39.jpg	Heraclea - Hohentwiel	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-39.jpg
+shepherd-d-40.jpg	Hohen Urach - Hyrminus	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-40.jpg
+shepherd-d-41.jpg	Irak Arab - Hyrtacina	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-41.jpg
+shepherd-d-42.jpg	Iran - Jeblaam	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-42.jpg
+shepherd-d-43.jpg	Jedburgh - Karabunar	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-43.jpg
+shepherd-d-44.jpg	Karachal - Kingston-upon-Hul	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-44.jpg
+shepherd-d-45.jpg	Kingston-upon-Thames - Kurds	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-45.jpg
+shepherd-d-46.jpg	Kuria Muria Islands - Larino	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-46.jpg
+shepherd-d-47.jpg	Larinum - Legano	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-47.jpg
+shepherd-d-48.jpg	Le Havre - Lissa	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-48.jpg
+shepherd-d-49.jpg	Lissa Island - Lower Guniea	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-49.jpg
+shepherd-d-50.jpg	Lower Lybia - McKinley	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-50.jpg
+shepherd-d-51.jpg	MacLeans - Monosque	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-51.jpg
+shepherd-d-52.jpg	Manosque - Matianus	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-52.jpg
+shepherd-d-53.jpg	Matifu - Mendon	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-53.jpg
+shepherd-d-54.jpg	Mendoza - Minas	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-54.jpg
+shepherd-d-55.jpg	Minas Geraes - Monreale	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-55.jpg
+shepherd-d-56.jpg	Monroe - Muir Glacier	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-56.jpg
+shepherd-d-57.jpg	Mukden - Navari	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-57.jpg
+shepherd-d-58.jpg	Navarre - New Forest	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-58.jpg
+shepherd-d-59.jpg	Newfoundland - Norfolk	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-59.jpg
+shepherd-d-60.jpg	Norham - Ocan	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-60.jpg
+shepherd-d-61.jpg	Oceanus Britannicus - Oppius	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-61.jpg
+shepherd-d-62.jpg	Opsician - Oxford	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-62.jpg
+shepherd-d-63.jpg	Oxford - Pardo	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-63.jpg
+shepherd-d-64.jpg	Pardubitz - Pered	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-64.jpg
+shepherd-d-65.jpg	Perekop - Picenum	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-65.jpg
+shepherd-d-66.jpg	Picenum - Polaticum	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-66.jpg
+shepherd-d-67.jpg	Polden - Poswol	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-67.jpg
+shepherd-d-68.jpg	Pota&#239;ssa - Pylus	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-68.jpg
+shepherd-d-69.jpg	Pyramid Lake- Reggio	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-69.jpg
+shepherd-d-70.jpg	Regia - Ripaille	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-70.jpg
+shepherd-d-71.jpg	Ripley - Rue Saint Jacques	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-71.jpg
+shepherd-d-72.jpg	Rue Saint Martin - Saint Denis	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-72.jpg
+shepherd-d-73.jpg	Saint Denis - Saint Peters' Yard	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-73.jpg
+shepherd-d-74.jpg	Saint Philip - San Francisco	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-74.jpg
+shepherd-d-75.jpg	Saint Philip - San Francisco	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-75.jpg
+shepherd-d-76.jpg	S&#227o Jorge - Schwaz	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-76.jpg
+shepherd-d-77.jpg	Schwechat - Seriphus	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-77.jpg
+shepherd-d-78.jpg	Sermyle - Silesia	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-78.jpg
+shepherd-d-79.jpg	Silesia - Sonrio	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-79.jpg
+shepherd-d-80.jpg	Songhar - Staufen	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-80.jpg
+shepherd-d-81.jpg	Staufen - Sundgan	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-81.jpg
+shepherd-d-82.jpg	Sundhofen - Tangier	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-82.jpg
+shepherd-d-83.jpg	Tag-shan - Tepic	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-83.jpg
+shepherd-d-84.jpg	Tepic - Tiberius	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-84.jpg
+shepherd-d-85.jpg	Tiberius - Tovin	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-85.jpg
+shepherd-d-86.jpg	Tower - Tullahoma	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-86.jpg
+shepherd-d-87.jpg	Tulle - Upper Pimer&#237a	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-87.jpg
+shepherd-d-88.jpg	Upper Silesia - Vegila	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-88.jpg
+shepherd-d-89.jpg	Veii - Victoria	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-89.jpg
+shepherd-d-90.jpg	Victoria - Waghausel	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-90.jpg
+shepherd-d-91.jpg	Wagnelee- Weobley	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-91.jpg
+shepherd-d-92.jpg	Werben - Winschoten	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-92.jpg
+shepherd-d-93.jpg	Winterberg - Zabern	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-93.jpg
+shepherd-d-94.jpg	Zabern - Zwornik	https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-d-94.jpg
