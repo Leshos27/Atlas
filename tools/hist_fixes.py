@@ -740,6 +740,10 @@ CARVE = [
     {'key': 'rhine-left-1800-prussia', 'year': 1800, 'from': 'Prussia', 'into': 'France', 'pts': [(5.9, 49.3), (8.45, 49.3), (8.3, 50.0), (7.6, 50.35), (7.1, 50.75), (6.8, 51.3), (6.2, 51.85), (5.9, 51.8)]},
     {'key': 'rhine-left-1800-swabia', 'year': 1800, 'from': 'Swabia', 'into': 'France', 'pts': [(5.9, 49.3), (8.45, 49.3), (8.3, 50.0), (7.6, 50.35), (7.1, 50.75), (6.8, 51.3), (6.2, 51.85), (5.9, 51.8)]},
     {'key': 'belgium-1815', 'year': 1815, 'from': 'Austrian Empire', 'n': 'Объединённое королевство Нидерландов', 'en': 'United Kingdom of the Netherlands', 'pts': [(2.5, 50.7), (2.5, 51.4), (4.2, 51.5), (5.9, 51.3), (6.4, 50.3), (6.5, 49.5), (5.8, 49.4), (4.8, 49.8), (4.0, 50.2)]},
+    {'key': 'crete-1880', 'year': 1880, 'from': 'Bulgaria', 'into': 'Ottoman Empire', 'pts': [(23.4, 34.8), (26.4, 34.8), (26.4, 35.75), (23.4, 35.75)]},  # Крит в исходнике ошибочно приписан Болгарии
+    # 1000 г.: Дания и Норвегия в исходнике — один контур с Гренландией («Дания-Норвегия»); королевства выделяются, остаток — норманны в Гренландии
+    {'key': 'denmark-1000', 'year': 1000, 'from': 'Denmark-Norway', 'n': 'Королевство Дания', 'en': 'Denmark', 'label': (9.3, 56.0), 'pts': [(8.0, 54.2), (8.0, 57.8), (11.0, 57.8), (13.0, 56.6), (16.2, 56.2), (15.2, 54.9), (11.0, 54.4)]},
+    {'key': 'norway-1000', 'year': 1000, 'from': 'Denmark-Norway', 'n': 'Королевство Норвегия', 'en': 'Norway', 'label': (9.5, 61.5), 'pts': [(4.5, 57.9), (4.5, 71.5), (31.0, 71.5), (20.0, 68.5), (12.5, 63.0), (12.0, 59.5), (11.0, 58.9), (7.0, 57.9)]},
 ]
 
 
@@ -885,13 +889,13 @@ def _bbox(parts):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def apply_patches(y, d):
-    """→ True, если срез изменён."""
+def apply_patches(y, d, extra=None):
+    """→ True, если срез изменён. extra — [(ключ, заплатка)] вместо файлов (острова)."""
     import numpy as np
     changed = False
-    for fn in sorted(glob.glob(os.path.join(PATCH_DIR, '*.json'))):
-        P = json.load(open(fn, encoding='utf-8'))
-        key = 'patch:' + os.path.basename(fn)[:-5]
+    items = extra if extra is not None else [('patch:' + os.path.basename(fn)[:-5], json.load(open(fn, encoding='utf-8')))
+                                             for fn in sorted(glob.glob(os.path.join(PATCH_DIR, '*.json')))]
+    for key, P in items:
         if P['year'] != y or any(f['properties'].get('fix') == key for f in d['features']): continue
         old = []
         if P.get('replace'):  # прежний полигон этого государства в срезе заменяется целиком (его земля остаётся сушей)
@@ -945,6 +949,33 @@ def apply_patches(y, d):
                                              'c': P.get('c', int(hashlib.md5(P['en'].encode()).hexdigest(), 16) % 9)}})
         changed = True
     return changed
+
+
+def island_patches(y, d):
+    """Заплатки для островов, пустых в срезе (tools/hist_islands.py)."""
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from hist_islands import RULES, owner_for
+    from geo_lite import Countries
+    C = Countries(d['features']); out = []
+    for key, pts, bb, tl in RULES:
+        if all(C.country_of(px, py, 0) is not None for px, py in pts): continue
+        own = owner_for(tl, y)
+        if own is None: continue
+        bb = bb if isinstance(bb, list) else [bb]
+        box = {'type': 'MultiPolygon', 'coordinates': [[[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] for x0, y0, x1, y1 in bb]}
+        if own[0] == 'new':
+            P = {'year': y, 'en': own[2], 'n': own[1], 'merge': True, 'geometry': box}
+        else:
+            if own[0] == 'pt':
+                i = C.country_of(own[1], own[2], 0.3)
+                if i is None: continue
+                f = d['features'][i]
+            else:
+                f = next((g for g in d['features'] if g['properties']['en'] == own[1]), None)
+                if f is None: continue
+            P = {'year': y, 'en': f['properties']['en'], 'n': f['properties']['n'], 'merge': True, 'geometry': box}
+        out.append(('isl:' + key, P))
+    return out
 
 
 # Срез 1900 г. по Африке в исходных данных — копия 1880 г. (до раздела Африки). Африка 1900 г. берётся из среза 1914 г.,
@@ -1018,6 +1049,7 @@ def main():
             main_['properties']['a'] = sum(f['properties']['a'] for f in same)
             main_['properties']['n'] = RENAME_MAIN.get((y, en), main_['properties']['n'])
             d['features'] = [f for f in d['features'] if f is main_ or f not in same]
+        apply_patches(y, d, island_patches(y, d))
         if json.dumps(d) != n0:
             open(path, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
             changed[y] = True
