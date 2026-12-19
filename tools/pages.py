@@ -63,8 +63,9 @@ NOTE = {'CYP': 'Площадь дана по данным ООН для всег
         'CUB': 'ВВП — последняя оценка Всемирного банка; официальная статистика Кубы пересчитывает ВВП в доллары по курсу 1 песо = 1 доллар и несопоставима с другими странами.'}
 
 pages = []  # (путь, приоритет)
+og_items = []  # заготовки картинок-превью для tools/og_images.py
 
-def write(path, title, desc, crumbs, body, kind='article'):
+def write(path, title, desc, crumbs, body, kind='article', og=None, about=None):
     """path — относительный путь папки, например 'strany/rossiya/'."""
     depth = path.count('/')
     up = '../' * depth
@@ -76,6 +77,15 @@ def write(path, title, desc, crumbs, body, kind='article'):
     ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement':
           [{'@type': 'ListItem', 'position': 1, 'name': 'Атлас мира', 'item': SITE + '/'}] +
           [{'@type': 'ListItem', 'position': i + 2, 'name': t, **({'item': f'{SITE}/{h}'} if h is not None else {})} for i, (h, t) in enumerate(crumbs)]}
+    ogname = path.strip('/').replace('/', '-')
+    ogimg = f'{SITE}/og/{ogname}.jpg' if og and os.path.exists(f'og/{ogname}.jpg') else f'{SITE}/og.jpg'
+    if og:
+        og_items.append({'name': ogname, **og})
+    page = {'@type': 'WebPage', 'name': title, 'description': desc, 'url': f'{SITE}/{path}', 'inLanguage': 'ru',
+            'image': ogimg, 'isPartOf': {'@type': 'WebSite', 'name': 'Атлас мира', 'url': SITE + '/'}}
+    if about:
+        page['about'] = about
+    ld = {'@context': 'https://schema.org', '@graph': [page, {k: v for k, v in ld.items() if k != '@context'}]}
     doc = f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -92,7 +102,10 @@ def write(path, title, desc, crumbs, body, kind='article'):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{SITE}/{path}">
-<meta property="og:image" content="{SITE}/og.jpg">
+<meta property="og:image" content="{ogimg}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -303,7 +316,11 @@ for i, f in enumerate(countries):
         ' Места в мире даны среди государств — членов ООН и Ватикана; непризнанные государства и зависимые территории в рейтинге не участвуют. Население и ВВП — оценки Всемирного банка и справочника ЦРУ World Factbook на указанный год.</p>'
     title = f'{p["n"]}: площадь, население, столица, карта — Атлас мира'
     desc = f'{p["n"]} на интерактивной карте: площадь ≈ {area(AREA(p))}' + (f', население {people(p["pop"])}' if p['pop'] else '') + (f', столица — {CAPITAL[p["iso"]].split(" (")[0].split(",")[0]}' if p['iso'] in CAPITAL else f', столица — {caps[0]["n"]}' if caps else '') + '. Соседи, крупные города, реки и ресурсы.'
-    write(f'strany/{s}/', title, desc, [('strany/', 'Страны'), (None, p['n'])], body)
+    capn = CAPITAL[p['iso']].split(' (')[0].split(',')[0] if p['iso'] in CAPITAL else (caps[0]['n'] if caps else '')
+    og = {'q': f'mode=today&country={p["iso"]}', 'title': p['n'],
+          'sub': [s_ for s_ in (f'Площадь ≈ {area(AREA(p))}', f'Население {people(p["pop"])}' if p['pop'] and p['iso'] != 'ATA' else '', f'Столица — {capn}' if capn else '') if s_]}
+    about = {'@type': 'Place' if (p['sov'] or p['iso'] == 'ATA') else 'Country', 'name': p['n']}
+    write(f'strany/{s}/', title, desc, [('strany/', 'Страны'), (None, p['n'])], body, og=og, about=about)
 
 body = '<h1>Страны мира</h1><p class="lead">Площадь, население, столицы, соседи, реки и ресурсы всех стран и зависимых территорий мира. Выберите страну, чтобы открыть её справку и показать на карте.</p>'
 order = ['Европа', 'Азия', 'Африка', 'Северная Америка', 'Южная Америка', 'Океания', 'Антарктида', 'Субантарктические острова']
@@ -350,7 +367,8 @@ for card, ens in cards.items():
             + f'<div class="tbl"><table><thead><tr><th>Год</th><th>Название на карте</th><th>Площадь</th><th>Население</th></tr></thead><tbody>{rows}</tbody></table></div>')
     title = f'{ru}: годы, столица, правители, карта — Атлас мира'
     desc = f'{ru} ({years_}): столица — {cap}; правители: {rulers}. Границы на исторической карте мира.'
-    write(path, title, desc[:300], [('istoriya/', 'История'), (None, ru)], body)
+    og = {'q': f'mode=history&year={best[0]}&state={best[5].replace(" ", "%20")}', 'title': ru, 'sub': [years_, f'Столица — {cap}']}
+    write(path, title, desc[:300], [('istoriya/', 'История'), (None, ru)], body, og=og, about={'@type': 'Place', 'name': ru})
     hlist.append((occ[0][0], ru, s, years_))
 hlist.sort()
 body = ('<h1>История государств</h1><p class="lead">Справки о государствах прошлого — от первых цивилизаций Месопотамии и Египта до империй XX века: годы существования, столицы, правители и границы на исторической карте.</p>'
@@ -425,5 +443,6 @@ write('vetry-i-techeniya/', 'Ветры и океанские течения н�
       'Как устроены пассаты, западные ветры, муссоны и океанские течения. Тёплые и холодные течения на интерактивной карте и глобусе.', [(None, 'Ветры и течения')], body)
 
 json.dump(pages_json, open('data/pages.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(og_items, open('tools/og_items.json', 'w'), ensure_ascii=False, indent=0)
 open('tools/pages.txt', 'w').write('\n'.join(sorted(pages)) + '\n')
 print('страниц:', len(pages), '· стран:', len(pages_json['countries']), '· государств:', len(hlist), '· ресурсов:', len(pages_json['resources']))

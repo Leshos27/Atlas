@@ -1117,6 +1117,6 @@ function fxTick() {
   }
   paths.forEach((a, i) => { if (!a.length) return; c.strokeStyle = ramp[i]; c.beginPath(); for (let k = 0; k < a.length; k += 4) { c.moveTo(a[k], a[k + 1]); c.lineTo(a[k + 2], a[k + 3]); } c.stroke(); });
 }
-window.__atlas = { map, S, setMode, setYear, selectWar: (id) => selectWar(DATA.content.wars.find((w) => w.id === id)), apply };
+window.__atlas = { map, S, setMode, setYear, selectWar: (id) => selectWar(DATA.content.wars.find((w) => w.id === id)), apply, openFromUrl, data: () => DATA };
 })();
 </script>
