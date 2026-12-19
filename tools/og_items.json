@@ -1,0 +1,3187 @@
+[
+{
+"name": "strany-zimbabve",
+"q": "mode=today&country=ZWE",
+"title": "Зимбабве",
+"sub": [
+"Площадь ≈ 391 тыс. км²",
+"Население 17,0 млн",
+"Столица — Хараре"
+]
+},
+{
+"name": "strany-zambiya",
+"q": "mode=today&country=ZMB",
+"title": "Замбия",
+"sub": [
+"Площадь ≈ 757 тыс. км²",
+"Население 21,9 млн",
+"Столица — Лусака"
+]
+},
+{
+"name": "strany-yemen",
+"q": "mode=today&country=YEM",
+"title": "Йемен",
+"sub": [
+"Площадь ≈ 528 тыс. км²",
+"Население 41,8 млн",
+"Столица — Сана"
+]
+},
+{
+"name": "strany-vetnam",
+"q": "mode=today&country=VNM",
+"title": "Вьетнам",
+"sub": [
+"Площадь ≈ 330 тыс. км²",
+"Население 101,6 млн",
+"Столица — Ханой"
+]
+},
+{
+"name": "strany-venesuela",
+"q": "mode=today&country=VEN",
+"title": "Венесуэла",
+"sub": [
+"Площадь ≈ 916 тыс. км²",
+"Население 28,5 млн",
+"Столица — Каракас"
+]
+},
+{
+"name": "strany-vatikan",
+"q": "mode=today&country=VAT",
+"title": "Ватикан",
+"sub": [
+"Площадь ≈ 0,44 км²",
+"Население 1,0 тыс.",
+"Столица — Ватикан"
+]
+},
+{
+"name": "strany-vanuatu",
+"q": "mode=today&country=VUT",
+"title": "Вануату",
+"sub": [
+"Площадь ≈ 11 тыс. км²",
+"Население 335 тыс.",
+"Столица — Порт-Вила"
+]
+},
+{
+"name": "strany-uzbekistan",
+"q": "mode=today&country=UZB",
+"title": "Узбекистан",
+"sub": [
+"Площадь ≈ 448 тыс. км²",
+"Население 37,1 млн",
+"Столица — Ташкент"
+]
+},
+{
+"name": "strany-urugvay",
+"q": "mode=today&country=URY",
+"title": "Уругвай",
+"sub": [
+"Площадь ≈ 178 тыс. км²",
+"Население 3,38 млн",
+"Столица — Монтевидео"
+]
+},
+{
+"name": "strany-mikroneziya",
+"q": "mode=today&country=FSM",
+"title": "Микронезия",
+"sub": [
+"Площадь ≈ 702 км²",
+"Население 114 тыс.",
+"Столица — Паликир"
+]
+},
+{
+"name": "strany-marshallovy-ostrova",
+"q": "mode=today&country=MHL",
+"title": "Маршалловы Острова",
+"sub": [
+"Площадь ≈ 181 км²",
+"Население 36 тыс.",
+"Столица — Маджуро"
+]
+},
+{
+"name": "strany-severnye-marianskie-ostrova",
+"q": "mode=today&country=MNP",
+"title": "Северные Марианские острова",
+"sub": [
+"Площадь ≈ 394 км²",
+"Население 44 тыс.",
+"Столица — Сайпан"
+]
+},
+{
+"name": "strany-amerikanskie-virginskie-ostrova",
+"q": "mode=today&country=VIR",
+"title": "Американские Виргинские острова",
+"sub": [
+"Площадь ≈ 317 км²",
+"Население 104 тыс.",
+"Столица — Шарлотта-Амалия"
+]
+},
+{
+"name": "strany-guam",
+"q": "mode=today&country=GUM",
+"title": "Гуам",
+"sub": [
+"Площадь ≈ 483 км²",
+"Население 169 тыс.",
+"Столица — Хагатна"
+]
+},
+{
+"name": "strany-amerikanskoe-samoa",
+"q": "mode=today&country=ASM",
+"title": "Американское Самоа",
+"sub": [
+"Площадь ≈ 121 км²",
+"Население 46 тыс.",
+"Столица — Паго-Паго"
+]
+},
+{
+"name": "strany-puerto-riko",
+"q": "mode=today&country=PRI",
+"title": "Пуэрто-Рико",
+"sub": [
+"Площадь ≈ 8 963 км²",
+"Население 3,18 млн",
+"Столица — Сан-Хуан"
+]
+},
+{
+"name": "strany-ssha",
+"q": "mode=today&country=USA",
+"title": "США",
+"sub": [
+"Площадь ≈ 9,46 млн км²",
+"Население 341,8 млн",
+"Столица — Вашингтон"
+]
+},
+{
+"name": "strany-yuzhnaya-georgiya-i-yuzhnye-sandvichevy-ostrova",
+"q": "mode=today&country=SGS",
+"title": "Южная Георгия и Южные Сандвичевы острова",
+"sub": [
+"Площадь ≈ 3 676 км²",
+"Население 30",
+"Столица — Кинг-Эдуард-Пойнт"
+]
+},
+{
+"name": "strany-britanskaya-territoriya-v-indiyskom-okeane",
+"q": "mode=today&country=IOT",
+"title": "Британская территория в Индийском океане",
+"sub": [
+"Площадь ≈ 133 км²",
+"Население 3,0 тыс.",
+"Столица — Диего-Гарсия"
+]
+},
+{
+"name": "strany-ostrov-svyatoy-eleny",
+"q": "mode=today&country=SHN",
+"title": "Остров Святой Елены",
+"sub": [
+"Площадь ≈ 186 км²",
+"Население 7,9 тыс.",
+"Столица — Джеймстаун"
+]
+},
+{
+"name": "strany-ostrova-pitkern",
+"q": "mode=today&country=PCN",
+"title": "Острова Питкэрн",
+"sub": [
+"Площадь ≈ 39 км²",
+"Население 50",
+"Столица — Адамстаун"
+]
+},
+{
+"name": "strany-angilya",
+"q": "mode=today&country=AIA",
+"title": "Ангилья",
+"sub": [
+"Площадь ≈ 83 км²",
+"Население 19 тыс.",
+"Столица — Те-Валли"
+]
+},
+{
+"name": "strany-folklendskie-ostrova",
+"q": "mode=today&country=FLK",
+"title": "Фолклендские острова",
+"sub": [
+"Площадь ≈ 11 тыс. км²",
+"Население 3,1 тыс.",
+"Столица — Стэнли"
+]
+},
+{
+"name": "strany-ostrova-kayman",
+"q": "mode=today&country=CYM",
+"title": "Каймановы острова",
+"sub": [
+"Площадь ≈ 302 км²",
+"Население 76 тыс.",
+"Столица — Джорджтаун"
+]
+},
+{
+"name": "strany-bermudskie-ostrova",
+"q": "mode=today&country=BMU",
+"title": "Бермудские острова",
+"sub": [
+"Площадь ≈ 66 км²",
+"Население 65 тыс.",
+"Столица — Гамильтон"
+]
+},
+{
+"name": "strany-britanskie-virginskie-ostrova",
+"q": "mode=today&country=VGB",
+"title": "Британские Виргинские острова",
+"sub": [
+"Площадь ≈ 136 км²",
+"Население 40 тыс.",
+"Столица — Род-Таун"
+]
+},
+{
+"name": "strany-terks-i-kaykos",
+"q": "mode=today&country=TCA",
+"title": "Тёркс и Кайкос",
+"sub": [
+"Площадь ≈ 331 км²",
+"Население 47 тыс.",
+"Столица — Кокберн-Таун"
+]
+},
+{
+"name": "strany-montserrat",
+"q": "mode=today&country=MSR",
+"title": "Монтсеррат",
+"sub": [
+"Площадь ≈ 80 км²",
+"Население 5,5 тыс.",
+"Столица — Брейдс"
+]
+},
+{
+"name": "strany-dzhersi",
+"q": "mode=today&country=JEY",
+"title": "Джерси",
+"sub": [
+"Площадь ≈ 127 км²",
+"Население 104 тыс.",
+"Столица — Сент-Хелиер"
+]
+},
+{
+"name": "strany-gernsi",
+"q": "mode=today&country=GGY",
+"title": "Гернси",
+"sub": [
+"Площадь ≈ 48 км²",
+"Население 68 тыс.",
+"Столица — Сент-Питер-Порт"
+]
+},
+{
+"name": "strany-ostrov-men",
+"q": "mode=today&country=IMN",
+"title": "Остров Мэн",
+"sub": [
+"Площадь ≈ 559 км²",
+"Население 84 тыс.",
+"Столица — Дуглас"
+]
+},
+{
+"name": "strany-velikobritaniya",
+"q": "mode=today&country=GBR",
+"title": "Великобритания",
+"sub": [
+"Площадь ≈ 240 тыс. км²",
+"Население 69,5 млн",
+"Столица — Лондон"
+]
+},
+{
+"name": "strany-oae",
+"q": "mode=today&country=ARE",
+"title": "ОАЭ",
+"sub": [
+"Площадь ≈ 84 тыс. км²",
+"Население 11,5 млн",
+"Столица — Абу-Даби"
+]
+},
+{
+"name": "strany-ukraina",
+"q": "mode=today&country=UKR",
+"title": "Украина",
+"sub": [
+"Площадь ≈ 465 тыс. км²",
+"Население 39,0 млн",
+"Столица — Киев"
+]
+},
+{
+"name": "strany-uganda",
+"q": "mode=today&country=UGA",
+"title": "Уганда",
+"sub": [
+"Площадь ≈ 243 тыс. км²",
+"Население 51,4 млн",
+"Столица — Кампала"
+]
+},
+{
+"name": "strany-turkmeniya",
+"q": "mode=today&country=TKM",
+"title": "Туркмения",
+"sub": [
+"Площадь ≈ 472 тыс. км²",
+"Население 7,62 млн",
+"Столица — Ашхабад"
+]
+},
+{
+"name": "strany-turtsiya",
+"q": "mode=today&country=TUR",
+"title": "Турция",
+"sub": [
+"Площадь ≈ 782 тыс. км²",
+"Население 85,9 млн",
+"Столица — Анкара"
+]
+},
+{
+"name": "strany-tunis",
+"q": "mode=today&country=TUN",
+"title": "Тунис",
+"sub": [
+"Площадь ≈ 157 тыс. км²",
+"Население 12,3 млн",
+"Столица — Тунис"
+]
+},
+{
+"name": "strany-trinidad-i-tobago",
+"q": "mode=today&country=TTO",
+"title": "Тринидад и Тобаго",
+"sub": [
+"Площадь ≈ 5 114 км²",
+"Население 1,37 млн",
+"Столица — Порт-оф-Спейн"
+]
+},
+{
+"name": "strany-tonga",
+"q": "mode=today&country=TON",
+"title": "Тонга",
+"sub": [
+"Площадь ≈ 747 км²",
+"Население 104 тыс.",
+"Столица — Нукуалофа"
+]
+},
+{
+"name": "strany-togo",
+"q": "mode=today&country=TGO",
+"title": "Того",
+"sub": [
+"Площадь ≈ 57 тыс. км²",
+"Население 8,59 млн",
+"Столица — Ломе"
+]
+},
+{
+"name": "strany-vostochnyy-timor",
+"q": "mode=today&country=TLS",
+"title": "Восточный Тимор",
+"sub": [
+"Площадь ≈ 15 тыс. км²",
+"Население 1,42 млн",
+"Столица — Дили"
+]
+},
+{
+"name": "strany-tailand",
+"q": "mode=today&country=THA",
+"title": "Таиланд",
+"sub": [
+"Площадь ≈ 517 тыс. км²",
+"Население 71,6 млн",
+"Столица — Бангкок"
+]
+},
+{
+"name": "strany-tanzaniya",
+"q": "mode=today&country=TZA",
+"title": "Танзания",
+"sub": [
+"Площадь ≈ 948 тыс. км²",
+"Население 70,5 млн",
+"Столица — Додома"
+]
+},
+{
+"name": "strany-tadzhikistan",
+"q": "mode=today&country=TJK",
+"title": "Таджикистан",
+"sub": [
+"Площадь ≈ 143 тыс. км²",
+"Население 10,8 млн",
+"Столица — Душанбе"
+]
+},
+{
+"name": "strany-tayvan",
+"q": "mode=today&country=TWN",
+"title": "Тайвань",
+"sub": [
+"Площадь ≈ 36 тыс. км²",
+"Население 23,6 млн",
+"Столица — Тайбэй"
+]
+},
+{
+"name": "strany-siriya",
+"q": "mode=today&country=SYR",
+"title": "Сирия",
+"sub": [
+"Площадь ≈ 186 тыс. км²",
+"Население 25,6 млн",
+"Столица — Дамаск"
+]
+},
+{
+"name": "strany-shveytsariya",
+"q": "mode=today&country=CHE",
+"title": "Швейцария",
+"sub": [
+"Площадь ≈ 41 тыс. км²",
+"Население 9,09 млн",
+"Столица — Берн"
+]
+},
+{
+"name": "strany-shvetsiya",
+"q": "mode=today&country=SWE",
+"title": "Швеция",
+"sub": [
+"Площадь ≈ 444 тыс. км²",
+"Население 10,6 млн",
+"Столица — Стокгольм"
+]
+},
+{
+"name": "strany-esvatini",
+"q": "mode=today&country=SWZ",
+"title": "Эсватини",
+"sub": [
+"Площадь ≈ 17 тыс. км²",
+"Население 1,26 млн",
+"Столица — Мбабане"
+]
+},
+{
+"name": "strany-surinam",
+"q": "mode=today&country=SUR",
+"title": "Суринам",
+"sub": [
+"Площадь ≈ 146 тыс. км²",
+"Население 640 тыс.",
+"Столица — Парамарибо"
+]
+},
+{
+"name": "strany-yuzhnyy-sudan",
+"q": "mode=today&country=SDS",
+"title": "Южный Судан",
+"sub": [
+"Площадь ≈ 625 тыс. км²",
+"Население 12,2 млн",
+"Столица — Джуба"
+]
+},
+{
+"name": "strany-sudan",
+"q": "mode=today&country=SDN",
+"title": "Судан",
+"sub": [
+"Площадь ≈ 1,87 млн км²",
+"Население 51,7 млн",
+"Столица — Хартум"
+]
+},
+{
+"name": "strany-shri-lanka",
+"q": "mode=today&country=LKA",
+"title": "Шри-Ланка",
+"sub": [
+"Площадь ≈ 66 тыс. км²",
+"Население 21,8 млн",
+"Столица — Шри-Джаяварденепура-Котте"
+]
+},
+{
+"name": "strany-ispaniya",
+"q": "mode=today&country=ESP",
+"title": "Испания",
+"sub": [
+"Площадь ≈ 507 тыс. км²",
+"Население 49,4 млн",
+"Столица — Мадрид"
+]
+},
+{
+"name": "strany-yuzhnaya-koreya",
+"q": "mode=today&country=KOR",
+"title": "Южная Корея",
+"sub": [
+"Площадь ≈ 97 тыс. км²",
+"Население 51,7 млн",
+"Столица — Сеул"
+]
+},
+{
+"name": "strany-yuar",
+"q": "mode=today&country=ZAF",
+"title": "ЮАР",
+"sub": [
+"Площадь ≈ 1,22 млн км²",
+"Население 64,7 млн",
+"Столица — Претория"
+]
+},
+{
+"name": "strany-somali",
+"q": "mode=today&country=SOM",
+"title": "Сомали",
+"sub": [
+"Площадь ≈ 638 тыс. км²",
+"Население 19,7 млн",
+"Столица — Могадишо"
+]
+},
+{
+"name": "strany-somalilend",
+"q": "mode=today&country=SOL",
+"title": "Сомалиленд",
+"sub": [
+"Площадь ≈ 169 тыс. км²",
+"Население 5,10 млн",
+"Столица — Харгейса"
+]
+},
+{
+"name": "strany-solomonovy-ostrova",
+"q": "mode=today&country=SLB",
+"title": "Соломоновы Острова",
+"sub": [
+"Площадь ≈ 26 тыс. км²",
+"Население 839 тыс.",
+"Столица — Хониара"
+]
+},
+{
+"name": "strany-slovakiya",
+"q": "mode=today&country=SVK",
+"title": "Словакия",
+"sub": [
+"Площадь ≈ 48 тыс. км²",
+"Население 5,41 млн",
+"Столица — Братислава"
+]
+},
+{
+"name": "strany-sloveniya",
+"q": "mode=today&country=SVN",
+"title": "Словения",
+"sub": [
+"Площадь ≈ 20 тыс. км²",
+"Население 2,13 млн",
+"Столица — Любляна"
+]
+},
+{
+"name": "strany-singapur",
+"q": "mode=today&country=SGP",
+"title": "Сингапур",
+"sub": [
+"Площадь ≈ 735 км²",
+"Население 6,11 млн",
+"Столица — Сингапур"
+]
+},
+{
+"name": "strany-serra-leone",
+"q": "mode=today&country=SLE",
+"title": "Сьерра-Леоне",
+"sub": [
+"Площадь ≈ 72 тыс. км²",
+"Население 8,82 млн",
+"Столица — Фритаун"
+]
+},
+{
+"name": "strany-seyshelskie-ostrova",
+"q": "mode=today&country=SYC",
+"title": "Сейшельские Острова",
+"sub": [
+"Площадь ≈ 457 км²",
+"Население 123 тыс.",
+"Столица — Виктория"
+]
+},
+{
+"name": "strany-serbiya",
+"q": "mode=today&country=SRB",
+"title": "Сербия",
+"sub": [
+"Площадь ≈ 78 тыс. км²",
+"Население 6,55 млн",
+"Столица — Белград"
+]
+},
+{
+"name": "strany-senegal",
+"q": "mode=today&country=SEN",
+"title": "Сенегал",
+"sub": [
+"Площадь ≈ 198 тыс. км²",
+"Население 18,9 млн",
+"Столица — Дакар"
+]
+},
+{
+"name": "strany-saudovskaya-araviya",
+"q": "mode=today&country=SAU",
+"title": "Саудовская Аравия",
+"sub": [
+"Площадь ≈ 2,15 млн км²",
+"Население 37,0 млн",
+"Столица — Эр-Рияд"
+]
+},
+{
+"name": "strany-san-tome-i-prinsipi",
+"q": "mode=today&country=STP",
+"title": "Сан-Томе и Принсипи",
+"sub": [
+"Площадь ≈ 964 км²",
+"Население 240 тыс.",
+"Столица — Сан-Томе"
+]
+},
+{
+"name": "strany-san-marino",
+"q": "mode=today&country=SMR",
+"title": "Сан-Марино",
+"sub": [
+"Площадь ≈ 61 км²",
+"Население 34 тыс.",
+"Столица — Сан-Марино"
+]
+},
+{
+"name": "strany-samoa",
+"q": "mode=today&country=WSM",
+"title": "Самоа",
+"sub": [
+"Площадь ≈ 2 842 км²",
+"Население 219 тыс.",
+"Столица — Апиа"
+]
+},
+{
+"name": "strany-sent-vinsent-i-grenadiny",
+"q": "mode=today&country=VCT",
+"title": "Сент-Винсент и Гренадины",
+"sub": [
+"Площадь ≈ 389 км²",
+"Население 100 тыс.",
+"Столица — Кингстаун"
+]
+},
+{
+"name": "strany-sent-lyusiya",
+"q": "mode=today&country=LCA",
+"title": "Сент-Люсия",
+"sub": [
+"Площадь ≈ 616 км²",
+"Население 180 тыс.",
+"Столица — Кастри"
+]
+},
+{
+"name": "strany-sent-kits-i-nevis",
+"q": "mode=today&country=KNA",
+"title": "Сент-Китс и Невис",
+"sub": [
+"Площадь ≈ 261 км²",
+"Население 47 тыс.",
+"Столица — Бастер"
+]
+},
+{
+"name": "strany-ruanda",
+"q": "mode=today&country=RWA",
+"title": "Руанда",
+"sub": [
+"Площадь ≈ 25 тыс. км²",
+"Население 14,6 млн",
+"Столица — Кигали"
+]
+},
+{
+"name": "strany-rossiya",
+"q": "mode=today&country=RUS",
+"title": "Россия",
+"sub": [
+"Площадь ≈ 17,02 млн км²",
+"Население 143,5 млн",
+"Столица — Москва"
+]
+},
+{
+"name": "strany-rumyniya",
+"q": "mode=today&country=ROU",
+"title": "Румыния",
+"sub": [
+"Площадь ≈ 236 тыс. км²",
+"Население 19,0 млн",
+"Столица — Бухарест"
+]
+},
+{
+"name": "strany-katar",
+"q": "mode=today&country=QAT",
+"title": "Катар",
+"sub": [
+"Площадь ≈ 11 тыс. км²",
+"Население 2,97 млн",
+"Столица — Доха"
+]
+},
+{
+"name": "strany-portugaliya",
+"q": "mode=today&country=PRT",
+"title": "Португалия",
+"sub": [
+"Площадь ≈ 91 тыс. км²",
+"Население 10,8 млн",
+"Столица — Лиссабон"
+]
+},
+{
+"name": "strany-polsha",
+"q": "mode=today&country=POL",
+"title": "Польша",
+"sub": [
+"Площадь ≈ 313 тыс. км²",
+"Население 36,4 млн",
+"Столица — Варшава"
+]
+},
+{
+"name": "strany-filippiny",
+"q": "mode=today&country=PHL",
+"title": "Филиппины",
+"sub": [
+"Площадь ≈ 291 тыс. км²",
+"Население 116,8 млн",
+"Столица — Манила"
+]
+},
+{
+"name": "strany-peru",
+"q": "mode=today&country=PER",
+"title": "Перу",
+"sub": [
+"Площадь ≈ 1,30 млн км²",
+"Население 34,6 млн",
+"Столица — Лима"
+]
+},
+{
+"name": "strany-paragvay",
+"q": "mode=today&country=PRY",
+"title": "Парагвай",
+"sub": [
+"Площадь ≈ 402 тыс. км²",
+"Население 7,01 млн",
+"Столица — Асунсьон"
+]
+},
+{
+"name": "strany-papua-novaya-gvineya",
+"q": "mode=today&country=PNG",
+"title": "Папуа — Новая Гвинея",
+"sub": [
+"Площадь ≈ 465 тыс. км²",
+"Население 10,8 млн",
+"Столица — Порт-Морсби"
+]
+},
+{
+"name": "strany-panama",
+"q": "mode=today&country=PAN",
+"title": "Панама",
+"sub": [
+"Площадь ≈ 74 тыс. км²",
+"Население 4,57 млн",
+"Столица — Панама"
+]
+},
+{
+"name": "strany-palau",
+"q": "mode=today&country=PLW",
+"title": "Палау",
+"sub": [
+"Площадь ≈ 459 км²",
+"Население 18 тыс.",
+"Столица — Мелекеок"
+]
+},
+{
+"name": "strany-pakistan",
+"q": "mode=today&country=PAK",
+"title": "Пакистан",
+"sub": [
+"Площадь ≈ 876 тыс. км²",
+"Население 255,2 млн",
+"Столица — Исламабад"
+]
+},
+{
+"name": "strany-oman",
+"q": "mode=today&country=OMN",
+"title": "Оман",
+"sub": [
+"Площадь ≈ 313 тыс. км²",
+"Население 5,49 млн",
+"Столица — Маскат"
+]
+},
+{
+"name": "strany-norvegiya",
+"q": "mode=today&country=NOR",
+"title": "Норвегия",
+"sub": [
+"Площадь ≈ 385 тыс. км²",
+"Население 5,61 млн",
+"Столица — Осло"
+]
+},
+{
+"name": "strany-kndr",
+"q": "mode=today&country=PRK",
+"title": "КНДР",
+"sub": [
+"Площадь ≈ 123 тыс. км²",
+"Население 26,6 млн",
+"Столица — Пхеньян"
+]
+},
+{
+"name": "strany-nigeriya",
+"q": "mode=today&country=NGA",
+"title": "Нигерия",
+"sub": [
+"Площадь ≈ 914 тыс. км²",
+"Население 237,5 млн",
+"Столица — Абуджа"
+]
+},
+{
+"name": "strany-niger",
+"q": "mode=today&country=NER",
+"title": "Нигер",
+"sub": [
+"Площадь ≈ 1,19 млн км²",
+"Население 27,9 млн",
+"Столица — Ниамей"
+]
+},
+{
+"name": "strany-nikaragua",
+"q": "mode=today&country=NIC",
+"title": "Никарагуа",
+"sub": [
+"Площадь ≈ 130 тыс. км²",
+"Население 7,01 млн",
+"Столица — Манагуа"
+]
+},
+{
+"name": "strany-novaya-zelandiya",
+"q": "mode=today&country=NZL",
+"title": "Новая Зеландия",
+"sub": [
+"Площадь ≈ 267 тыс. км²",
+"Население 5,32 млн",
+"Столица — Веллингтон"
+]
+},
+{
+"name": "strany-niue",
+"q": "mode=today&country=NIU",
+"title": "Ниуэ",
+"sub": [
+"Площадь ≈ 197 км²",
+"Население 1,8 тыс.",
+"Столица — Алофи"
+]
+},
+{
+"name": "strany-ostrova-kuka",
+"q": "mode=today&country=COK",
+"title": "Острова Кука",
+"sub": [
+"Площадь ≈ 61 км²",
+"Население 15 тыс.",
+"Столица — Аваруа"
+]
+},
+{
+"name": "strany-niderlandy",
+"q": "mode=today&country=NLD",
+"title": "Нидерланды",
+"sub": [
+"Площадь ≈ 37 тыс. км²",
+"Население 18,1 млн",
+"Столица — Амстердам"
+]
+},
+{
+"name": "strany-aruba",
+"q": "mode=today&country=ABW",
+"title": "Аруба",
+"sub": [
+"Площадь ≈ 156 км²",
+"Население 109 тыс.",
+"Столица — Ораньестад"
+]
+},
+{
+"name": "strany-kyurasao",
+"q": "mode=today&country=CUW",
+"title": "Кюрасао",
+"sub": [
+"Площадь ≈ 431 км²",
+"Население 156 тыс.",
+"Столица — Виллемстад"
+]
+},
+{
+"name": "strany-nepal",
+"q": "mode=today&country=NPL",
+"title": "Непал",
+"sub": [
+"Площадь ≈ 148 тыс. км²",
+"Население 29,6 млн",
+"Столица — Катманду"
+]
+},
+{
+"name": "strany-nauru",
+"q": "mode=today&country=NRU",
+"title": "Науру",
+"sub": [
+"Площадь ≈ 21 км²",
+"Население 12 тыс.",
+"Столица — Ярен"
+]
+},
+{
+"name": "strany-namibiya",
+"q": "mode=today&country=NAM",
+"title": "Намибия",
+"sub": [
+"Площадь ≈ 826 тыс. км²",
+"Население 3,09 млн",
+"Столица — Виндхук"
+]
+},
+{
+"name": "strany-mozambik",
+"q": "mode=today&country=MOZ",
+"title": "Мозамбик",
+"sub": [
+"Площадь ≈ 792 тыс. км²",
+"Население 35,6 млн",
+"Столица — Мапуту"
+]
+},
+{
+"name": "strany-marokko",
+"q": "mode=today&country=MAR",
+"title": "Марокко",
+"sub": [
+"Площадь ≈ 584 тыс. км²",
+"Население 38,4 млн",
+"Столица — Рабат"
+]
+},
+{
+"name": "strany-zapadnaya-sakhara",
+"q": "mode=today&country=SAH",
+"title": "Западная Сахара",
+"sub": [
+"Площадь ≈ 91 тыс. км²",
+"Население 603 тыс.",
+"Столица — Бир-Лелу"
+]
+},
+{
+"name": "strany-chernogoriya",
+"q": "mode=today&country=MNE",
+"title": "Черногория",
+"sub": [
+"Площадь ≈ 14 тыс. км²",
+"Население 623 тыс.",
+"Столица — Подгорица"
+]
+},
+{
+"name": "strany-mongoliya",
+"q": "mode=today&country=MNG",
+"title": "Монголия",
+"sub": [
+"Площадь ≈ 1,56 млн км²",
+"Население 3,57 млн",
+"Столица — Улан-Батор"
+]
+},
+{
+"name": "strany-moldaviya",
+"q": "mode=today&country=MDA",
+"title": "Молдавия",
+"sub": [
+"Площадь ≈ 33 тыс. км²",
+"Население 2,36 млн",
+"Столица — Кишинёв"
+]
+},
+{
+"name": "strany-monako",
+"q": "mode=today&country=MCO",
+"title": "Монако",
+"sub": [
+"Площадь ≈ 2,02 км²",
+"Население 38 тыс.",
+"Столица — Монако"
+]
+},
+{
+"name": "strany-meksika",
+"q": "mode=today&country=MEX",
+"title": "Мексика",
+"sub": [
+"Площадь ≈ 1,97 млн км²",
+"Население 131,9 млн",
+"Столица — Мехико"
+]
+},
+{
+"name": "strany-mavrikiy",
+"q": "mode=today&country=MUS",
+"title": "Маврикий",
+"sub": [
+"Площадь ≈ 2 040 км²",
+"Население 1,24 млн",
+"Столица — Порт-Луи"
+]
+},
+{
+"name": "strany-mavritaniya",
+"q": "mode=today&country=MRT",
+"title": "Мавритания",
+"sub": [
+"Площадь ≈ 1,04 млн км²",
+"Население 5,32 млн",
+"Столица — Нуакшот"
+]
+},
+{
+"name": "strany-malta",
+"q": "mode=today&country=MLT",
+"title": "Мальта",
+"sub": [
+"Площадь ≈ 316 км²",
+"Население 580 тыс.",
+"Столица — Валлетта"
+]
+},
+{
+"name": "strany-mali",
+"q": "mode=today&country=MLI",
+"title": "Мали",
+"sub": [
+"Площадь ≈ 1,26 млн км²",
+"Население 25,2 млн",
+"Столица — Бамако"
+]
+},
+{
+"name": "strany-maldivy",
+"q": "mode=today&country=MDV",
+"title": "Мальдивы",
+"sub": [
+"Площадь ≈ 298 км²",
+"Население 530 тыс.",
+"Столица — Мале"
+]
+},
+{
+"name": "strany-malayziya",
+"q": "mode=today&country=MYS",
+"title": "Малайзия",
+"sub": [
+"Площадь ≈ 328 тыс. км²",
+"Население 36,0 млн",
+"Столица — Куала-Лумпур"
+]
+},
+{
+"name": "strany-malavi",
+"q": "mode=today&country=MWI",
+"title": "Малави",
+"sub": [
+"Площадь ≈ 120 тыс. км²",
+"Население 22,2 млн",
+"Столица — Лилонгве"
+]
+},
+{
+"name": "strany-madagaskar",
+"q": "mode=today&country=MDG",
+"title": "Мадагаскар",
+"sub": [
+"Площадь ≈ 596 тыс. км²",
+"Население 32,7 млн",
+"Столица — Антананариву"
+]
+},
+{
+"name": "strany-severnaya-makedoniya",
+"q": "mode=today&country=MKD",
+"title": "Северная Македония",
+"sub": [
+"Площадь ≈ 25 тыс. км²",
+"Население 1,82 млн",
+"Столица — Скопье"
+]
+},
+{
+"name": "strany-lyuksemburg",
+"q": "mode=today&country=LUX",
+"title": "Люксембург",
+"sub": [
+"Площадь ≈ 2 618 км²",
+"Население 687 тыс.",
+"Столица — Люксембург"
+]
+},
+{
+"name": "strany-litva",
+"q": "mode=today&country=LTU",
+"title": "Литва",
+"sub": [
+"Площадь ≈ 65 тыс. км²",
+"Население 2,89 млн",
+"Столица — Вильнюс"
+]
+},
+{
+"name": "strany-likhtenshteyn",
+"q": "mode=today&country=LIE",
+"title": "Лихтенштейн",
+"sub": [
+"Площадь ≈ 160 км²",
+"Население 41 тыс.",
+"Столица — Вадуц"
+]
+},
+{
+"name": "strany-liviya",
+"q": "mode=today&country=LBY",
+"title": "Ливия",
+"sub": [
+"Площадь ≈ 1,63 млн км²",
+"Население 7,46 млн",
+"Столица — Триполи"
+]
+},
+{
+"name": "strany-liberiya",
+"q": "mode=today&country=LBR",
+"title": "Либерия",
+"sub": [
+"Площадь ≈ 96 тыс. км²",
+"Население 5,73 млн",
+"Столица — Монровия"
+]
+},
+{
+"name": "strany-lesoto",
+"q": "mode=today&country=LSO",
+"title": "Лесото",
+"sub": [
+"Площадь ≈ 30 тыс. км²",
+"Население 2,36 млн",
+"Столица — Масеру"
+]
+},
+{
+"name": "strany-livan",
+"q": "mode=today&country=LBN",
+"title": "Ливан",
+"sub": [
+"Площадь ≈ 10 тыс. км²",
+"Население 5,85 млн",
+"Столица — Бейрут"
+]
+},
+{
+"name": "strany-latviya",
+"q": "mode=today&country=LVA",
+"title": "Латвия",
+"sub": [
+"Площадь ≈ 64 тыс. км²",
+"Население 1,85 млн",
+"Столица — Рига"
+]
+},
+{
+"name": "strany-laos",
+"q": "mode=today&country=LAO",
+"title": "Лаос",
+"sub": [
+"Площадь ≈ 229 тыс. км²",
+"Население 7,87 млн",
+"Столица — Вьентьян"
+]
+},
+{
+"name": "strany-kirgiziya",
+"q": "mode=today&country=KGZ",
+"title": "Киргизия",
+"sub": [
+"Площадь ≈ 199 тыс. км²",
+"Население 7,34 млн",
+"Столица — Бишкек"
+]
+},
+{
+"name": "strany-kuveyt",
+"q": "mode=today&country=KWT",
+"title": "Кувейт",
+"sub": [
+"Площадь ≈ 17 тыс. км²",
+"Население 4,87 млн",
+"Столица — Эль-Кувейт"
+]
+},
+{
+"name": "strany-respublika-kosovo",
+"q": "mode=today&country=KOS",
+"title": "Косово",
+"sub": [
+"Площадь ≈ 11 тыс. км²",
+"Население 1,58 млн",
+"Столица — Приштина"
+]
+},
+{
+"name": "strany-kiribati",
+"q": "mode=today&country=KIR",
+"title": "Кирибати",
+"sub": [
+"Площадь ≈ 811 км²",
+"Население 136 тыс.",
+"Столица — Южная Тарава"
+]
+},
+{
+"name": "strany-keniya",
+"q": "mode=today&country=KEN",
+"title": "Кения",
+"sub": [
+"Площадь ≈ 596 тыс. км²",
+"Население 57,5 млн",
+"Столица — Найроби"
+]
+},
+{
+"name": "strany-kazakhstan",
+"q": "mode=today&country=KAZ",
+"title": "Казахстан",
+"sub": [
+"Площадь ≈ 2,72 млн км²",
+"Население 20,8 млн",
+"Столица — Астана"
+]
+},
+{
+"name": "strany-iordaniya",
+"q": "mode=today&country=JOR",
+"title": "Иордания",
+"sub": [
+"Площадь ≈ 89 тыс. км²",
+"Население 11,5 млн",
+"Столица — Амман"
+]
+},
+{
+"name": "strany-yaponiya",
+"q": "mode=today&country=JPN",
+"title": "Япония",
+"sub": [
+"Площадь ≈ 371 тыс. км²",
+"Население 123,4 млн",
+"Столица — Токио"
+]
+},
+{
+"name": "strany-yamayka",
+"q": "mode=today&country=JAM",
+"title": "Ямайка",
+"sub": [
+"Площадь ≈ 11 тыс. км²",
+"Население 2,84 млн",
+"Столица — Кингстон"
+]
+},
+{
+"name": "strany-italiya",
+"q": "mode=today&country=ITA",
+"title": "Италия",
+"sub": [
+"Площадь ≈ 301 тыс. км²",
+"Население 58,9 млн",
+"Столица — Рим"
+]
+},
+{
+"name": "strany-izrail",
+"q": "mode=today&country=ISR",
+"title": "Израиль",
+"sub": [
+"Площадь ≈ 22 тыс. км²",
+"Население 10,1 млн",
+"Столица — Иерусалим"
+]
+},
+{
+"name": "strany-palestina",
+"q": "mode=today&country=PSX",
+"title": "Палестина",
+"sub": [
+"Площадь ≈ 6 348 км²",
+"Население 5,41 млн",
+"Столица — Восточный Иерусалим"
+]
+},
+{
+"name": "strany-irlandiya",
+"q": "mode=today&country=IRL",
+"title": "Ирландия",
+"sub": [
+"Площадь ≈ 69 тыс. км²",
+"Население 5,48 млн",
+"Столица — Дублин"
+]
+},
+{
+"name": "strany-irak",
+"q": "mode=today&country=IRQ",
+"title": "Ирак",
+"sub": [
+"Площадь ≈ 438 тыс. км²",
+"Население 47,0 млн",
+"Столица — Багдад"
+]
+},
+{
+"name": "strany-iran",
+"q": "mode=today&country=IRN",
+"title": "Иран",
+"sub": [
+"Площадь ≈ 1,63 млн км²",
+"Население 92,4 млн",
+"Столица — Тегеран"
+]
+},
+{
+"name": "strany-indoneziya",
+"q": "mode=today&country=IDN",
+"title": "Индонезия",
+"sub": [
+"Площадь ≈ 1,88 млн км²",
+"Население 285,7 млн",
+"Столица — Джакарта"
+]
+},
+{
+"name": "strany-indiya",
+"q": "mode=today&country=IND",
+"title": "Индия",
+"sub": [
+"Площадь ≈ 3,16 млн км²",
+"Население 1,46 млрд",
+"Столица — Нью-Дели"
+]
+},
+{
+"name": "strany-islandiya",
+"q": "mode=today&country=ISL",
+"title": "Исландия",
+"sub": [
+"Площадь ≈ 101 тыс. км²",
+"Население 392 тыс.",
+"Столица — Рейкьявик"
+]
+},
+{
+"name": "strany-vengriya",
+"q": "mode=today&country=HUN",
+"title": "Венгрия",
+"sub": [
+"Площадь ≈ 93 тыс. км²",
+"Население 9,51 млн",
+"Столица — Будапешт"
+]
+},
+{
+"name": "strany-gonduras",
+"q": "mode=today&country=HND",
+"title": "Гондурас",
+"sub": [
+"Площадь ≈ 114 тыс. км²",
+"Население 11,0 млн",
+"Столица — Тегусигальпа"
+]
+},
+{
+"name": "strany-respublika-gaiti",
+"q": "mode=today&country=HTI",
+"title": "Гаити",
+"sub": [
+"Площадь ≈ 27 тыс. км²",
+"Население 11,9 млн",
+"Столица — Порт-о-Пренс"
+]
+},
+{
+"name": "strany-gayana",
+"q": "mode=today&country=GUY",
+"title": "Гайана",
+"sub": [
+"Площадь ≈ 212 тыс. км²",
+"Население 836 тыс.",
+"Столица — Джорджтаун"
+]
+},
+{
+"name": "strany-gvineya-bisau",
+"q": "mode=today&country=GNB",
+"title": "Гвинея-Бисау",
+"sub": [
+"Площадь ≈ 32 тыс. км²",
+"Население 2,25 млн",
+"Столица — Бисау"
+]
+},
+{
+"name": "strany-gvineya",
+"q": "mode=today&country=GIN",
+"title": "Гвинея",
+"sub": [
+"Площадь ≈ 245 тыс. км²",
+"Население 15,1 млн",
+"Столица — Конакри"
+]
+},
+{
+"name": "strany-gvatemala",
+"q": "mode=today&country=GTM",
+"title": "Гватемала",
+"sub": [
+"Площадь ≈ 109 тыс. км²",
+"Население 18,7 млн",
+"Столица — Гватемала"
+]
+},
+{
+"name": "strany-grenada",
+"q": "mode=today&country=GRD",
+"title": "Гренада",
+"sub": [
+"Площадь ≈ 344 км²",
+"Население 117 тыс.",
+"Столица — Сент-Джорджес"
+]
+},
+{
+"name": "strany-gretsiya",
+"q": "mode=today&country=GRC",
+"title": "Греция",
+"sub": [
+"Площадь ≈ 130 тыс. км²",
+"Население 10,4 млн",
+"Столица — Афины"
+]
+},
+{
+"name": "strany-gana",
+"q": "mode=today&country=GHA",
+"title": "Гана",
+"sub": [
+"Площадь ≈ 240 тыс. км²",
+"Население 35,1 млн",
+"Столица — Аккра"
+]
+},
+{
+"name": "strany-germaniya",
+"q": "mode=today&country=DEU",
+"title": "Германия",
+"sub": [
+"Площадь ≈ 357 тыс. км²",
+"Население 83,5 млн",
+"Столица — Берлин"
+]
+},
+{
+"name": "strany-gruziya",
+"q": "mode=today&country=GEO",
+"title": "Грузия",
+"sub": [
+"Площадь ≈ 69 тыс. км²",
+"Население 3,94 млн",
+"Столица — Тбилиси"
+]
+},
+{
+"name": "strany-gambiya",
+"q": "mode=today&country=GMB",
+"title": "Гамбия",
+"sub": [
+"Площадь ≈ 10 тыс. км²",
+"Население 2,82 млн",
+"Столица — Банжул"
+]
+},
+{
+"name": "strany-gabon",
+"q": "mode=today&country=GAB",
+"title": "Габон",
+"sub": [
+"Площадь ≈ 261 тыс. км²",
+"Население 2,59 млн",
+"Столица — Либревиль"
+]
+},
+{
+"name": "strany-frantsiya",
+"q": "mode=today&country=FRA",
+"title": "Франция",
+"sub": [
+"Площадь ≈ 636 тыс. км²",
+"Население 68,7 млн",
+"Столица — Париж"
+]
+},
+{
+"name": "strany-sen-per-i-mikelon",
+"q": "mode=today&country=SPM",
+"title": "Сен-Пьер и Микелон",
+"sub": [
+"Площадь ≈ 206 км²",
+"Население 5,1 тыс.",
+"Столица — Сен-Пьер"
+]
+},
+{
+"name": "strany-uollis-i-futuna",
+"q": "mode=today&country=WLF",
+"title": "Уоллис и Футуна",
+"sub": [
+"Площадь ≈ 132 км²",
+"Население 16 тыс.",
+"Столица — Мата-Уту"
+]
+},
+{
+"name": "strany-sen-marten",
+"q": "mode=today&country=MAF",
+"title": "Сен-Мартен",
+"sub": [
+"Площадь ≈ 49 км²",
+"Население 25 тыс.",
+"Столица — Мариго"
+]
+},
+{
+"name": "strany-sen-bartelemi",
+"q": "mode=today&country=BLM",
+"title": "Сен-Бартелеми",
+"sub": [
+"Площадь ≈ 25 км²",
+"Население 7,1 тыс.",
+"Столица — Густавия"
+]
+},
+{
+"name": "strany-frantsuzskaya-polineziya",
+"q": "mode=today&country=PYF",
+"title": "Французская Полинезия",
+"sub": [
+"Площадь ≈ 2 621 км²",
+"Население 282 тыс.",
+"Столица — Папеэте"
+]
+},
+{
+"name": "strany-novaya-kaledoniya",
+"q": "mode=today&country=NCL",
+"title": "Новая Каледония",
+"sub": [
+"Площадь ≈ 19 тыс. км²",
+"Население 295 тыс.",
+"Столица — Нумеа"
+]
+},
+{
+"name": "strany-frantsuzskie-yuzhnye-i-antarkticheskie-territorii",
+"q": "mode=today&country=ATF",
+"title": "Французские Южные и Антарктические территории",
+"sub": [
+"Площадь ≈ 6 987 км²",
+"Население 140",
+"Столица — Порт-о-Франсе"
+]
+},
+{
+"name": "strany-alandskie-ostrova",
+"q": "mode=today&country=ALD",
+"title": "Аландские острова",
+"sub": [
+"Площадь ≈ 762 км²",
+"Население 30 тыс.",
+"Столица — Мариехамн"
+]
+},
+{
+"name": "strany-finlyandiya",
+"q": "mode=today&country=FIN",
+"title": "Финляндия",
+"sub": [
+"Площадь ≈ 331 тыс. км²",
+"Население 5,65 млн",
+"Столица — Хельсинки"
+]
+},
+{
+"name": "strany-fidzhi",
+"q": "mode=today&country=FJI",
+"title": "Фиджи",
+"sub": [
+"Площадь ≈ 18 тыс. км²",
+"Население 933 тыс.",
+"Столица — Сува"
+]
+},
+{
+"name": "strany-efiopiya",
+"q": "mode=today&country=ETH",
+"title": "Эфиопия",
+"sub": [
+"Площадь ≈ 1,13 млн км²",
+"Население 135,5 млн",
+"Столица — Аддис-Абеба"
+]
+},
+{
+"name": "strany-estoniya",
+"q": "mode=today&country=EST",
+"title": "Эстония",
+"sub": [
+"Площадь ≈ 46 тыс. км²",
+"Население 1,37 млн",
+"Столица — Таллин"
+]
+},
+{
+"name": "strany-eritreya",
+"q": "mode=today&country=ERI",
+"title": "Эритрея",
+"sub": [
+"Площадь ≈ 124 тыс. км²",
+"Население 3,61 млн",
+"Столица — Асмэра"
+]
+},
+{
+"name": "strany-ekvatorialnaya-gvineya",
+"q": "mode=today&country=GNQ",
+"title": "Экваториальная Гвинея",
+"sub": [
+"Площадь ≈ 27 тыс. км²",
+"Население 1,94 млн",
+"Столица — Малабо"
+]
+},
+{
+"name": "strany-salvador",
+"q": "mode=today&country=SLV",
+"title": "Сальвадор",
+"sub": [
+"Площадь ≈ 20 тыс. км²",
+"Население 6,37 млн",
+"Столица — Сан-Сальвадор"
+]
+},
+{
+"name": "strany-egipet",
+"q": "mode=today&country=EGY",
+"title": "Египет",
+"sub": [
+"Площадь ≈ 1,01 млн км²",
+"Население 118,4 млн",
+"Столица — Каир"
+]
+},
+{
+"name": "strany-ekvador",
+"q": "mode=today&country=ECU",
+"title": "Эквадор",
+"sub": [
+"Площадь ≈ 256 тыс. км²",
+"Население 18,3 млн",
+"Столица — Кито"
+]
+},
+{
+"name": "strany-dominikana",
+"q": "mode=today&country=DOM",
+"title": "Доминиканская Республика",
+"sub": [
+"Площадь ≈ 49 тыс. км²",
+"Население 11,5 млн",
+"Столица — Санто-Доминго"
+]
+},
+{
+"name": "strany-dominika",
+"q": "mode=today&country=DMA",
+"title": "Доминика",
+"sub": [
+"Площадь ≈ 751 км²",
+"Население 66 тыс.",
+"Столица — Розо"
+]
+},
+{
+"name": "strany-dzhibuti",
+"q": "mode=today&country=DJI",
+"title": "Джибути",
+"sub": [
+"Площадь ≈ 22 тыс. км²",
+"Население 1,18 млн",
+"Столица — Джибути"
+]
+},
+{
+"name": "strany-grenlandiya",
+"q": "mode=today&country=GRL",
+"title": "Гренландия",
+"sub": [
+"Площадь ≈ 2,16 млн км²",
+"Население 57 тыс.",
+"Столица — Нуук"
+]
+},
+{
+"name": "strany-farerskie-ostrova",
+"q": "mode=today&country=FRO",
+"title": "Фарерские острова",
+"sub": [
+"Площадь ≈ 1 038 км²",
+"Население 55 тыс.",
+"Столица — Торсхавн"
+]
+},
+{
+"name": "strany-daniya",
+"q": "mode=today&country=DNK",
+"title": "Дания",
+"sub": [
+"Площадь ≈ 43 тыс. км²",
+"Население 6,01 млн",
+"Столица — Копенгаген"
+]
+},
+{
+"name": "strany-chekhiya",
+"q": "mode=today&country=CZE",
+"title": "Чехия",
+"sub": [
+"Площадь ≈ 79 тыс. км²",
+"Население 10,9 млн",
+"Столица — Прага"
+]
+},
+{
+"name": "strany-turetskaya-respublika-severnogo-kipra",
+"q": "mode=today&country=CYN",
+"title": "Турецкая Республика Северного Кипра",
+"sub": [
+"Площадь ≈ 3 480 км²",
+"Население 326 тыс.",
+"Столица — Северная Никосия"
+]
+},
+{
+"name": "strany-kipr",
+"q": "mode=today&country=CYP",
+"title": "Кипр",
+"sub": [
+"Площадь ≈ 9 251 км²",
+"Население 1,37 млн",
+"Столица — Никосия"
+]
+},
+{
+"name": "strany-kuba",
+"q": "mode=today&country=CUB",
+"title": "Куба",
+"sub": [
+"Площадь ≈ 110 тыс. км²",
+"Население 10,9 млн",
+"Столица — Гавана"
+]
+},
+{
+"name": "strany-khorvatiya",
+"q": "mode=today&country=HRV",
+"title": "Хорватия",
+"sub": [
+"Площадь ≈ 55 тыс. км²",
+"Население 3,88 млн",
+"Столица — Загреб"
+]
+},
+{
+"name": "strany-kot-d-ivuar",
+"q": "mode=today&country=CIV",
+"title": "Кот-д’Ивуар",
+"sub": [
+"Площадь ≈ 323 тыс. км²",
+"Население 32,7 млн",
+"Столица — Ямусукро"
+]
+},
+{
+"name": "strany-kosta-rika",
+"q": "mode=today&country=CRI",
+"title": "Коста-Рика",
+"sub": [
+"Площадь ≈ 52 тыс. км²",
+"Население 5,15 млн",
+"Столица — Сан-Хосе"
+]
+},
+{
+"name": "strany-dr-kongo",
+"q": "mode=today&country=COD",
+"title": "ДР Конго",
+"sub": [
+"Площадь ≈ 2,34 млн км²",
+"Население 112,8 млн",
+"Столица — Киншаса"
+]
+},
+{
+"name": "strany-kongo",
+"q": "mode=today&country=COG",
+"title": "Конго",
+"sub": [
+"Площадь ≈ 348 тыс. км²",
+"Население 6,48 млн",
+"Столица — Браззавиль"
+]
+},
+{
+"name": "strany-komory",
+"q": "mode=today&country=COM",
+"title": "Коморы",
+"sub": [
+"Площадь ≈ 1 861 км²",
+"Население 883 тыс.",
+"Столица — Морони"
+]
+},
+{
+"name": "strany-kolumbiya",
+"q": "mode=today&country=COL",
+"title": "Колумбия",
+"sub": [
+"Площадь ≈ 1,14 млн км²",
+"Население 53,4 млн",
+"Столица — Богота"
+]
+},
+{
+"name": "strany-kitay",
+"q": "mode=today&country=CHN",
+"title": "Китай",
+"sub": [
+"Площадь ≈ 9,39 млн км²",
+"Население 1,41 млрд",
+"Столица — Пекин"
+]
+},
+{
+"name": "strany-makao",
+"q": "mode=today&country=MAC",
+"title": "Макао",
+"sub": [
+"Площадь ≈ 23 км²",
+"Население 686 тыс."
+]
+},
+{
+"name": "strany-gonkong",
+"q": "mode=today&country=HKG",
+"title": "Гонконг",
+"sub": [
+"Площадь ≈ 1 031 км²",
+"Население 7,50 млн"
+]
+},
+{
+"name": "strany-chili",
+"q": "mode=today&country=CHL",
+"title": "Чили",
+"sub": [
+"Площадь ≈ 739 тыс. км²",
+"Население 19,9 млн",
+"Столица — Сантьяго"
+]
+},
+{
+"name": "strany-chad",
+"q": "mode=today&country=TCD",
+"title": "Чад",
+"sub": [
+"Площадь ≈ 1,27 млн км²",
+"Население 21,0 млн",
+"Столица — Нджамена"
+]
+},
+{
+"name": "strany-tsar",
+"q": "mode=today&country=CAF",
+"title": "ЦАР",
+"sub": [
+"Площадь ≈ 622 тыс. км²",
+"Население 5,51 млн",
+"Столица — Банги"
+]
+},
+{
+"name": "strany-kabo-verde",
+"q": "mode=today&country=CPV",
+"title": "Кабо-Верде",
+"sub": [
+"Площадь ≈ 4 033 км²",
+"Население 527 тыс.",
+"Столица — Прая"
+]
+},
+{
+"name": "strany-kanada",
+"q": "mode=today&country=CAN",
+"title": "Канада",
+"sub": [
+"Площадь ≈ 9,89 млн км²",
+"Население 41,7 млн",
+"Столица — Оттава"
+]
+},
+{
+"name": "strany-kamerun",
+"q": "mode=today&country=CMR",
+"title": "Камерун",
+"sub": [
+"Площадь ≈ 467 тыс. км²",
+"Население 29,9 млн",
+"Столица — Яунде"
+]
+},
+{
+"name": "strany-kambodzha",
+"q": "mode=today&country=KHM",
+"title": "Камбоджа",
+"sub": [
+"Площадь ≈ 182 тыс. км²",
+"Население 17,8 млн",
+"Столица — Пномпень"
+]
+},
+{
+"name": "strany-myanma",
+"q": "mode=today&country=MMR",
+"title": "Мьянма",
+"sub": [
+"Площадь ≈ 664 тыс. км²",
+"Население 54,9 млн",
+"Столица — Нейпьидо"
+]
+},
+{
+"name": "strany-burundi",
+"q": "mode=today&country=BDI",
+"title": "Бурунди",
+"sub": [
+"Площадь ≈ 27 тыс. км²",
+"Население 14,4 млн",
+"Столица — Бужумбура"
+]
+},
+{
+"name": "strany-burkina-faso",
+"q": "mode=today&country=BFA",
+"title": "Буркина-Фасо",
+"sub": [
+"Площадь ≈ 274 тыс. км²",
+"Население 24,1 млн",
+"Столица — Уагадугу"
+]
+},
+{
+"name": "strany-bolgariya",
+"q": "mode=today&country=BGR",
+"title": "Болгария",
+"sub": [
+"Площадь ≈ 113 тыс. км²",
+"Население 6,43 млн",
+"Столица — София"
+]
+},
+{
+"name": "strany-bruney",
+"q": "mode=today&country=BRN",
+"title": "Бруней",
+"sub": [
+"Площадь ≈ 5 765 км²",
+"Население 466 тыс.",
+"Столица — Бандар-Сери-Бегаван"
+]
+},
+{
+"name": "strany-braziliya",
+"q": "mode=today&country=BRA",
+"title": "Бразилия",
+"sub": [
+"Площадь ≈ 8,52 млн км²",
+"Население 212,8 млн",
+"Столица — Бразилиа"
+]
+},
+{
+"name": "strany-botsvana",
+"q": "mode=today&country=BWA",
+"title": "Ботсвана",
+"sub": [
+"Площадь ≈ 582 тыс. км²",
+"Население 2,56 млн",
+"Столица — Габороне"
+]
+},
+{
+"name": "strany-bosniya-i-gertsegovina",
+"q": "mode=today&country=BIH",
+"title": "Босния и Герцеговина",
+"sub": [
+"Площадь ≈ 52 тыс. км²",
+"Население 3,14 млн",
+"Столица — Сараево"
+]
+},
+{
+"name": "strany-boliviya",
+"q": "mode=today&country=BOL",
+"title": "Боливия",
+"sub": [
+"Площадь ≈ 1,09 млн км²",
+"Население 12,6 млн",
+"Столица — Сукре"
+]
+},
+{
+"name": "strany-butan",
+"q": "mode=today&country=BTN",
+"title": "Бутан",
+"sub": [
+"Площадь ≈ 40 тыс. км²",
+"Население 797 тыс.",
+"Столица — Тхимпху"
+]
+},
+{
+"name": "strany-benin",
+"q": "mode=today&country=BEN",
+"title": "Бенин",
+"sub": [
+"Площадь ≈ 117 тыс. км²",
+"Население 14,8 млн",
+"Столица — Порто-Ново"
+]
+},
+{
+"name": "strany-beliz",
+"q": "mode=today&country=BLZ",
+"title": "Белиз",
+"sub": [
+"Площадь ≈ 23 тыс. км²",
+"Население 423 тыс.",
+"Столица — Бельмопан"
+]
+},
+{
+"name": "strany-belgiya",
+"q": "mode=today&country=BEL",
+"title": "Бельгия",
+"sub": [
+"Площадь ≈ 31 тыс. км²",
+"Население 11,9 млн",
+"Столица — Брюссель"
+]
+},
+{
+"name": "strany-belorussiya",
+"q": "mode=today&country=BLR",
+"title": "Белоруссия",
+"sub": [
+"Площадь ≈ 207 тыс. км²",
+"Население 9,09 млн",
+"Столица — Минск"
+]
+},
+{
+"name": "strany-barbados",
+"q": "mode=today&country=BRB",
+"title": "Барбадос",
+"sub": [
+"Площадь ≈ 430 км²",
+"Население 283 тыс.",
+"Столица — Бриджтаун"
+]
+},
+{
+"name": "strany-bangladesh",
+"q": "mode=today&country=BGD",
+"title": "Бангладеш",
+"sub": [
+"Площадь ≈ 136 тыс. км²",
+"Население 175,7 млн",
+"Столица — Дакка"
+]
+},
+{
+"name": "strany-bakhreyn",
+"q": "mode=today&country=BHR",
+"title": "Бахрейн",
+"sub": [
+"Площадь ≈ 787 км²",
+"Население 1,60 млн",
+"Столица — Манама"
+]
+},
+{
+"name": "strany-bagamskie-ostrova",
+"q": "mode=today&country=BHS",
+"title": "Багамские Острова",
+"sub": [
+"Площадь ≈ 13 тыс. км²",
+"Население 403 тыс.",
+"Столица — Нассау"
+]
+},
+{
+"name": "strany-azerbaydzhan",
+"q": "mode=today&country=AZE",
+"title": "Азербайджан",
+"sub": [
+"Площадь ≈ 87 тыс. км²",
+"Население 10,2 млн",
+"Столица — Баку"
+]
+},
+{
+"name": "strany-avstriya",
+"q": "mode=today&country=AUT",
+"title": "Австрия",
+"sub": [
+"Площадь ≈ 84 тыс. км²",
+"Население 9,21 млн",
+"Столица — Вена"
+]
+},
+{
+"name": "strany-avstraliya",
+"q": "mode=today&country=AUS",
+"title": "Австралия",
+"sub": [
+"Площадь ≈ 7,72 млн км²",
+"Население 27,6 млн",
+"Столица — Канберра"
+]
+},
+{
+"name": "strany-avstraliyskie-territorii-v-indiyskom-okeane",
+"q": "mode=today&country=IOA",
+"title": "Австралийские территории в Индийском океане",
+"sub": [
+"Площадь ≈ 144 км²",
+"Население 2,4 тыс.",
+"Столица — Флайинг-Фиш-Коув"
+]
+},
+{
+"name": "strany-ostrov-kherd-i-ostrova-makdonald",
+"q": "mode=today&country=HMD",
+"title": "Остров Херд и острова Макдональд",
+"sub": [
+"Площадь ≈ 420 км²"
+]
+},
+{
+"name": "strany-norfolk",
+"q": "mode=today&country=NFK",
+"title": "Норфолк",
+"sub": [
+"Площадь ≈ 41 км²",
+"Население 1,7 тыс.",
+"Столица — Кингстон"
+]
+},
+{
+"name": "strany-ostrova-ashmor-i-karte",
+"q": "mode=today&country=ATC",
+"title": "Острова Ашмор и Картье",
+"sub": [
+"Площадь ≈ 3,00 км²"
+]
+},
+{
+"name": "strany-armeniya",
+"q": "mode=today&country=ARM",
+"title": "Армения",
+"sub": [
+"Площадь ≈ 30 тыс. км²",
+"Население 3,09 млн",
+"Столица — Ереван"
+]
+},
+{
+"name": "strany-argentina",
+"q": "mode=today&country=ARG",
+"title": "Аргентина",
+"sub": [
+"Площадь ≈ 2,79 млн км²",
+"Население 45,9 млн",
+"Столица — Буэнос-Айрес"
+]
+},
+{
+"name": "strany-antigua-i-barbuda",
+"q": "mode=today&country=ATG",
+"title": "Антигуа и Барбуда",
+"sub": [
+"Площадь ≈ 442 км²",
+"Население 94 тыс.",
+"Столица — Сент-Джонс"
+]
+},
+{
+"name": "strany-angola",
+"q": "mode=today&country=AGO",
+"title": "Ангола",
+"sub": [
+"Площадь ≈ 1,25 млн км²",
+"Население 39,0 млн",
+"Столица — Луанда"
+]
+},
+{
+"name": "strany-andorra",
+"q": "mode=today&country=AND",
+"title": "Андорра",
+"sub": [
+"Площадь ≈ 468 км²",
+"Население 83 тыс.",
+"Столица — Андорра-ла-Велья"
+]
+},
+{
+"name": "strany-alzhir",
+"q": "mode=today&country=DZA",
+"title": "Алжир",
+"sub": [
+"Площадь ≈ 2,33 млн км²",
+"Население 47,4 млн",
+"Столица — Алжир"
+]
+},
+{
+"name": "strany-albaniya",
+"q": "mode=today&country=ALB",
+"title": "Албания",
+"sub": [
+"Площадь ≈ 28 тыс. км²",
+"Население 2,35 млн",
+"Столица — Тирана"
+]
+},
+{
+"name": "strany-afganistan",
+"q": "mode=today&country=AFG",
+"title": "Афганистан",
+"sub": [
+"Площадь ≈ 643 тыс. км²",
+"Население 43,8 млн",
+"Столица — Кабул"
+]
+},
+{
+"name": "strany-siachen",
+"q": "mode=today&country=KAS",
+"title": "Сиачен",
+"sub": [
+"Площадь ≈ 2 123 км²",
+"Население 6,0 тыс."
+]
+},
+{
+"name": "strany-antarktida",
+"q": "mode=today&country=ATA",
+"title": "Антарктида",
+"sub": [
+"Площадь ≈ 12,28 млн км²"
+]
+},
+{
+"name": "strany-sint-marten",
+"q": "mode=today&country=SXM",
+"title": "Синт-Мартен",
+"sub": [
+"Площадь ≈ 42 км²",
+"Население 44 тыс.",
+"Столица — Филипсбург"
+]
+},
+{
+"name": "strany-tuvalu",
+"q": "mode=today&country=TUV",
+"title": "Тувалу",
+"sub": [
+"Площадь ≈ 26 км²",
+"Население 9,5 тыс.",
+"Столица — Фунафути"
+]
+},
+{
+"name": "istoriya-egipet-2",
+"q": "mode=history&year=-3000&state=Egypt",
+"title": "Египет",
+"sub": [
+"ок. 3100 — 332 до н. э.",
+"Столица — Мемфис, Фивы"
+]
+},
+{
+"name": "istoriya-ur-shumer",
+"q": "mode=history&year=-2000&state=Ur",
+"title": "Ур (Шумер)",
+"sub": [
+"ок. 2900 — 2000 до н. э.",
+"Столица — Ур, Урук, Лагаш, Киш"
+]
+},
+{
+"name": "istoriya-elam",
+"q": "mode=history&year=-1500&state=Elam",
+"title": "Элам",
+"sub": [
+"ок. 2700 — 539 до н. э.",
+"Столица — Сузы"
+]
+},
+{
+"name": "istoriya-indskaya-kharappskaya-tsivilizatsiya",
+"q": "mode=history&year=-2000&state=Indus%20valley%20civilization",
+"title": "Индская (Хараппская) цивилизация",
+"sub": [
+"ок. 3300 — 1300 до н. э. (расцвет 2600–1900)",
+"Столица — Мохенджо-Даро, Хараппа"
+]
+},
+{
+"name": "istoriya-minoyskaya-tsivilizatsiya-krit",
+"q": "mode=history&year=-3000&state=Minoan",
+"title": "Минойская цивилизация (Крит)",
+"sub": [
+"ок. 3000 — 1450 до н. э.",
+"Столица — Кносс"
+]
+},
+{
+"name": "istoriya-khettskoe-tsarstvo",
+"q": "mode=history&year=-1500&state=Hittites",
+"title": "Хеттское царство",
+"sub": [
+"ок. 1650 — 1180 до н. э.",
+"Столица — Хаттуса"
+]
+},
+{
+"name": "istoriya-assiriya",
+"q": "mode=history&year=-700&state=Assyria",
+"title": "Ассирия",
+"sub": [
+"ок. 2025 — 609 до н. э.",
+"Столица — Ашшур, Ниневия"
+]
+},
+{
+"name": "istoriya-vaviloniya",
+"q": "mode=history&year=-1500&state=Babylonia",
+"title": "Вавилония",
+"sub": [
+"ок. 1894 — 539 до н. э.",
+"Столица — Вавилон"
+]
+},
+{
+"name": "istoriya-izrailskoe-tsarstvo-davida-i-solomona",
+"q": "mode=history&year=-1000&state=Kingdom%20of%20David%20and%20Solomon",
+"title": "Израильское царство Давида и Соломона",
+"sub": [
+"ок. 1030 — 930 до н. э.",
+"Столица — Иерусалим"
+]
+},
+{
+"name": "istoriya-urartu",
+"q": "mode=history&year=-700&state=Urartu",
+"title": "Урарту",
+"sub": [
+"ок. 860 — 590 до н. э.",
+"Столица — Тушпа (на озере Ван)"
+]
+},
+{
+"name": "istoriya-kush",
+"q": "mode=history&year=-1&state=Meroe",
+"title": "Куш",
+"sub": [
+"ок. 2500 до н. э. — 350 н. э.",
+"Столица — Керма, Напата, Мероэ"
+]
+},
+{
+"name": "istoriya-chzhou",
+"q": "mode=history&year=-323&state=Zhou%20states",
+"title": "Чжоу",
+"sub": [
+"1046 — 256 до н. э.",
+"Столица — Хаоцзин, Лои (Лоян)"
+]
+},
+{
+"name": "istoriya-derzhava-akhemenidov-persiya",
+"q": "mode=history&year=-400&state=Achaemenid%20Empire",
+"title": "Держава Ахеменидов (Персия)",
+"sub": [
+"550 — 330 до н. э.",
+"Столица — Пасаргады, Сузы, Персеполь"
+]
+},
+{
+"name": "istoriya-grecheskie-polisy",
+"q": "mode=history&year=-500&state=Greek%20city-states",
+"title": "Греческие полисы",
+"sub": [
+"VIII — IV века до н. э.",
+"Столица — Афины, Спарта, Коринф, Фивы"
+]
+},
+{
+"name": "istoriya-derzhava-aleksandra-makedonskogo",
+"q": "mode=history&year=-323&state=Empire%20of%20Alexander",
+"title": "Держава Александра Македонского",
+"sub": [
+"336 — 323 до н. э.",
+"Столица — Пелла, затем Вавилон"
+]
+},
+{
+"name": "istoriya-gosudarstvo-selevkidov",
+"q": "mode=history&year=-300&state=Seleucid%20Kingdom",
+"title": "Государство Селевкидов",
+"sub": [
+"312 — 63 до н. э.",
+"Столица — Селевкия-на-Тигре, Антиохия"
+]
+},
+{
+"name": "istoriya-egipet-ptolemeev",
+"q": "mode=history&year=-100&state=Ptolemaic%20Kingdom",
+"title": "Египет Птолемеев",
+"sub": [
+"305 — 30 до н. э.",
+"Столица — Александрия"
+]
+},
+{
+"name": "istoriya-imperiya-maurev",
+"q": "mode=history&year=-200&state=Mauryan%20Empire",
+"title": "Империя Маурьев",
+"sub": [
+"ок. 322 — 185 до н. э.",
+"Столица — Паталипутра"
+]
+},
+{
+"name": "istoriya-karfagen",
+"q": "mode=history&year=-323&state=Carthaginian%20Empire",
+"title": "Карфаген",
+"sub": [
+"ок. 814 — 146 до н. э.",
+"Столица — Карфаген"
+]
+},
+{
+"name": "istoriya-rim",
+"q": "mode=history&year=-100&state=Roman%20Republic",
+"title": "Рим",
+"sub": [
+"509 — 27 до н. э.",
+"Столица — Рим"
+]
+},
+{
+"name": "istoriya-rimskaya-imperiya",
+"q": "mode=history&year=200&state=Roman%20Empire",
+"title": "Римская империя",
+"sub": [
+"27 до н. э. — 395 н. э. (единая)",
+"Столица — Рим"
+]
+},
+{
+"name": "istoriya-rimskaya-imperiya-vostok-diokletian",
+"q": "mode=history&year=300&state=Rome%20(Diocletianus)",
+"title": "Римская империя (Восток, Диоклетиан)",
+"sub": [
+"тетрархия, 293 — 313",
+"Столица — Никомедия (Восток), Медиолан (Запад)"
+]
+},
+{
+"name": "istoriya-zapadnaya-rimskaya-imperiya",
+"q": "mode=history&year=400&state=Western%20Roman%20Empire",
+"title": "Западная Римская империя",
+"sub": [
+"395 — 476",
+"Столица — Медиолан, затем Равенна"
+]
+},
+{
+"name": "istoriya-vostochnaya-rimskaya-imperiya-vizantiya",
+"q": "mode=history&year=600&state=Eastern%20Roman%20Empire",
+"title": "Восточная Римская империя (Византия)",
+"sub": [
+"395 — 1453",
+"Столица — Константинополь"
+]
+},
+{
+"name": "istoriya-imperiya-khan",
+"q": "mode=history&year=100&state=Han",
+"title": "Империя Хань",
+"sub": [
+"202 до н. э. — 220 н. э.",
+"Столица — Чанъань, затем Лоян"
+]
+},
+{
+"name": "istoriya-derzhava-khunnu",
+"q": "mode=history&year=-1&state=Xiongnu",
+"title": "Держава Хунну",
+"sub": [
+"209 до н. э. — I век н. э.",
+"Столица — Ставка шаньюя в степях Монголии"
+]
+},
+{
+"name": "istoriya-parfyanskoe-tsarstvo",
+"q": "mode=history&year=-1&state=Parthian%20Empire",
+"title": "Парфянское царство",
+"sub": [
+"247 до н. э. — 224 н. э.",
+"Столица — Ниса, Ктесифон"
+]
+},
+{
+"name": "istoriya-kushanskoe-tsarstvo",
+"q": "mode=history&year=100&state=Kushan%20Empire",
+"title": "Кушанское царство",
+"sub": [
+"ок. 30 — 375",
+"Столица — Пурушапура (Пешавар), Матхура"
+]
+},
+{
+"name": "istoriya-sasanidskaya-imperiya",
+"q": "mode=history&year=500&state=Sasanian%20Empire",
+"title": "Сасанидская империя",
+"sub": [
+"224 — 651",
+"Столица — Ктесифон"
+]
+},
+{
+"name": "istoriya-imperiya-guptov",
+"q": "mode=history&year=400&state=Gupta%20Empire",
+"title": "Империя Гуптов",
+"sub": [
+"ок. 320 — 550",
+"Столица — Паталипутра"
+]
+},
+{
+"name": "istoriya-imperiya-tszin",
+"q": "mode=history&year=300&state=Jin",
+"title": "Империя Цзинь",
+"sub": [
+"266 — 420",
+"Столица — Лоян, затем Цзянькан (Нанкин)"
+]
+},
+{
+"name": "istoriya-imperiya-suy",
+"q": "mode=history&year=600&state=Sui%20Empire",
+"title": "Империя Суй",
+"sub": [
+"581 — 618",
+"Столица — Дасин (Чанъань)"
+]
+},
+{
+"name": "istoriya-imperiya-tan",
+"q": "mode=history&year=700&state=Tang%20Empire",
+"title": "Империя Тан",
+"sub": [
+"618 — 907",
+"Столица — Чанъань"
+]
+},
+{
+"name": "istoriya-imperiya-sun",
+"q": "mode=history&year=1000&state=Song%20Empire",
+"title": "Империя Сун",
+"sub": [
+"960 — 1279",
+"Столица — Кайфэн, затем Линьань (Ханчжоу)"
+]
+},
+{
+"name": "istoriya-tyurkskiy-kaganat",
+"q": "mode=history&year=700&state=Göktürks",
+"title": "Тюркский каганат",
+"sub": [
+"552 — 744",
+"Столица — Ставка в Отюкене (Монголия)"
+]
+},
+{
+"name": "istoriya-khazarskiy-kaganat",
+"q": "mode=history&year=900&state=Khazars",
+"title": "Хазарский каганат",
+"sub": [
+"ок. 650 — 969",
+"Столица — Семендер, Итиль"
+]
+},
+{
+"name": "istoriya-omeyyadskiy-khalifat",
+"q": "mode=history&year=700&state=Umayyad%20Caliphate",
+"title": "Омейядский халифат",
+"sub": [
+"661 — 750",
+"Столица — Дамаск"
+]
+},
+{
+"name": "istoriya-abbasidskiy-khalifat",
+"q": "mode=history&year=800&state=Abbasid%20Caliphate",
+"title": "Аббасидский халифат",
+"sub": [
+"750 — 1258",
+"Столица — Багдад"
+]
+},
+{
+"name": "istoriya-fatimidskiy-khalifat",
+"q": "mode=history&year=1000&state=Fatimid%20Caliphate",
+"title": "Фатимидский халифат",
+"sub": [
+"909 — 1171",
+"Столица — Махдия, затем Каир"
+]
+},
+{
+"name": "istoriya-frankskoe-korolevstvo",
+"q": "mode=history&year=800&state=Carolingian%20Empire",
+"title": "Франкское королевство",
+"sub": [
+"481 — 843",
+"Столица — Париж, Ахен"
+]
+},
+{
+"name": "istoriya-svyashchennaya-rimskaya-imperiya",
+"q": "mode=history&year=1300&state=Holy%20Roman%20Empire",
+"title": "Священная Римская империя",
+"sub": [
+"962 — 1806",
+"Столица — Постоянной столицы не было; Ахен, Прага, Вена"
+]
+},
+{
+"name": "istoriya-kievskaya-rus",
+"q": "mode=history&year=1000&state=Kievan%20Rus",
+"title": "Киевская Русь",
+"sub": [
+"862 — 1240",
+"Столица — Новгород, с 882 года Киев"
+]
+},
+{
+"name": "istoriya-novgorodskaya-respublika",
+"q": "mode=history&year=1279&state=Novgorod",
+"title": "Новгородская республика",
+"sub": [
+"1136 — 1478",
+"Столица — Великий Новгород"
+]
+},
+{
+"name": "istoriya-seldzhukskaya-imperiya",
+"q": "mode=history&year=1100&state=Seljuk%20Empire",
+"title": "Сельджукская империя",
+"sub": [
+"1037 — 1194",
+"Столица — Нишапур, Рей, Исфахан"
+]
+},
+{
+"name": "istoriya-mongolskaya-imperiya",
+"q": "mode=history&year=1200&state=Mongol%20Empire",
+"title": "Монгольская империя",
+"sub": [
+"1206 — 1368",
+"Столица — Каракорум, затем Ханбалык"
+]
+},
+{
+"name": "istoriya-velikoe-khanstvo-imperiya-yuan",
+"q": "mode=history&year=1300&state=Great%20Khanate",
+"title": "Великое ханство (империя Юань)",
+"sub": [
+"1271 — 1368",
+"Столица — Ханбалык (Пекин)"
+]
+},
+{
+"name": "istoriya-zolotaya-orda",
+"q": "mode=history&year=1279&state=Khanate%20of%20the%20Golden%20Horde",
+"title": "Золотая Орда",
+"sub": [
+"ок. 1242 — 1502",
+"Столица — Сарай-Бату, Сарай-Берке"
+]
+},
+{
+"name": "istoriya-gosudarstvo-khulaguidov-ilkhanat",
+"q": "mode=history&year=1279&state=Ilkhanate",
+"title": "Государство Хулагуидов (Ильханат)",
+"sub": [
+"1256 — 1335",
+"Столица — Мераге, Тебриз"
+]
+},
+{
+"name": "istoriya-chagatayskiy-ulus",
+"q": "mode=history&year=1279&state=Chagatai%20Khanate",
+"title": "Чагатайский улус",
+"sub": [
+"ок. 1225 — 1680-е",
+"Столица — Алмалык"
+]
+},
+{
+"name": "istoriya-imperiya-timura",
+"q": "mode=history&year=1400&state=Timurid%20Empire",
+"title": "Империя Тимура",
+"sub": [
+"1370 — 1507",
+"Столица — Самарканд, Герат"
+]
+},
+{
+"name": "istoriya-deliyskiy-sultanat",
+"q": "mode=history&year=1279&state=Sultanate%20of%20Delhi",
+"title": "Делийский султанат",
+"sub": [
+"1206 — 1526",
+"Столица — Дели"
+]
+},
+{
+"name": "istoriya-imperiya-velikikh-mogolov",
+"q": "mode=history&year=1700&state=Mughal%20Empire",
+"title": "Империя Великих Моголов",
+"sub": [
+"1526 — 1857",
+"Столица — Агра, Дели"
+]
+},
+{
+"name": "istoriya-imperiya-mali",
+"q": "mode=history&year=1279&state=Mali",
+"title": "Империя Мали",
+"sub": [
+"ок. 1235 — 1600-е",
+"Столица — Ниани"
+]
+},
+{
+"name": "istoriya-imperiya-songay",
+"q": "mode=history&year=1530&state=Songhai",
+"title": "Империя Сонгай",
+"sub": [
+"ок. 1464 — 1591",
+"Столица — Гао"
+]
+},
+{
+"name": "istoriya-kkhmerskaya-imperiya",
+"q": "mode=history&year=1200&state=Khmer%20Empire",
+"title": "Кхмерская империя",
+"sub": [
+"802 — 1431",
+"Столица — Ангкор"
+]
+},
+{
+"name": "istoriya-imperiya-inkov",
+"q": "mode=history&year=1500&state=Inca%20Empire",
+"title": "Империя инков",
+"sub": [
+"ок. 1438 — 1533",
+"Столица — Куско"
+]
+},
+{
+"name": "istoriya-imperiya-atstekov",
+"q": "mode=history&year=1500&state=Aztec%20Empire",
+"title": "Империя ацтеков",
+"sub": [
+"1428 — 1521",
+"Столица — Теночтитлан"
+]
+},
+{
+"name": "istoriya-imperiya-min",
+"q": "mode=history&year=1530&state=Ming%20Chinese%20Empire",
+"title": "Империя Мин",
+"sub": [
+"1368 — 1644",
+"Столица — Нанкин, затем Пекин"
+]
+},
+{
+"name": "istoriya-imperiya-tsin-manchzhurskaya",
+"q": "mode=history&year=1800&state=Qing%20Empire",
+"title": "Империя Цин (маньчжурская)",
+"sub": [
+"1644 — 1912",
+"Столица — Пекин"
+]
+},
+{
+"name": "istoriya-osmanskaya-imperiya",
+"q": "mode=history&year=1600&state=Ottoman%20Empire",
+"title": "Османская империя",
+"sub": [
+"ок. 1299 — 1922",
+"Столица — Бурса, Эдирне, с 1453 года Стамбул"
+]
+},
+{
+"name": "istoriya-sefevidskaya-imperiya",
+"q": "mode=history&year=1650&state=Safavid%20Empire",
+"title": "Сефевидская империя",
+"sub": [
+"1501 — 1736",
+"Столица — Тебриз, Казвин, Исфахан"
+]
+},
+{
+"name": "istoriya-velikoe-knyazhestvo-moskovskoe",
+"q": "mode=history&year=1500&state=Grand%20Duchy%20of%20Moscow",
+"title": "Великое княжество Московское",
+"sub": [
+"1263 — 1547",
+"Столица — Москва"
+]
+},
+{
+"name": "istoriya-russkoe-tsarstvo",
+"q": "mode=history&year=1715&state=Tsardom%20of%20Muscovy",
+"title": "Русское царство",
+"sub": [
+"1547 — 1721",
+"Столица — Москва"
+]
+},
+{
+"name": "istoriya-rossiyskaya-imperiya",
+"q": "mode=history&year=1900&state=Russian%20Empire",
+"title": "Российская империя",
+"sub": [
+"1721 — 1917",
+"Столица — Санкт-Петербург"
+]
+},
+{
+"name": "istoriya-sssr",
+"q": "mode=history&year=1945&state=USSR",
+"title": "СССР",
+"sub": [
+"1922 — 1991",
+"Столица — Москва"
+]
+},
+{
+"name": "istoriya-rech-pospolitaya",
+"q": "mode=history&year=1650&state=Polish–Lithuanian%20Commonwealth",
+"title": "Речь Посполитая",
+"sub": [
+"1569 — 1795",
+"Столица — Краков, Варшава"
+]
+},
+{
+"name": "istoriya-korolevstvo-frantsiya",
+"q": "mode=history&year=1783&state=Kingdom%20of%20France",
+"title": "Королевство Франция",
+"sub": [
+"987 — 1792",
+"Столица — Париж"
+]
+},
+{
+"name": "istoriya-angliya",
+"q": "mode=history&year=1650&state=England%20and%20Ireland",
+"title": "Англия",
+"sub": [
+"927 — 1707",
+"Столица — Винчестер, затем Лондон"
+]
+},
+{
+"name": "istoriya-velikobritaniya-2",
+"q": "mode=history&year=1914&state=United%20Kingdom%20of%20Great%20Britain%20and%20Ireland",
+"title": "Великобритания",
+"sub": [
+"1801 — 1922",
+"Столица — Лондон"
+]
+},
+{
+"name": "istoriya-britanskaya-indiya",
+"q": "mode=history&year=1920&state=British%20Raj",
+"title": "Британская Индия",
+"sub": [
+"1858 — 1947",
+"Столица — Калькутта, с 1911 года Дели"
+]
+},
+{
+"name": "istoriya-segunat-tokugava-yaponiya",
+"q": "mode=history&year=1715&state=Tokugawa%20shogunate",
+"title": "Сёгунат Токугава (Япония)",
+"sub": [
+"1603 — 1868",
+"Столица — Эдо (Токио)"
+]
+},
+{
+"name": "istoriya-yaponskaya-imperiya",
+"q": "mode=history&year=1938&state=Empire%20of%20Japan",
+"title": "Японская империя",
+"sub": [
+"1868 — 1947",
+"Столица — Токио"
+]
+},
+{
+"name": "istoriya-vitse-korolevstvo-novaya-ispaniya",
+"q": "mode=history&year=1815&state=Viceroyalty%20of%20New%20Spain",
+"title": "Вице-королевство Новая Испания",
+"sub": [
+"1535 — 1821",
+"Столица — Мехико"
+]
+},
+{
+"name": "istoriya-vitse-korolevstvo-peru",
+"q": "mode=history&year=1715&state=Viceroyalty%20of%20Peru",
+"title": "Вице-королевство Перу",
+"sub": [
+"1542 — 1824",
+"Столица — Лима"
+]
+},
+{
+"name": "istoriya-ssha-2",
+"q": "mode=history&year=1920&state=United%20States",
+"title": "США",
+"sub": [
+"с 1776 года",
+"Столица — Вашингтон (с 1800 года)"
+]
+},
+{
+"name": "istoriya-germanskaya-imperiya",
+"q": "mode=history&year=1914&state=German%20Empire",
+"title": "Германская империя",
+"sub": [
+"1871 — 1918",
+"Столица — Берлин"
+]
+},
+{
+"name": "istoriya-avstro-vengriya",
+"q": "mode=history&year=1900&state=Austria%20Hungary",
+"title": "Австро-Венгрия",
+"sub": [
+"1867 — 1918",
+"Столица — Вена и Будапешт"
+]
+},
+{
+"name": "istoriya-avstriyskaya-imperiya",
+"q": "mode=history&year=1815&state=Austrian%20Empire",
+"title": "Австрийская империя",
+"sub": [
+"1804 — 1867",
+"Столица — Вена"
+]
+},
+{
+"name": "istoriya-prussiya",
+"q": "mode=history&year=1800&state=Prussia",
+"title": "Пруссия",
+"sub": [
+"1701 — 1918",
+"Столица — Берлин"
+]
+},
+{
+"name": "istoriya-kalmarskaya-uniya",
+"q": "mode=history&year=1500&state=Kalmar%20Union",
+"title": "Кальмарская уния",
+"sub": [
+"1397 — 1523",
+"Столица — Копенгаген"
+]
+},
+{
+"name": "istoriya-venetsianskaya-respublika",
+"q": "mode=history&year=1500&state=Venice",
+"title": "Венецианская республика",
+"sub": [
+"697 — 1797",
+"Столица — Венеция"
+]
+},
+{
+"name": "istoriya-tevtonskiy-orden",
+"q": "mode=history&year=1400&state=Teutonic%20Knights",
+"title": "Тевтонский орден",
+"sub": [
+"ок. 1230 — 1525",
+"Столица — Мариенбург"
+]
+},
+{
+"name": "istoriya-shrividzhaya",
+"q": "mode=history&year=1000&state=Srivijaya%20Empire",
+"title": "Шривиджая",
+"sub": [
+"VII — XIII века",
+"Столица — Палембанг"
+]
+},
+{
+"name": "istoriya-tibetskaya-imperiya",
+"q": "mode=history&year=800&state=Tibetan%20Empire",
+"title": "Тибетская империя",
+"sub": [
+"618 — 842",
+"Столица — Лхаса"
+]
+},
+{
+"name": "istoriya-aksum",
+"q": "mode=history&year=500&state=Axum",
+"title": "Аксум",
+"sub": [
+"ок. I — X века",
+"Столица — Аксум"
+]
+},
+{
+"name": "istoriya-maratkhskaya-konfederatsiya",
+"q": "mode=history&year=1783&state=Maratha%20Confederacy",
+"title": "Маратхская конфедерация",
+"sub": [
+"1674 — 1818",
+"Столица — Райгад, Пуна"
+]
+}
+]
